@@ -1788,3 +1788,80 @@ footer > div {
     border-radius: 50%;
   }
 }
+
+/* ---------- homepage intro layout ----------
+   Prose flows in one readable column next to a rail of key numbers;
+   on very wide screens the prose splits into two balanced columns so the
+   section fills the 2200px container instead of leaving a large empty side. */
+
+.lab-intro > p {
+  max-width: none;
+  margin: 0 0 18px;
+}
+
+.lab-intro > p:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 1200px) and (max-width: 1799px) {
+  .lab-intro-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+    gap: 64px;
+  }
+
+  .lab-intro {
+    max-width: 74em;
+  }
+
+  .lab-intro-layout .lab-stats {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin: 2px 0 0;
+  }
+
+  .lab-intro-layout .lab-stats > div {
+    padding: 20px 20px 18px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .lab-intro-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+    gap: 72px;
+  }
+
+  .lab-intro {
+    column-count: 2;
+    column-gap: 64px;
+  }
+
+  .lab-intro > p {
+    break-inside: avoid;
+  }
+
+  .lab-intro-layout .lab-stats {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin: 2px 0 0;
+  }
+
+  .lab-intro-layout .lab-stats > div {
+    padding: 20px 20px 18px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .lab-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .lab-stats {
+    grid-template-columns: 1fr;
+  }
+}
