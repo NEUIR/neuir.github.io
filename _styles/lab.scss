@@ -1909,13 +1909,9 @@ header:not([data-big]) .subtitle {
   display: none;
 }
 
-/* project table on phones: show funding only where it is disclosed, with a label */
+/* project table on phones: label the funding column, the header row is hidden there */
 @media (max-width: 640px) {
-  .lab-projects td:nth-child(4):has(.fund-none) {
-    display: none;
-  }
-
-  .lab-projects td:nth-child(4):not(:has(.fund-none))::before {
+  .lab-projects td:nth-child(4)::before {
     content: "经费 ";
     color: var(--light-gray);
   }
