@@ -96,7 +96,7 @@
 <link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
 
-  <link href="/assets/css/site.css?v=1796015270" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796019726" rel="stylesheet">
 
   
 <script>
@@ -112,9 +112,9 @@
 
 <script src="/assets/vendor/mark.min.js?v=21d62e1053f7" defer></script>
 
-<script src="/assets/js/site.js?v=1796015270" defer></script>
+<script src="/assets/js/site.js?v=1796019726" defer></script>
 
-<script src="/assets/js/search.js?v=1796015270" defer></script>
+<script src="/assets/js/search.js?v=1796019726" defer></script>
 
 
 
@@ -132,6 +132,7 @@
 
 
 <header class="background" style="--image: url('/images/thumbnails/backgrounds/school-1920.webp'); --image-small: url('/images/thumbnails/backgrounds/school-960.webp')" data-dark="true">
+  
   <a href="/" class="home">
     
       <span class="logo">
@@ -266,6 +267,13 @@
 
       
       
+      <div class="citation-description">
+        提出 LegalΔ，用思维链引导的信息增益强化学习提升大模型的法律推理能力。
+
+      </div>
+      
+
+      
 
       
 
@@ -306,6 +314,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 EditMem，用可编辑记忆增强多跳事实验证中的证据组织与更新。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Multi-hop fact verification requires validating complex claims by gathering supporting evidence distributed across multiple documents. Existing approaches face two critical challenges that hinder effective reasoning: single-pass retrieval often fails to capture sufficient evidence, while iterative methods tend to accumulate sparse and noisy evidence pools that overwhelm relevant information. To overcome these limitations, we introduce EditMem, a multi-hop fact verification framework that employs an editable memory to iteratively consolidate evidence and enhance claim verification. At each iteration, EditMem analyzes the current memory to generate several target queries to retrieve missing information. Then, the cross-rerank mechanism is used to select the relevant evidence pieces. Finally, the essential information in the evidence is integrated into the editable memory for the next iteration. This iterative refinement and editing process converges to a stable, comprehensive memory representation that provides a robust foundation for claim verification. Extensive experiments on the challenging HoVer and FEVEROUS benchmarks demonstrate that our approach significantly outperforms the baseline models. Our analysis reveals that the editable memory not only facilitates comprehensive evidence gathering but also achieves high information density representation throughout the iterative process, enabling more robust and reliable fact verification reasoning. All code and data are available at https://github.com/NEUIR/EditMem.</p>
+      </details>
       
 
       
@@ -348,6 +368,18 @@
 
       
       
+      <div class="citation-description">
+        提出 VisRAG 2.0，用证据引导的多图推理提升视觉 RAG 的跨图证据整合与答案质量。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Visual Retrieval-Augmented Generation (VRAG) has emerged as a promising paradigm for equipping Vision-Language Models (VLMs) with external visual evidence, enabling them to go beyond parametric knowledge when answering visually grounded questions. However, in such multi-image settings, VLMs still often suffer from visual hallucinations and struggle to accurately identify the question-relevant evidence needed for reliable reasoning. Existing methods usually lack an explicit cross-image evidence collection process, and also provide limited credit assignment when jointly optimizing perception and reasoning. To address this issue, we propose EVisRAG, an evidence-guided visual retrieval-augmented framework for multi-image reasoning. EVisRAG first observes the retrieved images, records question-relevant visual evidence from each image, and then performs reasoning and answer generation based on the aggregated evidence. We further introduce RS-GRPO, which aligns reward signals with token spans from different stages, improving training stability and strengthening the joint optimization of evidence localization and reasoning. Experiments on multiple visual question answering benchmarks show that EVisRAG consistently outperforms the backbone VLM by an average of about 19\%, while substantially reducing visual hallucinations. These results demonstrate that explicit evidence collection and</p>
+      </details>
+      
 
       
 
@@ -388,6 +420,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 LISRec，用可学习的物品“捷径”建模用户偏好，抑制序列推荐中的噪声交互。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>User-item interaction histories are pivotal for sequential recommendation systems but often include noise, such as unintended clicks or actions that fail to reflect genuine user preferences. To address this, we propose Learned Item Shortcuts for Sequential Recommendation (LISRec), a novel framework that explicitly captures stable preferences by extracting personalized semantic shortcuts from historical interactions. LISRec first learns task-agnostic semantic representations to assess item similarities, then constructs a personalized semantic graph over all user-interacted items. By identifying the maximal semantic connectivity subset within this graph, LISRec selects the most representative items as semantic shortcuts to guide user preference modeling. This focused representation filters out irrelevant actions while preserving the diversity of genuine interests. Experimental results on the Yelp and Amazon Product datasets illustrate that LISRec achieves a 13% improvement over baseline recommendation models, showing its effectiveness in capturing stable user interests. Further analysis indicates that shortcut-based histories better capture user preferences, making more accurate and relevant recommendations. All codes and datasets are available at https://github.com/NEUIR/LISRec.</p>
+      </details>
       
 
       
@@ -430,6 +474,18 @@
 
       
       
+      <div class="citation-description">
+        提出面向多模态检索增强的检索专家混合框架，用推理引导的方式挖掘多模态知识。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Multimodal Retrieval-Augmented Generation (MRAG) has shown promise in mitigating hallucinations in Multimodal Large Language Models (MLLMs) by incorporating external knowledge. However, existing methods typically adhere to rigid retrieval paradigms by mimicking fixed retrieval trajectories and thus fail to fully exploit the knowledge of different retrieval experts through dynamic interaction based on the model's knowledge needs or evolving reasoning states. To overcome this limitation, we introduce Mixture-of-Retrieval Experts (MoRE), a novel framework that enables MLLMs to collaboratively interact with diverse retrieval experts for more effective knowledge exploitation. Specifically, MoRE learns to dynamically determine which expert to engage with, conditioned on the evolving reasoning state. To effectively train this capability, we propose Stepwise Group Relative Policy Optimization (Step-GRPO), which goes beyond sparse outcome-based supervision by encouraging MLLMs to interact with multiple retrieval experts and synthesize fine-grained rewards, thereby teaching the MLLM to fully coordinate all experts when answering a given query. Experimental results on diverse open-domain QA benchmarks demonstrate the effectiveness of MoRE, achieving average performance gains of over 7% compared to competitive baselines. Notably, MoRE exhibits strong adaptability by dynamically coordinating heterogeneous experts to precisely locate relevant information, validating its capability for robust, reasoning-driven expert collaboration. All codes and data are released on https://github.com/OpenBMB/MoRE.</p>
+      </details>
+      
 
       
 
@@ -470,6 +526,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 ReAlign，用推理引导的细粒度对齐优化视觉文档检索器。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Visual document retrieval aims to retrieve a set of document pages relevant to a query from visually rich collections. Existing methods often employ Vision-Language Models (VLMs) to encode queries and visual pages into a shared embedding space, which is then optimized via contrastive training. However, during visual document representation, localized evidence is usually scattered across complex document layouts, making it difficult for retrieval models to capture crucial cues for effective embedding learning. In this paper, we propose Reasoning-Guided Alignment (ReAlign) , a method that enhances visual document retrieval by leveraging the reasoning capability of VLMs to provide fine-grained visual document descriptions as supervision signals for training. Specifically, ReAlign employs a superior VLM to identify query-related regions on a page and then generates a query-aware description grounding the cropped visual regions. The retriever is then trained using these region-focused descriptions to align the semantics between queries and visual documents by encouraging the document ranking distribution induced by the region-focused descriptions to match that induced by the original query. Experiments on diverse visually rich document retrieval benchmarks demonstrate that ReAlign consistently improves visual document retrieval performance on both in-domain and out-of-domain datasets, achieving up to 2% relative improvements. Moreover, the advantages of ReAlign generalize across different VLM backbones by guiding models to better focus their attention on critical visual cues for document representation. All code and datasets are available at https://github.com/NEUIR/ReAlign.</p>
+      </details>
       
 
       
@@ -512,6 +580,18 @@
 
       
       
+      <div class="citation-description">
+        用科学知识驱动的解码约束抑制大模型幻觉，提升生成结果的可靠性。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Large language models (LLMs) have shown strong knowledge reserves and task-solving capabilities, but still face the challenge of severe hallucination, hindering their practical application. Though scientific theories and rules can efficiently direct the behaviors of human manipulators, LLMs still do not utilize these highly-condensed knowledge sufficiently through training or prompting. To address this issue, we propose SciDC, an LLM generation method that integrate subject-specific knowledge with strong constraints. By adopting strong LLMs to automatically convert flexible knowledge into multi-layered, standardized rules, we build an extensible framework to effectively constrain the model generation on domain tasks. Experiments on scientific tasks including industrial formulation design, clinical tumor diagnosis and retrosynthesis planning, consistently demonstrate the effectiveness of our method, achieving a 12% accuracy improvement on average compared with vanilla generation. We further discuss the potential of LLMs in automatically inductively summarizing highly-condensed knowledge, looking ahead to practical solutions for accelerating the overall scientific research process. All the code of this paper can be obtained.</p>
+      </details>
+      
 
       
 
@@ -552,6 +632,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        把深度研究报告写作建模为“起草—深化”交替的推理过程，提升开放式深研报告的质量。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Generating deep research reports requires large-scale information acquisition and the synthesis of insight-driven analyses, posing a major challenge for current language models. Existing methods largely follow a plan-then-write paradigm, whose performance strongly depends on the quality of the initial outline. We propose a Writing As Reasoning Policy (WARP) framework, which enables models to dynamically revise outlines during report writing. In this policy, the agent alternates between Evidence-Based Drafting and Reasoning-Driven Deepening phases, jointly supporting information acquisition, knowledge refinement, and outline updating. We further introduce a Multi-Stage Agentic Training—including cold start, atomic skill RL, and holistic pipeline RL—that enables small models to operate the WARP effectively. Experiments on DeepResearch Bench, DeepConsult, and DeepResearch Gym show that our approach allows small models to surpass leading closed-source systems, particularly with substantial improvements in Insight metric.</p>
+      </details>
       
 
       
@@ -594,6 +686,18 @@
 
       
       
+      <div class="citation-description">
+        提出 KARE-RAG，对检索知识做知识感知的精炼与增强，提升生成器对证据的可靠利用。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Retrieval-Augmented Generation (RAG) equips large language models with external knowledge and is central to knowledge-intensive tasks. As RAG systems enter real-world use, generators must reliably leverage retrieved evidence. Recent fine-tuning methods improve adaptation to RAG scenarios, but optimization remains challenging because retrieval may return incomplete, fragmented, noisy, or conflicting contexts. Complex tasks further require fine-grained evidence dependencies. These challenges make high-quality supervision costly and limit generalization. We present KARE-RAG (Knowledge-Aware Refinement and Enhancement for RAG), a training-time scaffolded alignment framework. It uses structured knowledge representations as temporary scaffolds to expose evidence organization, support localized factual refinement, and construct fine-grained preference pairs. In our main implementation, an expert LLM refines a lightweight graph-structured evidence sketch. The generator is optimized with token-weighted Dense Direct Preference Optimization (DDPO), which focuses learning on edited scaffold regions. Scaffolds are used only for data construction and training supervision. At inference time, the model runs as standard Vanilla RAG without graph construction, extra retrieval, or latency overhead. Experiments show that KARE improves transfer across the evaluated QA and relation extraction datasets with limited training data, while leaving general capabilities largely unchanged. KARE can also complement existing RAG training objectives as an additional alignment stage.</p>
+      </details>
+      
 
       
 
@@ -634,6 +738,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        构建 PVFH-Bench，专门评测视觉语言模型由问题前提诱发的视觉固着幻觉。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Large Vision-Language Models (LVLMs) have achieved remarkable progress across a wide range of multimodal tasks. However, object hallucination remains a persistent challenge, undermining model reliability in applications such as visual question answering, embodied agents, and human-AI decision support systems. In this paper, inspired by cognitive science studies on perceptual bias, we investigate a new failure mode termed Premise-Induced Visual Fixation Hallucination (PVFH). Specifically, PVFH refers to a premise-induced reasoning error in which models become anchored to visually confusable evidence, accept a false textual premise, and subsequently generate responses about an absent yet visually plausible object. To systematically study this phenomenon, we introduce PVFH-Bench, a benchmark that automatically constructs visually confusable but absent targets and pairs the core hallucination setting with diagnostic subsets to trace how models move from object recognition to Premise-Induced Visual Fixation Hallucination. Experimental results on 10 state-of-the-art LVLMs demonstrate that all evaluated models are highly vulnerable to Premise-Induced Visual Fixation Hallucination. Moreover, we find that explicit chain-of-thought reasoning can further exacerbate this failure mode by encouraging models to overinterpret weak visual cues as supporting evidence for hallucinated objects. All data and code will be publicly released on GitHub.</p>
+      </details>
       
 
       
@@ -676,6 +792,18 @@
 
       
       
+      <div class="citation-description">
+        提出 MemoryCard，把长视频组织成主题感知的多模态记忆卡，缓解长视频问答中证据稀疏、分散的问题。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Long-video question answering remains challenging for Vision-Language Models (VLMs), as answer-relevant evidence is often sparse, transient, and temporally dispersed across lengthy video contexts. Existing frame-centric approaches improve efficiency through uniform sampling, query-aware frame selection, visual-token compression, and adaptive resolution strategies. However, they still rely on isolated and fragmented frames as the fundamental evidence units, limiting VLMs’ ability to capture coherent event-level semantics. To address this limitation, we propose MemoryCard, a video-memory-based augmentation framework that organizes long videos into self-contained Memory Cards. Specifically, MemoryCard first performs a self-reading process over videos and aligned utterances to segment the video into semantically coherent units, each corresponding to a distinct topic or event. For each unit, it generates an event-level video gist and selects representative visual moments, which are then rendered into unified Memory Cards for retrieval and question answering. Experimental results demonstrate that MemoryCard consistently improves long-video QA performance under comparable visual-token budgets, achieving up to a 21.8% relative improvement in accuracy. All code is available at https://github.com/NEUIR/MemoryCard.</p>
+      </details>
+      
 
       
 
@@ -716,6 +844,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出以演化索引锚定上下文知识的方法，帮助 RAG 在迭代检索中锁定真正有用的证据。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Retrieval-Augmented Generation (RAG) has become a dominant paradigm for mitigating hallucinations in Large Language Models (LLMs) by incorporating external knowledge. However, existing RAG systems often struggle to effectively integrate and reason over key evidence scattered across noisy retrieved documents, particularly in multi-hop scenarios. In this paper, we propose KAIR, a Knowledge Anchoring framework for Iterative Retrieval that anchors knowledge within retrieved knowledge to guide LLMs to locate the key information. During iterative retrieval, KAIR progressively updates the knowledge index to anchor salient evidence from retrieved documents. The evolving index serves as a navigational anchoring index that enables the LLM to assess knowledge sufficiency and formulate subsequent retrieval queries. Finally, KAIR generates answers by jointly leveraging the retrieved documents and the finalized anchoring index. Experiments on four multi-hop question answering benchmarks demonstrate that KAIR consistently outperforms strong RAG baselines. Further analysis shows that KAIR effectively anchors key knowledge and alleviates the context noise during iterative retrieval, improving the LLM’s ability to associate and reason over dispersed evidence across retrieved documents. All code and data are available at https://github.com/NEUIR/KAIR.</p>
+      </details>
       
 
       
@@ -758,6 +898,18 @@
 
       
       
+      <div class="citation-description">
+        构建 LexRel 基准，面向中文民事案件做法律关系抽取，填补法律 AI 在该任务上的数据空白。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Legal relations serve as an important analytical framework for dispute resolution in civil cases. However, legal relations in Chinese civil cases remain underexplored in the field of legal AI, largely due to the absence of comprehensive schemas. In this work, we first introduce a comprehensive schema for legal relations in civil cases, which contains a hierarchical taxonomy and definitions of arguments. Based on this schema, we formulate a legal relation extraction task and present LexRel, an expert-annotated benchmark for legal relation extraction in the Chinese civil law domain. We use LexRel to evaluate state-of-the-art large language models (LLMs) on legal relation extraction, showing that current LLMs exhibit significant limitations in accurately identifying civil legal relations. Furthermore, we demonstrate that explicitly incorporating information about legal relations leads to promising performance gains on other downstream legal AI tasks.</p>
+      </details>
+      
 
       
 
@@ -798,6 +950,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        用自适应前缀对齐改进长链推理蒸馏，缓解师生模型前缀分布不一致导致的蒸馏损失。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Large Language Models (LLMs) have demonstrated remarkable reasoning capabilities, particularly in solving complex mathematical problems. Recent studies show that distilling long reasoning trajectories can effectively enhance the reasoning performance of small-scale student models. However, teacher-generated reasoning trajectories are often excessively long and structurally complex, making them difficult for student models to learn. This mismatch leads to a gap between the provided supervision signal and the learning capacity of the student model. To address this challenge, we propose Prefix-ALIGNment distillation (P-ALIGN), a framework that fully exploits teacher CoTs for distillation through adaptive prefix alignment. Specifically, P-ALIGN adaptively truncates teacher-generated reasoning trajectories by determining whether the remaining suffix is concise and sufficient to guide the student model. Then, P-ALIGN leverages the teacher-generated prefix to supervise the student model, encouraging effective prefix alignment. Experiments on multiple mathematical reasoning benchmarks demonstrate that P-ALIGN outperforms all baselines by over 3%. Further analysis indicates that the prefixes constructed by P-ALIGN provide more effective supervision signals, while avoiding the negative impact of redundant and uncertain reasoning components. All codes are available at https://github.com/NEUIR/P-ALIGN.</p>
+      </details>
       
 
       
@@ -840,6 +1004,18 @@
 
       
       
+      <div class="citation-description">
+        提出语义感知的自适应解码策略，降低扩散语言模型迭代去噪的推理开销。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Diffusion language models (DLMs) have emerged as a powerful non-autoregressive alternative to GPT-style sequential generation, but suffer from substantial computational overhead due to their iterative parallel denoising. Existing acceleration works cannot accurately detect semantically stabilized tokens and then skip computation, leading to sub-optimal speedup in practice. This paper presents the first systematic study of convergence dynamics in DLMs. Innovative observations include the misalignment between traditionally used scalar detection criterion and the semantic convergence, and the post-peak confidence score, that wastes denoising computation and degrades inference quality. To address these limitations, we propose Ada-DLM, a semantic-aware adaptive denoising framework that encodes the trajectory of scalar confidence scores into an evolution-aware feature vector and then clusters vectors proactively and adaptively identify semantically converged tokens. Furthermore, we incorporate system-level optimizations to maximize runtime efficiency. Experiments show that Ada-DLM consistently outperforms the SOTA competitor, achieving up to 2x speedup and 19% quality improvement. That offers a practical path toward efficient high-quality DLM deployment.</p>
+      </details>
+      
 
       
 
@@ -880,6 +1056,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 Lang2Act，让视觉 RAG 通过自涌现的语言工具链完成细粒度视觉推理，摆脱固定的预定义流程。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Visual Retrieval-Augmented Generation (VRAG) enhances Vision-Language Models (VLMs) by incorporating external visual documents to address a given query. Existing VRAG frameworks usually depend on rigid, pre-defined external tools to extend the perceptual capabilities of VLMs, typically by explicitly separating visual perception from subsequent reasoning processes. However, this decoupled design can lead to unnecessary loss of visual information, particularly when image-based operations such as cropping are applied. In this paper, we propose Lang2Act, which enables fine-grained visual perception and reasoning through self-emergent linguistic toolchains. Rather than invoking fixed external engines, Lang2Act collects self-emergent actions as linguistic tools and leverages them to enhance the visual perception capabilities of VLMs. To support this mechanism, we design a two-stage Reinforcement Learning (RL)-based training framework. Specifically, the first stage optimizes VLMs to self-explore high-quality actions for constructing a reusable linguistic toolbox, and the second stage further optimizes VLMs to exploit these linguistic tools for downstream reasoning effectively. Experimental results demonstrate the effectiveness of Lang2Act in substantially enhancing the visual perception capabilities of VLMs, achieving performance improvements of over 4%. All code and data are available at https://github.com/NEUIR/Lang2Act.</p>
+      </details>
       
 
       
@@ -922,6 +1110,18 @@
 
       
       
+      <div class="citation-description">
+        揭示掩码扩散模型中的“注意力漂浮”机制，解释其双向注意力与去噪过程的行为特性。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Masked diffusion models (MDMs), which leverage bidirectional attention and a denoising process, are narrowing the performance gap with autoregressive models (ARMs). However, their internal attention mechanisms remain under-explored. This paper investigates the attention behaviors in MDMs, revealing the phenomenon of Attention Floating. Unlike ARMs, where attention converges to a fixed sink, MDMs exhibit dynamic, dispersed attention anchors that shift across denoising steps and layers. Further analysis reveals its Shallow Structure-Aware, Deep Content-Focused attention mechanism: shallow layers utilize floating tokens to build a global structural framework, while deeper layers allocate more capability toward capturing semantic content. Empirically, this distinctive attention pattern provides a mechanistic explanation for the strong in-context learning capabilities of MDMs, allowing them to double the performance compared to ARMs in knowledge-intensive tasks. All codes and datasets are available at https://github.com/NEUIR/Attention-Floating .</p>
+      </details>
+      
 
       
 
@@ -962,6 +1162,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 MetaMem，用自我反思与符号优化让大模型的元记忆随交互不断演化，提升长程知识利用能力。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Existing memory systems enable Large Language Models (LLMs) to support long-horizon human-LLM interactions by persisting historical interactions beyond limited context windows. However, while recent approaches have succeeded in constructing effective memories, they often disrupt the inherent logical and temporal relationships within interaction sessions, resulting in fragmented memory units and degraded reasoning performance. In this paper, we propose MetaMem, a novel framework that augments memory systems with a self-evolving meta-memory, aiming to teach LLMs how to effectively utilize memorized knowledge. During meta-memory optimization, MetaMem iteratively distills transferable knowledge utilization experiences across different tasks by self-reflecting on reasoning processes and performing actions to update the current meta-memory state. The accumulated meta-memory units serve as explicit knowledge utilization experiences, guiding the LLM to systematically identify and integrate critical evidence from scattered memory fragments. Extensive experiments demonstrate the effectiveness of MetaMem, which significantly outperforms strong baselines by over 3.6%. All codes and datasets are available at https://github.com/OpenBMB/MetaMem.</p>
+      </details>
       
 
       
@@ -1004,6 +1216,18 @@
 
       
       
+      <div class="citation-description">
+        提出 HqeKV，对长上下文推理中的 KV cache 做混合量化与淘汰，在显存受限时仍保持推理效果。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>The autoregressive inference in large language models requires repeated computation across transformer layers. While caching intermediate key-value (KV) pairs eliminates redundancy, it introduces severe memory overhead, particularly in long-context settings. Most existing cache compression methods operate solely on either quantization or eviction, based on importance estimation of cached data. However, they are limited by coarse compression choices and inaccurate importance assessment, leading to suboptimal inference quality. To address this, we propose HqeKV, a hybrid compression framework built on both quantization and eviction, offering finer-grained compression options that adapt smoothly to the varying importance of cached KV pairs. An integrated optimizer automatically selects the best compression action for each cached element, maximizing quality while insulating end-users from tedious low-level tuning details. We further design a joint K–V importance metric to provide more accurate importance assessment results so that the optimizer can make smarter decisions. Additionally, HqeKV supports flexible conversion policies across multiple quantization precision levels, to further reduce quality degradation. Extensive experiments show that HqeKV improves output quality under the same memory constraints, outperforming state-of-the-art alternatives. Code is available at https://github.com/skywclouds/HqeKV.</p>
+      </details>
+      
 
       
 
@@ -1044,6 +1268,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        实证分析掩码扩散模型在不同解码策略下的偏差来源，为这类非自回归生成模型给出更稳健的解码方案。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Masked Diffusion Models (MDMs) have recently emerged as a promising non-autoregressive paradigm for sequence generation. However, their performance is highly sensitive to the choice of decoding strategy. In this work, we reveal that prevalent uncertainty-based decoding strategies induce two decoding biases in MDMs: rigid boundary bias and trivial token bias. These biases limit the model’s reasoning ability and ultimately degrade generation quality. To address these challenges, we propose UNmasking Calibration for DecOding DEbiasing (UNCODE), a decoding calibration framework that regularizes uncertainty-based decoding by incorporating two complementary priors to shape global decoding trajectories and promote content informativeness. Extensive experiments on three advanced MDMs across seven reasoning- and planning-intensive benchmarks demonstrate that UNCODE consistently outperforms existing decoding strategies by more than 7%, while achieving performance comparable to autoregressive models of similar parameter scales. The code is publicly available at https://github.com/NEUIR/Uncode .</p>
+      </details>
       
 
       
@@ -1086,6 +1322,18 @@
 
       
       
+      <div class="citation-description">
+        构建 UNIKIE-Bench，系统评测多模态大模型在真实文档关键信息抽取任务上的能力。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Key Information Extraction (KIE) from real-world documents remains challenging due to substantial variations in layout structures, visual quality, and task-specific information requirements. Recent Large Multimodal Models (LMMs) have shown promising potential for performing end-to-end KIE directly from document images. To enable a comprehensive and systematic evaluation across realistic and diverse application scenarios, we introduce UNIKIE-BENCH, a unified benchmark designed to rigorously evaluate the KIE capabilities of LMMs. UNIKIE-BENCH consists of two complementary tracks: a constrained-category KIE track with scenario-predefined schemas that reflect practical application needs, and an open-category KIE track that extracts any key information that is explicitly present in the document. Experiments on 15 state-of-the-art LMMs reveal substantial performance degradation under diverse schema definitions, long-tail key fields, and complex layouts, along with pronounced performance disparities across different document types and scenarios. These findings underscore persistent challenges in grounding accuracy and layout-aware reasoning for LMM-based KIE. All codes and datasets are available at https://github.com/NEUIR/UNIKIE-BENCH.</p>
+      </details>
+      
 
       
 
@@ -1126,6 +1374,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        通过错误感知的自我反思增强长链推理蒸馏，让学生模型更稳定地习得长思维链能力。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Large Language Models (LLMs) have exhibited strong reasoning capabilities and achieved remarkable performance in mathematical problem-solving tasks. Recently, distilling reasoning ability from long-form Chains-of-Thought (CoTs) has emerged as a promising approach for enhancing Small Language Models (SLMs). Existing studies typically treat SLMs as student models and use long-form CoTs as supervision signals for Supervised Fine-Tuning (SFT) to transfer reasoning ability. However, such long-form CoT teachers are usually unaware of the student model’s capacity, which limits the effective utilization of the provided reasoning traces. To overcome this limitation, we propose error-aware self-reflection (ORION), a framework that refines teacher CoTs through an Error-Aware Reflection process. ORION enables the student model to construct more tailored teacher CoTs by refining teacher CoTs and incorporating its own reasoning errors. Experiments on multiple mathematical reasoning benchmarks demonstrate that ORION consistently improves performance by more than 2% over all baselines. Further analysis reveals that the CoTs constructed by ORION exhibit higher coherence and logical consistency, thereby serving as more effective supervision signals for SFT. All codes are available at https://github.com/NEUIR/ORION.</p>
+      </details>
       
 
       
@@ -1168,6 +1428,18 @@
 
       
       
+      <div class="citation-description">
+        把长上下文分块视为多臂老虎机中的“臂”，用 bandit 采样构造偏好数据，优化长上下文 LLM 的对齐效果。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Long-context modeling is critical for a wide range of real-world tasks, including long-context question answering, summarization, and complex reasoning tasks. Recent studies have explored fine-tuning Large Language Models (LLMs) with synthetic data to enhance their long-context capabilities. However, the effectiveness of such approaches is often limited by the low diversity and factual inconsistencies in the generated data. To address these challenges, we propose LongMab, a novel framework that leverages a Multi-Armed Bandit (MAB) rollout strategy to identify the most informative chunks from the given long context for sampling high-quality and diverse responses and constructing preference data pairs for Direct Preference Optimization (DPO) training. Specifically, we treat context chunks as arms of MAB, select chunks based on their expected reward scores to input into LLMs to generate responses, and iteratively update these scores based on reward feedback. Both exploration and exploitation during the rollout process enable the LLM to focus on the most relevant context segments, thereby generating and collecting high-quality and diverse responses. Experimental results on both Llama and Qwen show the effectiveness of LongMab by achieving more than a 4% improvement on long-context reasoning benchmarks. All data and code will be released on https://github.com/NEUIR/LongMab-PO.</p>
+      </details>
+      
 
       
 
@@ -1208,6 +1480,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出分组投票式评判策略，缓解 LLM-as-a-Judge 中普遍存在的判断偏好偏差。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Large Language Models (LLMs) as automatic evaluators, commonly referred to as LLM-as-a-Judge, have also attracted growing attention. This approach plays a vital role in aligning LLMs with human judgments, providing accurate and reliable assessments. However, LLM-based judgment models often exhibit judgment preference bias during the evaluation phase, tending to favor responses generated by themselves, undermining the reliability of their judgments. This paper introduces the Group-Based Polling Optimization (Genii), an unsupervised multi-agent collaborative optimization framework that mitigates the inherent judgment preference bias of judgment models. Specifically, Genii integrates various LLM-based judgment models into a multi-agent system and simulates the interactive client-server polling mechanism to optimize each client agent unsupervisedly. Our experiments demonstrate that Genii outperforms supervised models trained on annotated judgment data, while requiring no human-labeled annotations. Genii consistently improves performance across different client agents during the polling, even when weaker models act as server agents. Further analysis reveals that Genii effectively mitigates judgment preference bias of LLM-based judgment models, demonstrating its effectiveness. All codes are available at https://github.com/NEUIR/Genii.</p>
+      </details>
       
 
       
@@ -1250,6 +1534,18 @@
 
       
       
+      <div class="citation-description">
+        提出 CheckRLM，检验推理语言模型中知识与推理链的一致性，定位并纠正推理过程中的事实性错误。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Reasoning Language Models (RLMs) have significantly improved performance on complex tasks by extending the reasoning chain. However, these chains are prone to containing factual errors, particularly in knowledge-intensive tasks. To address this issue, we propose CheckRLM, a framework that improves the reliability of the reasoning process through Retrieval-Augmented Generation (RAG) by timely checking and correcting factual errors. Specifically, CheckRLM extracts factual claims from the reasoning chain to identify and localize subtle knowledge inconsistencies during inference. Upon detection of errors, a refinement mechanism performs minimal-cost yet precise corrections by leveraging external knowledge, ensuring coherence between the reasoning chain and correct knowledge. Extensive experiments demonstrate that CheckRLM substantially outperforms existing baselines, exhibiting a strong capability to mitigate error accumulation in long-horizon reasoning with lower costs. The code and data are available at https://github.com/AI9Stars/CheckRLM.</p>
+      </details>
+      
 
       
 
@@ -1290,6 +1586,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 A*-Thought，用双向压缩策略实现低资源场景下的高效推理。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Large Reasoning Models (LRMs) achieve superior performance by extending the thought length. However, a lengthy thinking trajectory leads to reduced efficiency. Most of the existing methods are stuck in the assumption of overthinking and attempt to reason efficiently by compressing the Chain-of-Thought, but this often leads to performance degradation. To address this problem, we introduce A*-Thought, an efficient tree search-based unified framework designed to identify and isolate the most essential thoughts from the extensive reasoning chains produced by these models. It formulates the reasoning process of LRMs as a search tree, where each node represents a reasoning span in the giant reasoning space. By combining the A* search algorithm with a cost function specific to the reasoning path, it can efficiently compress the chain of thought and determine a reasoning path with high information density and low cost. In addition, we also propose a bidirectional importance estimation mechanism, which further refines this search process and enhances its efficiency beyond uniform sampling. Extensive experiments on several advanced math tasks show that A*-Thought effectively balances performance and efficiency over a huge search space. Specifically, A*-Thought can improve the performance of QwQ-32B by 2.39× with low-budget and reduce the length of the output token by nearly 50% with high-budget. The proposed method is also compatible with several other LRMs, demonstrating its generalization capability. The code can be accessed at: https://github.com/AI9Stars/AStar-Thought.</p>
+      </details>
       
 
       
@@ -1332,6 +1640,18 @@
 
       
       
+      <div class="citation-description">
+        提出 ParamMute，抑制知识关键的前馈层，缓解 RAG 场景下模型不忠于证据的生成。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Large language models (LLMs) integrated with retrieval-augmented generation (RAG) have improved factuality by grounding outputs in external evidence. However, they remain susceptible to unfaithful generation, where outputs contradict retrieved context despite its relevance and accuracy. Existing approaches aiming to improve faithfulness primarily focus on enhancing the utilization of external context, but often overlook the persistent influence of internal parametric knowledge during generation. In this work, we investigate the internal mechanisms behind unfaithful generation and identify a subset of mid-to-deep feed-forward networks (FFNs) that are disproportionately activated in such cases. Building on this insight, we propose Parametric Knowledge Muting through FFN Suppression (ParamMute), a framework that improves contextual faithfulness by suppressing the activation of unfaithfulness-associated FFNs and calibrating the model toward retrieved knowledge. To evaluate our approach, we introduce CoFaithfulQA, a benchmark specifically designed to evaluate faithfulness in scenarios where internal knowledge conflicts with accurate external evidence. Experimental results show that ParamMute significantly enhances faithfulness across both CoFaithfulQA and the established ConFiQA benchmark, achieving substantial reductions in reliance on parametric memory. These findings underscore the importance of mitigating internal knowledge dominance and provide a new direction for improving LLM trustworthiness in RAG. All codes are available at https://github.com/OpenBMB/ParamMute.</p>
+      </details>
+      
 
       
 
@@ -1372,6 +1692,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        构建多模态上下文下的 RAG 评测基准，系统衡量多模态大模型利用外部知识的能力。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>With the rapid advancement of Multi-modal Large Language Models (MLLMs), their capability in understanding both images and text has greatly improved. However, their potential for leveraging multi-modal contextual information in Retrieval-Augmented Generation (RAG) remains largely underexplored. To address this gap, this paper introduces Multi-Modal Retrieval-Augmented Generation (M2RAG), a benchmark designed to evaluate the effectiveness of Multi-modal Large Language Models in leveraging knowledge from multi-modal retrieval documents. The benchmark comprises four tasks: image captioning, multi-modal question answering, multi-modal fact verification, and image reranking. All tasks are set in an open-domain setting, requiring RAG models to retrieve query-relevant information from a multi-modal document collection and use it as contextual input for RAG modeling. To enhance the context utilization capabilities of MLLMs, we also introduce Multi-Modal Retrieval-Augmented Instruction Tuning (MM-RAIT), an instruction tuning method that optimizes MLLMs within multi-modal contexts. Our experiments demonstrate the effectiveness of MM-RAIT by significantly improving the quality of responses generated by different RAG models, outperforming MiniCPM-V 2.6 and Qwen2-VL with 34% and 33% gains, respectively. All data and code are available at https://github.com/NEUIR/M2RAG.</p>
+      </details>
       
 
       
@@ -1414,6 +1746,18 @@
 
       
       
+      <div class="citation-description">
+        提出 Eurus 系列模型，用偏好树构造高质量偏好数据，显著提升开源模型的推理能力。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>We introduce Eurus, a suite of large language models (LLMs) optimized for reasoning. Finetuned from Mistral-7B and CodeLlama-70B, Eurus models achieve state-of-the-art results among open-source models on a diverse set of benchmarks covering mathematics, code generation, and logical reasoning problems. Notably, Eurus-70B beats GPT-3.5 Turbo in reasoning through a comprehensive benchmarking across 12 tests covering five tasks, and achieves a 33.3% pass@1 accuracy on LeetCode and 32.6% on TheoremQA, two challenging benchmarks, substantially outperforming existing open-source models by margins more than 13.3%. The strong performance of Eurus can be primarily attributed to UltraInteract, our newly-curated large-scale, high-quality alignment dataset specifically designed for complex reasoning tasks. UltraInteract can be used in both supervised fine-tuning and preference learning. For each instruction, it includes a preference tree consisting of (1) reasoning chains with diverse planning strategies in a unified format, (2) multi-turn interaction trajectories with the environment and the critique, and (3) pairwise data to facilitate preference learning. UltraInteract allows us to conduct an in-depth exploration of preference learning for reasoning tasks. Our investigation reveals that some well-established preference learning algorithms may be less suitable for reasoning tasks compared to their effectiveness in general conversations. Inspired by this, we derive a novel reward modeling objective which, together with UltraInteract, leads to a strong reward model.</p>
+      </details>
+      
 
       
 
@@ -1454,6 +1798,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 VisRAG，直接以图像形式检索并理解多模态文档，规避文本解析带来的信息损失。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Retrieval-augmented generation (RAG) is an effective technique that enables large language models (LLMs) to utilize external knowledge sources for generation. However, current RAG systems are solely based on text, rendering it impossible to utilize vision information like layout and images that play crucial roles in real-world multi-modality documents. In this paper, we introduce VisRAG, which tackles this issue by establishing a vision-language model (VLM)-based RAG pipeline. In this pipeline, instead of first parsing the document to obtain text, the document is directly embedded using a VLM as an image and then retrieved to enhance the generation of a VLM. Compared to traditional text-based RAG, VisRAG maximizes the retention and utilization of the data information in the original documents, eliminating the information loss introduced during the parsing process. We collect both open-source and synthetic data to train the retriever in VisRAG and explore a variety of generation methods. Experiments demonstrate that VisRAG outperforms traditional RAG in both the retrieval and generation stages, achieving a 20--40% end-to-end performance gain over traditional text-based RAG pipeline. Further analysis reveals that VisRAG is efficient in utilizing training data and demonstrates strong generalization capability, positioning it as a promising solution for RAG on multi-modality documents. Our code and data are available at https://github.com/openbmb/visrag.</p>
+      </details>
       
 
       
@@ -1496,6 +1852,18 @@
 
       
       
+      <div class="citation-description">
+        提出 RAG-DDR，用可微的数据奖励端到端优化检索增强生成，让检索器与生成器协同适配。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Retrieval-Augmented Generation (RAG) has proven its effectiveness in mitigating hallucinations in Large Language Models (LLMs) by retrieving knowledge from external resources. To adapt LLMs for the RAG systems, current approaches use instruction tuning to optimize LLMs, improving their ability to utilize retrieved knowledge. This supervised fine-tuning (SFT) approach focuses on equipping LLMs to handle diverse RAG tasks using different instructions. However, it trains RAG modules to overfit training signals and overlooks the varying data preferences among agents within the RAG system. In this paper, we propose a Differentiable Data Rewards (DDR) method, which end-to-end trains RAG systems by aligning data preferences between different RAG modules. DDR works by collecting the rewards to optimize each agent in the RAG system with the rollout method, which prompts agents to sample some potential responses as perturbations, evaluates the impact of these perturbations on the whole RAG system, and subsequently optimizes the agent to produce outputs that improve the performance of the RAG system. Our experiments on various knowledge-intensive tasks demonstrate that DDR significantly outperforms the SFT method, particularly for LLMs with smaller-scale parameters that depend more on the retrieved knowledge. Additionally, DDR exhibits a stronger capability to align the data preference between RAG modules. The DDR method makes the generation module more effective in extracting key information from documents and mitigating conflicts between parametric memory and external knowledge. All codes are available at https://github.com/OpenMatch/RAG-DDR.</p>
+      </details>
+      
 
       
 
@@ -1536,6 +1904,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 COAST，用交流式智能体构造调试数据，提升大模型的代码调试能力。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Code debugging is a vital stage of software development, essential for ensuring the reliability and performance of Large Language Models (LLMs) in the code generation task. Human debugging typically follows a multi-stage process, which includes Bug Localization, Bug Identification, Code Repair, and Code Recognition. However, existing code debugging benchmarks predominantly focus on the Code Repair stage, which offers only a limited perspective on evaluating the debugging capabilities of LLMs. In this paper, we introduce DEBUGEVAL, a comprehensive benchmark for evaluating the debugging abilities of LLMs by emulating the multi-stage human debugging process. Through evaluating on DEBUGEVAL, we observe that 7B-scale models consistently underperform compared to their larger counterparts, highlighting their limitations in comprehending code semantics. In this case, we propose the COmmunicative Agent-based data SynThesis (COAST) framework, which employs a multi-agent system to generate high-quality training data for supervised fine-tuning (SFT). Experimental results demonstrate that COAST-generated data outperform human-curated and GPT-4-generated data, enabling 7B-scale LLMs to achieve debugging performance comparable to GPT-3.5. All data and codes are available at https://github.com/NEUIR/COAST.</p>
+      </details>
       
 
       
@@ -1578,6 +1958,18 @@
 
       
       
+      <div class="citation-description">
+        利用记忆图增强大模型的专利匹配能力，服务知识产权管理与专利检索场景。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Intellectual Property (IP) management involves strategically protecting and utilizing intellectual assets to enhance organizational innovation, competitiveness, and value creation. Patent matching is a crucial task in intellectual property management, which facilitates the organization and utilization of patents. Existing models often rely on the emergent capabilities of Large Language Models (LLMs) and leverage them to identify related patents directly. However, these methods usually depend on matching keywords and overlook the hierarchical classification and categorical relationships of patents. In this paper, we propose MemGraph, a method that augments the patent matching capabilities of LLMs by incorporating a memory graph derived from their parametric memory. Specifically, MemGraph prompts LLMs to traverse their memory to identify relevant entities within patents, followed by attributing these entities to corresponding ontologies. After traversing the memory graph, we utilize extracted entities and ontologies to improve the capability of LLM in comprehending the semantics of patents. Experimental results on the PatentMatch dataset demonstrate the effectiveness of MemGraph, achieving a 17.68% performance improvement over baseline LLMs. The further analysis highlights the generalization ability of MemGraph across various LLMs, both in-domain and out-of-domain, and its capacity to enhance the internal reasoning processes of LLMs during patent matching. All data and codes are available at https://github.com/NEUIR/MemGraph.</p>
+      </details>
+      
 
       
 
@@ -1618,6 +2010,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出以笔记为中心的深度 RAG 框架 DeepNote，让检索与推理围绕结构化笔记逐层推进。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Retrieval-Augmented Generation (RAG) mitigates factual errors and hallucinations in Large Language Models (LLMs) for question-answering (QA) by incorporating external knowledge. However, existing adaptive RAG methods rely on LLMs to predict retrieval timing and directly use retrieved information for generation, often failing to reflect real information needs and fully leverage retrieved knowledge. We develop DeepNote, an adaptive RAG framework that achieves in-depth and robust exploration of knowledge sources through note-centric adaptive retrieval. DeepNote employs notes as carriers for refining and accumulating knowledge. During in-depth exploration, it uses these notes to determine retrieval timing, formulate retrieval queries, and iteratively assess knowledge growth, ultimately leveraging the best note for answer generation. Extensive experiments and analyses demonstrate that DeepNote significantly outperforms all baselines (+10.2% to +20.1%) and exhibits the ability to gather knowledge with both high density and quality. Additionally, DPO further improves the performance of DeepNote. The code and data are available at https://github.com/thunlp/DeepNote.</p>
+      </details>
       
 
       
@@ -1660,6 +2064,18 @@
 
       
       
+      <div class="citation-description">
+        提出 KBAlign，面向特定知识库做高效自适配，缓解垂直领域 RAG 的知识对齐难题。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Although retrieval-augmented generation (RAG) remains essential for knowledge-based question answering (KBQA), current paradigms face critical challenges under specific domains. Existing methods struggle with targeted adaptation on small-scale KBs: vanilla unsupervised training exhibits poor effectiveness, while fine-tuning incurs prohibitive costs of external signals. We present KBAlign, a self-supervised framework that enhances RAG systems through efficient model adaptation. Our key insight is to leverage the model's intrinsic capabilities for knowledge alignment through two innovative mechanisms: multi-grained self-annotation that captures global knowledge for data construction, and iterative tuning that accelerates convergence through self verification. This framework enables cost-effective model adaptation to specific textual KBs, without human supervision or external model assistance. Experiments demonstrate that KBAlign can achieve 90\% of the performance gain obtained through GPT-4-supervised adaptation, while relying entirely on self-annotation of much smaller models. KBAlign significantly improves downstream QA accuracy across multiple domains with tiny costs, particularly benefiting scenarios requiring deep knowledge integration from specialized corpora. We release our experimental data, models, and process analyses to the community for further exploration (https://github.com/thunlp/KBAlign).</p>
+      </details>
+      
 
       
 
@@ -1700,6 +2116,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 PersLLM 拟人化训练方法，让大语言模型形成稳定、可迁移的人格特征。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Large language models (LLMs) exhibit human-like intelligence, enabling them to simulate human behavior and support various applications that require both humanized communication and extensive knowledge reserves. Efforts are made to personify LLMs with special training data or hand-crafted prompts, while correspondingly faced with challenges such as insufficient data usage or rigid behavior patterns. Consequently, personified LLMs fail to capture personified knowledge or express persistent opinion. To fully unlock the potential of LLM personification, we propose PersLLM, a framework for better data construction and model tuning. For insufficient data usage, we incorporate strategies such as Chain-of-Thought prompting and anti-induction, improving the quality of data construction and capturing the personality experiences, knowledge, and thoughts more comprehensively. For rigid behavior patterns, we design the tuning process and introduce automated DPO to enhance the specificity and dynamism of the models’ personalities, which leads to a more natural opinion communication. Both automated metrics and expert human evaluations demonstrate the effectiveness of our approach. Case studies in human-machine interactions and multi-agent systems further suggest potential application scenarios and future directions for LLM personification.</p>
+      </details>
       
 
       
@@ -1742,6 +2170,18 @@
 
       
       
+      <div class="citation-description">
+        提出 ClueAnchor，以线索锚定的方式探索并优化知识推理，提升 RAG 对检索文档的利用率。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Retrieval-Augmented Generation (RAG) augments Large Language Models (LLMs) with external knowledge to improve factuality. However, existing RAG systems frequently underutilize the retrieved documents, failing to extract and integrate the key clues needed to support faithful and interpretable reasoning, especially in cases where relevant evidence is implicit, scattered, or obscured by noise. To address this issue, we propose ClueAnchor, a novel framework for enhancing RAG via clue-anchored reasoning exploration and optimization. ClueAnchor extracts key clues from retrieved content and generates multiple reasoning paths based on different knowledge configurations, optimizing the model by selecting the most appropriate reasoning path for the given context through reward-based preference optimization. Experiments show that ClueAnchor significantly outperforms prior RAG baselines in the completeness and robustness of reasoning. Further analysis confirms its strong resilience to noisy or partially relevant retrieved content, as well as its capability to identify supporting evidence even in the absence of explicit clue supervision during inference. All codes are available at https://github.com/thunlp/ClueAnchor.</p>
+      </details>
+      
 
       
 
@@ -1782,6 +2222,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 ReCUT，用逐步试探与偏好优化在推理长度和准确率之间取得平衡，缓解大模型“过度思考”。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Recent advances in Chain-of-Thought (CoT) prompting have substantially improved the reasoning capabilities of Large Language Models (LLMs). However, these methods often suffer from overthinking, leading to unnecessarily lengthy or redundant reasoning traces. Existing approaches attempt to mitigate this issue through curating multiple reasoning chains for training LLMs, but their effectiveness is often constrained by the quality of the generated data and prone to overfitting. To address the challenge, we propose Reasoning Compression Through Stepwise Trials (ReCUT), a novel method aimed at balancing the accuracy and length of reasoning trajectory. Specifically, ReCUT employs a stepwise exploration mechanism and a long-short switched sampling strategy, enabling LLMs to incrementally generate diverse reasoning paths. These paths are evaluated and used to construct preference pairs to train two specialized models (Gemini LLMs)—one optimized for reasoning accuracy, the other for shorter reasoning. A final integrated model is obtained by interpolating the parameters of these two models. Experimental results across multiple math reasoning datasets and backbone models demonstrate that ReCUT significantly reduces reasoning lengths by approximately 30-50%, while maintaining or improving reasoning accuracy compared to various baselines. All codes and data will be released via https://github.com/NEUIR/ReCUT.</p>
+      </details>
       
 
       
@@ -1824,6 +2276,18 @@
 
       
       
+      <div class="citation-description">
+        提出 ExpandR，让稠密检索器在 LLM 指导下超越原始查询做语义扩展，实现检索器与大模型联合优化。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Large language models (LLMs) have demonstrated significant potential in enhancing dense retrieval through query augmentation. However, most existing methods treat the LLM and the retriever as separate modules, overlooking the alignment between generation and ranking objectives. In this work, we propose ExpandR, a unified LLM-augmented dense retrieval framework that jointly optimizes both the LLM and the retriever. ExpandR employs the LLM to generate semantically rich query expansions, which are leveraged to enhance the retriever’s training. Simultaneously, the LLM is trained using Direct Preference Optimization (DPO), guided by a carefully designed reward function that balances retrieval effectiveness and generation consistency. This joint optimization paradigm enables mutual adaptation between the LLM and the retriever, resulting in query expansions that are both informative and well-suited for retrieval. Experimental results on multiple benchmarks show that ExpandR consistently outperforms strong baselines, achieving more than a 5% improvement in retrieval performance. All codes are available at https://github.com/NEUIR/ExpandR.</p>
+      </details>
+      
 
       
 
@@ -1864,6 +2328,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 RAGEval，面向特定垂直场景自动生成 RAG 评测数据集与对应评价指标。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Retrieval-Augmented Generation (RAG) is a powerful approach that enables large language models (LLMs) to incorporate external knowledge. However, evaluating the effectiveness of RAG systems in specialized scenarios remains challenging due to the high costs of data construction and the lack of suitable evaluation metrics. This paper introduces RAGEval, a framework designed to assess RAG systems across diverse scenarios by generating high-quality documents, questions, answers, and references through a schema-based pipeline. With a focus on factual accuracy, we propose three novel metrics—Completeness, Hallucination, and Irrelevance—to evaluate LLM-generated responses rigorously. Experimental results show that RAGEval outperforms zero-shot and one-shot methods in terms of clarity, safety, conformity, and richness of generated samples. Furthermore, the use of LLMs for scoring the proposed metrics demonstrates a high level of consistency with human evaluations. RAGEval establishes a new paradigm for evaluating RAG systems in real-world applications. The code and dataset are released at https://github.com/OpenBMB/RAGEval.</p>
+      </details>
       
 
       
@@ -1906,6 +2382,18 @@
 
       
       
+      <div class="citation-description">
+        提出以“评判者”模型做裁判的 RAG 评测框架，用成对比较缓解现有自动指标的评分偏差。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Retrieval-Augmented Generation (RAG) has proven its effectiveness in alleviating hallucinations for Large Language Models (LLMs). However, existing automated evaluation metrics cannot fairly evaluate the outputs generated by RAG models during training and evaluation. LLM-based judgment models provide the potential to produce high-quality judgments, but they are highly sensitive to evaluation prompts, leading to inconsistencies when judging the output of RAG models. This paper introduces the Judge-Consistency (ConsJudge) method, which aims to enhance LLMs to generate more accurate evaluations for RAG models. Specifically, ConsJudge prompts LLMs to generate different judgments based on various combinations of judgment dimensions, utilizes the judge-consistency to evaluate these judgments, and selects the chosen and rejected judgments for DPO training. Our experiments show that ConsJudge can effectively provide more accurate judgments for optimizing RAG models across various RAG models and datasets. Further analysis reveals that judgments generated by ConsJudge have a high agreement with the superior LLM. All codes are available at https://github.com/OpenBMB/ConsJudge.</p>
+      </details>
+      
 
       
 
@@ -1946,6 +2434,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 RankCoT，用排序式思维链对检索到的知识做精炼重排，提升 RAG 对外部知识的利用效率。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Retrieval-Augmented Generation (RAG) enhances the performance of Large Language Models (LLMs) by incorporating external knowledge. However, LLMs still encounter challenges in effectively utilizing the knowledge from retrieved documents, often being misled by irrelevant or noisy information. To address this issue, we introduce RankCoT, a knowledge refinement method that incorporates reranking signals in generating CoT-based summarization for knowledge refinement based on given query and all retrieval documents. During training, RankCoT prompts the LLM to generate Chain-of-Thought (CoT) candidates based on the query and individual documents. It then fine-tunes the LLM to directly reproduce the best CoT from these candidate outputs based on all retrieved documents, which requires LLM to filter out irrelevant documents during generating CoT-style summarization. Additionally, RankCoT incorporates a self-reflection mechanism that further refines the CoT outputs, resulting in higher-quality training data. Our experiments demonstrate the effectiveness of RankCoT, showing its superior performance over other knowledge refinement models. Further analysis reveals that RankCoT can provide shorter but effective refinement results, enabling the generator to produce more accurate answers. All code and data are available at https://github.com/NEUIR/RankCoT.</p>
+      </details>
       
 
       
@@ -1988,6 +2488,18 @@
 
       
       
+      <div class="citation-description">
+        系统分析降维在高效稠密检索系统中的作用，为向量压缩提供实证依据。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Dense retrievers utilize pretrained language models to encode queries and documents as high-dimensional embeddings for retrieval. Nevertheless, these high-dimensional embeddings usually result in more expensive index storage and higher retrieval latency. In this...</p>
+      </details>
+      
 
       
 
@@ -2028,6 +2540,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 Chameleon，面向局部偏斜数据设计更新高效的学习型索引结构。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Recently, learned indexes are assisting and are being adopted to replace traditional indexes for their low memory usage and high query performance. However, existing learned indexes suffer in query efficiency when dealing with locally skewed data distributions which may be caused or exacerbated by ubiquitous updates. Frequent model retraining and reconstruction is required under this circumstance. To address this issue, we present Chameleon, an adaptive learned index for locally skewed data especially in the context of frequent updates. We propose a metric for measuring local skewness, based on which we employ Multi-Agent Reinforcement Learning to assist in locating locally skewed regions and optimizing index structures. Additionally, to reduce the blocking time caused by index model retraining, we propose a lightweight lock named the Interval Lock to achieve a non-blocking retraining. Extensive experiments demonstrate that, without costing more memory, Chameleon outperforms the state-of-the-art learned indexes by up to 3.75 x and 4.37 x in lookup times for read-only and mixed workloads, respectively, and it accelerates update processing by up to 2.92 x.</p>
+      </details>
       
 
       
@@ -2070,6 +2594,18 @@
 
       
       
+      <div class="citation-description">
+        发布中文多参考文本简化数据集 MCTS，填补中文文本简化评测资源的空白。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Text simplification aims to make the text easier to understand by applying rewriting transformations. There has been very little research on Chinese text simplification for a long time. The lack of generic evaluation data is an essential reason for this phenomenon. In this paper, we introduce MCTS, a multi-reference Chinese text simplification dataset. We describe the annotation process of the dataset and provide a detailed analysis. Furthermore, we evaluate the performance of several unsupervised methods and advanced large language models. We additionally provide Chinese text simplification parallel data that can be used for training, acquired by utilizing machine translation and English text simplification. We hope to build a basic understanding of Chinese text simplification through the foundational work and provide references for future research.</p>
+      </details>
+      
 
       
 
@@ -2110,6 +2646,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 Fusion-in-T5，把多种文档排序信号统一进 T5 重排序模型，提升检索效果。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Common document ranking pipelines in search systems are cascade systems that involve multiple ranking layers to integrate different information step-by-step. In this paper, we propose a novel re-ranker Fusion-in-T5 (FiT5), which integrates text matching information, ranking features, and global document information into one single unified model via templated-based input and global attention. Experiments on passage ranking benchmarks MS MARCO and TREC DL show that FiT5, as one single model, significantly improves ranking performance over complex cascade pipelines. Analysis finds that through attention fusion, FiT5 jointly utilizes various forms of ranking information via gradually attending to related documents and ranking features, and improves the detection of subtle nuances. Our code is open-sourced at https://github.com/OpenMatch/FiT5.</p>
+      </details>
       
 
       
@@ -2152,6 +2700,18 @@
 
       
       
+      <div class="citation-description">
+        提出 Toolink，用“解题链”在开源模型上同时完成工具创建与工具调用。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Large Language Models (LLMs) have demonstrated remarkable progress in utilizing tools, but their closed-source nature and high inference costs pose limitations on their adaptability, necessitating a valid method that leverages smaller, open-sourced models. In this paper, we introduce Toolink, a comprehensive framework that performs task-solving by first creating a toolkit and then integrating the planning and calling of tools through a chain-of-solving (CoS) approach. We first validate the efficacy of Toolink in harnessing the model’s creativity and CoS ability on ChatGPT. Subsequently, we curate CoS-GPT, a chain-of-solving dataset designed for tool-using, and finetune the LLaMA-7B model. It results in LLaMA-CoS, a powerful open-source model with advanced tool-planning and tool-calling capabilities. Evaluation of diverse tasks from BIG-bench demonstrates its CoS ability matches that of ChatGPT while its performance surpasses the chain-of-thought approach. Further studies highlight the generalization of LLaMA-CoS to unseen tasks and showcase its capability in using toolkits not explicitly tailored for the target task, affirming its robustness in real-world scenarios. All codes and data are released.</p>
+      </details>
+      
 
       
 
@@ -2192,6 +2752,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 SINGLE，用大模型建模用户浏览流中的长期偏好与即时兴趣，提升文章推荐效果。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>This paper proposes the USer ViewING FLow ModEling (SINGLE) method for the article recommendation task, which models the user constant preference and instant interest from user-clicked articles. Specifically, we first employ a user constant viewing flow modeling method to summarize the user's general interest to recommend articles. In this case, we utilize Large Language Models (LLMs) to capture constant user preferences from previously clicked articles, such as skills and positions. Then we design the user instant viewing flow modeling method to build interactions between user-clicked article history and candidate articles. It attentively reads the representations of user-clicked articles and aims to learn the user's different interest views to match the candidate article. Our experimental results on the Alibaba Technology Association (ATA) website show the advantage of SINGLE, achieving a 2.4% improvement over previous baseline models in the online A/B test. Our further analyses illustrate that SINGLE has the ability to build a more tailored recommendation system by mimicking different article viewing behaviors of users and recommending more appropriate and diverse articles to match user interests.</p>
+      </details>
       
 
       
@@ -2234,6 +2806,18 @@
 
       
       
+      <div class="citation-description">
+        通过规模化生成高质量合成查询—候选对，缓解法律案例检索中的标注稀缺问题。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Legal case retrieval (LCR) aims to provide similar cases as references for a given fact description. This task is crucial for promoting consistent judgments in similar cases, effectively enhancing judicial fairness and improving work efficiency for judges. However, existing works face two main challenges for real-world applications: existing works mainly focus on case-to-case retrieval using lengthy queries, which does not match real-world scenarios; and the limited data scale, with current datasets containing only hundreds of queries, is insufficient to satisfy the training requirements of existing data-hungry neural models. To address these issues, we introduce an automated method to construct synthetic query-candidate pairs and build the largest LCR dataset to date, LEAD, which is hundreds of times larger than existing datasets. This data construction method can provide ample training signals for LCR models. Experimental results demonstrate that model training with our constructed data can achieve state-of-the-art results on two widely-used LCR benchmarks. Besides, the construction method can also be applied to civil cases and achieve promising results. The data and codes can be found in https://github.com/thunlp/LEAD.</p>
+      </details>
+      
 
       
 
@@ -2274,6 +2858,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 MatPlotAgent 方法与评测基准，让大模型智能体端到端完成科研数据可视化任务。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Scientific data visualization plays a crucial role in research by enabling the direct display of complex information and assisting researchers in identifying implicit patterns. Despite its importance, the use of Large Language Models (LLMs) for scientific data visualization remains rather unexplored. In this study, we introduce MatPlotAgent, an efficient model-agnostic LLM agent framework designed to automate scientific data visualization tasks. Leveraging the capabilities of both code LLMs and multi-modal LLMs, MatPlotAgent consists of three core modules: query understanding, code generation with iterative debugging, and a visual feedback mechanism for error correction. To address the lack of benchmarks in this field, we present MatPlotBench, a high-quality benchmark consisting of 100 human-verified test cases. Additionally, we introduce a scoring approach that utilizes GPT-4V for automatic evaluation. Experimental results demonstrate that MatPlotAgent can improve the performance of various LLMs, including both commercial and open-source models. Furthermore, the proposed evaluation method shows a strong correlation with human-annotated scores.</p>
+      </details>
       
 
       
@@ -2316,6 +2912,18 @@
 
       
       
+      <div class="citation-description">
+        提出 INTERVENOR，用交互式修复链模拟人类调试过程，分代码诊断与代码修复两步提升大模型编程能力。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>This paper introduces INTERVENOR (INTERactiVE chaiN Of Repair), a system designed to emulate the interactive code repair processes observed in humans, encompassing both code diagnosis and code repair. INTERVENOR prompts Large Language Models (LLMs) to play distinct roles during the code repair process, functioning as both a Code Learner and a Code Teacher. Specifically, the Code Learner is tasked with adhering to instructions to generate or repair code, while the Code Teacher is responsible for crafting a Chain-of-Repair (CoR) to serve as guidance for the Code Learner. During generating the CoR, the Code Teacher needs to check the generated codes from Code Learner and reassess how to address code bugs based on error feedback received from compilers. Experimental results demonstrate that INTERVENOR surpasses baseline models, exhibiting improvements of approximately 18% and 4.3% over GPT-3.5 in code generation and code translation tasks, respectively. Our further analyses show that CoR is effective to illuminate the reasons behind bugs and outline solution plans in natural language. With the feedback of code compilers, INTERVENOR can accurately identify syntax errors and assertion errors and provide precise instructions to repair codes. All data and codes are available at [https://github.com/NEUIR/INTERVENOR](https://github.com/NEUIR/INTERVENOR).</p>
+      </details>
+      
 
       
 
@@ -2356,6 +2964,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 MARVEL，通过视觉模块插件为稠密检索注入多模态能力，把查询与多模态文档映射到同一表示空间。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>This paper proposes Multi-modAl Retrieval model via Visual modulE pLugin (MARVEL), which learns an embedding space for queries and multi-modal documents to conduct retrieval. MARVEL encodes queries and multi-modal documents with a unified encoder model, which helps to alleviate the modality gap between images and texts. Specifically, we enable the image understanding ability of the well-trained dense retriever, T5-ANCE, by incorporating the visual module’s encoded image features as its inputs. To facilitate the multi-modal retrieval tasks, we build the ClueWeb22-MM dataset based on the ClueWeb22 dataset, which regards anchor texts as queries, and extracts the related text and image documents from anchor-linked web pages. Our experiments show that MARVEL significantly outperforms the state-of-the-art methods on the multi-modal retrieval dataset WebQA and ClueWeb22-MM. MARVEL provides an opportunity to broaden the advantages of text retrieval to the multi-modal scenario. Besides, we also illustrate that the language model has the ability to extract image semantics and partly map the image features to the input word embedding space. All codes are available at https://github.com/OpenMatch/MARVEL.</p>
+      </details>
       
 
       
@@ -2398,6 +3018,18 @@
 
       
       
+      <div class="citation-description">
+        构建开源知识增强多语种监督微调数据集 UltraLink，缓解多语种场景下 SFT 数据稀缺的问题。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Open-source large language models (LLMs) have gained significant strength across diverse fields. Nevertheless, the majority of studies primarily concentrate on English, with only limited exploration into the realm of multilingual abilities. In this work, we therefore construct an open-source multilingual supervised fine-tuning dataset. Different from previous works that simply translate English instructions, we consider both the language-specific and language-agnostic abilities of LLMs. Firstly, we introduce a knowledge-grounded data augmentation approach to elicit more language-specific knowledge of LLMs, improving their ability to serve users from different countries. Moreover, we find modern LLMs possess strong cross-lingual transfer capabilities, thus repeatedly learning identical content in various languages is not necessary. Consequently, we can substantially prune the language-agnostic supervised fine-tuning (SFT) data without any performance degradation, making multilingual SFT more efficient. The resulting UltraLink dataset comprises approximately 1 million samples across five languages (i.e., En, Zh, Ru, Fr, Es), and the proposed data construction method can be easily extended to other languages. UltraLink-LM, which is trained on the UltraLink dataset, outperforms several representative baselines across many tasks.</p>
+      </details>
+      
 
       
 
@@ -2438,6 +3070,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出神经网页抽取方法，从网页中自动识别并抽取正文，为预训练语料清洗提供高质量数据。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>The web contains large-scale, diverse, and abundant information to satisfy the information-seeking needs of humans. Through meticulous data collection, preprocessing, and curation, webpages can be used as a fundamental data resource for language model pretraining. However, when confronted with the progressively revolutionized and intricate nature of webpages, rule-based/feature-based web scrapers are becoming increasingly inadequate. This paper presents a simple, fast, and effective Neural web Scraper (NeuScraper) to help extract primary and clean text contents from webpages. Experimental results show that NeuScraper surpasses the baseline scrapers by achieving more than a 20% improvement, demonstrating its potential in extracting higher-quality data to facilitate the language model pretraining. All of the code is available at https://github.com/OpenMatch/NeuScraper.</p>
+      </details>
       
 
       
@@ -2480,6 +3124,18 @@
 
       
       
+      <div class="citation-description">
+        提出 TASTE，用文本匹配完成序列推荐，缓解协同过滤中的流行度偏差。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>This paper proposes Text mAtching based SequenTial rEcommenda-tion model (TASTE), which maps items and users in an embedding space and recommends items by matching their text representations. TASTE verbalizes items and user-item interactions using identifiers and attributes of items. To better characterize user behaviors, TASTE additionally proposes an attention sparsity method, which enables TASTE to model longer user-item interactions by reducing the self-attention computations during encoding. Our experiments show that TASTE outperforms the state-of-the-art methods on widely used sequential recommendation datasets. TASTE alleviates the cold start problem by representing long-tail items using full-text modeling and bringing the benefits of pretrained language models to recommendation systems. Our further analyses illustrate that TASTE significantly improves the recommendation accuracy by reducing the popularity bias of previous item id based recommendation models and returning more appropriate and text-relevant items to satisfy users. All codes are available at https://github.com/OpenMatch/TASTE.</p>
+      </details>
+      
 
       
 
@@ -2520,6 +3176,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 UniVL-DR，为多模态检索学习统一的视觉—语言表示空间。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>This paper presents Universal Vision-Language Dense Retrieval (UniVL-DR), which builds a unified model for multi-modal retrieval. UniVL-DR encodes queries and multi-modality resources in an embedding space for searching candidates from different modalities. To learn a unified embedding space for multi-modal retrieval, UniVL-DR proposes two techniques: 1) Universal embedding optimization strategy, which contrastively optimizes the embedding space using the modality-balanced hard negatives; 2) Image verbalization method, which bridges the modality gap between images and texts in the raw data space. UniVL-DR achieves the state-of-the-art on the multi-modal open-domain question answering benchmark, WebQA, and outperforms all retrieval models on the two subtasks, text-text retrieval and text-image retrieval. It demonstrates that universal multi-modal search is feasible to replace the divide-and-conquer pipeline with a united model and also benefits single/cross modality tasks. All source codes of this work are available at https://github.com/OpenMatch/UniVL-DR.</p>
+      </details>
       
 
       
@@ -2562,6 +3230,18 @@
 
       
       
+      <div class="citation-description">
+        发布 OpenMatch-v2，一个面向多模态、基于预训练语言模型的一站式检索工具包。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Pre-trained language models (PLMs) have emerged as the foundation of the most advanced Information Retrieval (IR) models. Powered by PLMs, the latest IR research has proposed novel models, new domain adaptation algorithms as well as enlarged datasets. In this paper, we present a Python-based IR toolkit OpenMatch-v2. As a full upgrade of OpenMatch proposed in 2021, OpenMatch-v2 incorporates the most recent advancements of PLM-based IR research, providing support for new, cross-modality models and enhanced domain adaptation techniques with a streamlined, optimized infrastructure. The code of OpenMatch is publicly available at https://github.com/OpenMatch/OpenMatch.</p>
+      </details>
+      
 
       
 
@@ -2602,6 +3282,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 SANTA，用结构感知的预训练让语言模型更好编码结构化数据，提升结构化数据上的稠密检索效果。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>This paper presents Structure Aware Dense Retrieval (SANTA) model, which encodes user queries and structured data in one universal embedding space for retrieving structured data. SANTA proposes two pretraining methods to make language models structure-aware and learn effective representations for structured data: 1) Structured Data Alignment, which utilizes the natural alignment relations between structured data and unstructured data for structure-aware pretraining. It contrastively trains language models to represent multi-modal text data and teaches models to distinguish matched structured data for unstructured texts. 2) Masked Entity Prediction, which designs an entity-oriented mask strategy and asks language models to fill in the masked entities. Our experiments show that SANTA achieves state-of-the-art on code search and product search and conducts convincing results in the zero-shot setting. SANTA learns tailored representations for multi-modal text data by aligning structured and unstructured data pairs and capturing structural semantics by masking and predicting entities in the structured data. All codes are available at https://github.com/OpenMatch/OpenMatch.</p>
+      </details>
       
 
       
@@ -2644,6 +3336,18 @@
 
       
       
+      <div class="citation-description">
+        研究多意图文本修订中的前缀迁移机制，用共享前缀刻画不同编辑意图，提升修订质量。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Text revision is a necessary process to improve text quality. During this process, writers constantly edit texts out of different edit intentions. Identifying edit intention for a raw text is always an ambiguous work, and most previous work on revision systems mainly focuses on editing texts according to one specific edit intention. In this work, we aim to build a multi-intent text revision system that could revise texts without explicit intent annotation. Our system is based on prefix-tuning, which first gets prefixes for every edit intent, and then trains a prefix transfer module, enabling the system to selectively leverage the knowledge from various prefixes according to the input text. We conduct experiments on the IteraTeR dataset, and the results show that our system outperforms baselines. The system can significantly improve the SARI score with more than 3% improvements, which thrives on the learned editing intention prefixes.</p>
+      </details>
+      
 
       
 
@@ -2684,6 +3388,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 P3 Ranker，用基于提示的预训练缓解预训练与排序微调之间的任务与数据鸿沟。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Compared to other language tasks, applying pre-trained language models (PLMs) for search ranking often requires more nuances and training signals. In this paper, we identify and study the two mismatches between pre-training and ranking fine-tuning: the training schema gap regarding the differences in training objectives and model architectures, and the task knowledge gap considering the discrepancy between the knowledge needed in ranking and that learned during pre-training. To mitigate these gaps, we propose Pre-trained, Prompt-learned and Pre-finetuned Neural Ranker (P3 Ranker). P3 Ranker leverages prompt-based learning to convert the ranking task into a pre-training like schema and uses pre-finetuning to initialize the model on intermediate supervised tasks. Experiments on MS MARCO and Robust04 show the superior performances of P3 Ranker in few-shot ranking. Analyses reveal that P3 Ranker is able to better accustom to the ranking task through prompt-based learning and retrieve necessary ranking-oriented knowledge gleaned in pre-finetuning, resulting in data-efficient PLM adaptation. Our code is available at https://github.com/NEUIR/P3Ranker.</p>
+      </details>
       
 
       
@@ -2726,6 +3442,18 @@
 
       
       
+      <div class="citation-description">
+        用条件自编码器对稠密检索向量做降维，在保持检索效果的同时显著降低存储与计算成本。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Dense retrievers encode queries and documents and map them in an embedding space using pre-trained language models. These embeddings need to be high-dimensional to fit training signals and guarantee the retrieval effectiveness of dense retrievers. However, these high-dimensional embeddings lead to larger index storage and higher retrieval latency. To reduce the embedding dimensions of dense retrieval, this paper proposes a Conditional Autoencoder (ConAE) to compress the high-dimensional embeddings to maintain the same embedding distribution and better recover the ranking features. Our experiments show that ConAE is effective in compressing embeddings by achieving comparable ranking performance with its teacher model and making the retrieval system more efficient. Our further analyses show that ConAE can alleviate the redundancy of the embeddings of dense retrieval with only one linear layer. All codes of this work are available at https://github.com/NEUIR/ConAE.</p>
+      </details>
+      
 
       
 
@@ -2766,6 +3494,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        面向语法纠错提出多假设神经质量评估方法，减少虚假纠错与漏纠。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Grammatical Error Correction (GEC) aims to correct writing errors and help language learners improve their writing skills. However, existing GEC models tend to produce spurious corrections or fail to detect lots of errors. The quality estimation model is necessary to ensure learners get accurate GEC results and avoid misleading from poorly corrected sentences. Well-trained GEC models can generate several high-quality hypotheses through decoding, such as beam search, which provide valuable GEC evidence and can be used to evaluate GEC quality. However, existing models neglect the possible GEC evidence from different hypotheses. This paper presents the Neural Verification Network (VERNet) for GEC quality estimation with multiple hypotheses. VERNet establishes interactions among hypotheses with a reasoning graph and conducts two kinds of attention mechanisms to propagate GEC evidence to verify the quality of generated hypotheses. Our experiments on four GEC datasets show that VERNet achieves state-of-the-art grammatical error detection performance, achieves the best quality estimation results, and significantly improves GEC performance by reranking hypotheses. All data and source codes are available at https://github.com/thunlp/VERNet.</p>
+      </details>
       
 
       
@@ -2808,6 +3548,18 @@
 
       
       
+      <div class="citation-description">
+        提出对比式双重学习，增强稠密检索表示的鲁棒性。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Dense retrieval conducts text retrieval in the embedding space and has shown many advantages compared to sparse retrieval. Existing dense retrievers optimize representations of queries and documents with contrastive training and map them to the embedding space. The embedding space is optimized by aligning the matched query-document pairs and pushing the negative documents away from the query. However, in such training paradigm, the queries are only optimized to align to the documents and are coarsely positioned, leading to an anisotropic query embedding space. In this paper, we analyze the embedding space distributions and propose an effective training paradigm, Contrastive Dual Learning for Approximate Nearest Neighbor (DANCE) to learn fine-grained query representations for dense retrieval. DANCE incorporates an additional dual training object of query retrieval, inspired by the classic information retrieval training axiom, query likelihood. With contrastive learning, the dual training object of DANCE learns more tailored representations for queries and documents to keep the embedding space smooth and uniform, thriving on the ranking performance of DANCE on the MS MARCO document retrieval task. Different from ANCE that only optimized with the document retrieval task, DANCE concentrates the query embeddings closer to document representations while making the document distribution more discriminative. Such concentrated query embedding distribution assigns more uniform negative sampling probabilities to queries and helps to sufficiently optimize query representations in the query retrieval task. Our codes are released at https://github.com/thunlp/DANCE.</p>
+      </details>
+      
 
       
 
@@ -2848,6 +3600,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        开源神经信息检索研究库 OpenMatch，提供模块化、可复现的检索模型与实验框架。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>OpenMatch is a Python-based library that serves for Neural Information Retrieval (Neu-IR) research. It provides self-contained neural and traditional IR modules, making it easy to build customized and higher-capacity IR systems. In order to develop the advantages of Neu-IR models for users, OpenMatch provides implementations of recent neural IR models, complicated experiment instructions, and advanced few-shot training methods. OpenMatch reproduces corresponding ranking results of previous work on widely-used IR benchmarks, liberating users from surplus labor in baseline reimplementation. Our OpenMatch-based solutions conduct top-ranked empirical results on various ranking tasks, such as ad hoc retrieval and conversational retrieval, illustrating the convenience of OpenMatch to facilitate building an effective IR system. The library, experimental methodologies and results of OpenMatch are all publicly available at https://github.com/thunlp/OpenMatch.</p>
+      </details>
       
 
       
@@ -2890,6 +3654,18 @@
 
       
       
+      <div class="citation-description">
+        面向小样本对话检索，提出少样本对话稠密检索方法，缓解对话查询理解难的问题。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Dense retrieval (DR) has the potential to resolve the query understanding challenge in conversational search by matching in the learned embedding space. However, this adaptation is challenging due to DR models' extra needs for supervision signals and the long-tail nature of conversational search. In this paper, we present a Conversational Dense Retrieval system, ConvDR, that learns contextualized embeddings for multi-turn conversational queries and retrieves documents solely using embedding dot products. In addition, we grant ConvDR few-shot ability using a teacher-student framework, where we employ an ad hoc dense retriever as the teacher, inherit its document encodings, and learn a student query encoder to mimic the teacher embeddings on oracle reformulated queries. Our experiments on TREC CAsT and OR-QuAC demonstrate ConvDR's effectiveness in both few-shot and fully-supervised settings. It outperforms previous systems that operate in the sparse word space, matches the retrieval accuracy of oracle query reformulations, and is also more efficient thanks to its simplicity. Our analyses reveal that the advantages of ConvDR come from its ability to capture informative context while ignoring the unrelated context in previous conversation rounds. This makes ConvDR more effective as conversations evolve while previous systems may get confused by the increased noise from previous turns. Our code is publicly available at https://github.com/thunlp/ConvDR.</p>
+      </details>
+      
 
       
 
@@ -2930,6 +3706,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        研究开放域关键词抽取中全局信息量的建模，提升抽取短语的代表性。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Open-domain KeyPhrase Extraction (KPE) aims to extract keyphrases from documents without domain or quality restrictions, e.g., web pages with variant domains and qualities. Recently, neural methods have shown promising results in many KPE tasks due to their powerful...</p>
+      </details>
       
 
       
@@ -2972,6 +3760,18 @@
 
       
       
+      <div class="citation-description">
+        构建 TIAGE 基准，评测对话系统的话题转移感知与自然过渡能力。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Human conversations naturally evolve around different topics and fluently move between them. In research on dialog systems, the ability to actively and smoothly transition to new topics is often ignored. In this paper we introduce TIAGE, a new topic-shift aware dialog benchmark constructed utilizing human annotations on topic shifts. Based on TIAGE, we introduce three tasks to investigate different scenarios of topic-shift modeling in dialog settings: topic-shift detection, topic-shift triggered response generation and topic-aware dialog generation. Experiments on these tasks show that the topic-shift signals in TIAGE are useful for topic-shift response generation. On the other hand, dialog systems still struggle to decide when to change topic. This indicates further research is needed in topic-shift aware dialog modeling.</p>
+      </details>
+      
 
       
 
@@ -3012,6 +3812,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出元学习式的合成弱监督适配方法，让神经检索在小样本、跨域场景下依然可以获得有效训练信号。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>The effectiveness of Neural Information Retrieval (Neu-IR) often depends on a large scale of in-domain relevance training signals, which are not always available in real-world ranking scenarios. To democratize the benefits of Neu-IR, this paper presents MetaAdaptRank, a domain adaptive learning method that generalizes Neu-IR models from label-rich source domains to few-shot target domains. Drawing on source-domain massive relevance supervision, MetaAdaptRank contrastively synthesizes a large number of weak supervision signals for target domains and meta-learns to reweight these synthetic “weak” data based on their benefits to the target-domain ranking accuracy of Neu-IR models. Experiments on three TREC benchmarks in the web, news, and biomedical domains show that MetaAdaptRank significantly improves the few-shot ranking accuracy of Neu-IR models. Further analyses indicate that MetaAdaptRank thrives from both its contrastive weak data synthesis and meta-reweighted data selection. The code and data of this paper can be obtained from https://github.com/thunlp/MetaAdaptRank.</p>
+      </details>
       
 
       
@@ -3054,6 +3866,18 @@
 
       
       
+      <div class="citation-description">
+        通过学习风格实例支撑的隐空间，在无平行语料条件下完成文本风格迁移。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Text style transfer pursues altering the style of a sentence while remaining its main content unchanged. Due to the lack of parallel corpora, most recent work focuses on unsupervised methods and has achieved noticeable progress. Nonetheless, the intractability of completely disentangling content from style for text leads to a contradiction of content preservation and style transfer accuracy. To address this problem, we propose a style instance supported method, StyIns. Instead of representing styles with embeddings or latent variables learned from single sentences, our model leverages the generative flow technique to extract underlying stylistic properties from multiple instances of each style, which form a more discriminative and expressive latent style space. By combining such a space with the attention-based structure, our model can better maintain the content and simultaneously achieve high transfer accuracy. Furthermore, the proposed method can be flexibly extended to semi-supervised learning so as to utilize available limited paired data. Experiments on three transfer tasks, sentiment modification, formality rephrasing, and poeticness generation, show that StyIns obtains a better balance between content and style, outperforming several recent baselines.</p>
+      </details>
+      
 
       
 
@@ -3094,6 +3918,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出选择性弱监督方法，利用锚文本—文档关系为神经检索构造训练信号，摆脱大规模标注依赖。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>This paper democratizes neural information retrieval to scenarios where large scale relevance training signals are not available. We revisit the classic IR intuition that anchor-document relations approximate query-document relevance and propose a reinforcement weak supervision selection method, ReInfoSelect, which learns to select anchor-document pairs that best weakly supervise the neural ranker (action), using the ranking performance on a handful of relevance labels as the reward. Iteratively, for a batch of anchor-document pairs, ReInfoSelect back propagates the gradients through the neural ranker, gathers its NDCG reward, and optimizes the data selection network using policy gradients, until the neural ranker’s performance peaks on target relevance metrics (convergence). In our experiments on three TREC benchmarks, neural rankers trained by ReInfoSelect, with only publicly available anchor data, significantly outperform feature-based learning to rank methods and match the effectiveness of neural rankers trained with private commercial search logs. Our analyses show that ReInfoSelect effectively selects weak supervision signals based on the stage of the neural ranker training, and intuitively picks anchor-document pairs similar to query-document pairs.</p>
+      </details>
       
 
       
@@ -3136,6 +3972,18 @@
 
       
       
+      <div class="citation-description">
+        把开放域事实抽取与验证迁移到 COVID-FACT 科学事实核查场景，缓解领域训练数据不足的问题。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>With the epidemic of COVID-19, verifying the scientifically false online information, such as fake news and maliciously fabricated statements, has become crucial. However, the lack of training data in the scientific domain limits the performance of fact verification models. This paper proposes an in-domain language modeling method for fact extraction and verification systems. We come up with SciKGAT to combine the advantages of open-domain literature search, state-of-the-art fact verification systems and in-domain medical knowledge through language modeling. Our experiments on SCIFACT, a dataset of expert-written scientific fact verification, show that SciKGAT achieves 30% absolute improvement on precision. Our analyses show that such improvement thrives from our in-domain language model by picking up more related evidence pieces and accurate fact verification. Our codes and data are released via Github.</p>
+      </details>
+      
 
       
 
@@ -3176,6 +4024,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        在语言表示学习中引入指代推理任务，让预训练模型显式习得共指理解能力。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Language representation models such as BERT could effectively capture contextual semantic information from plain text, and have been proved to achieve promising results in lots of downstream NLP tasks with appropriate fine-tuning. However, most existing language representation models cannot explicitly handle coreference, which is essential to the coherent understanding of the whole discourse. To address this issue, we present CorefBERT, a novel language representation model that can capture the coreferential relations in context. The experimental results show that, compared with existing baseline models, CorefBERT can achieve significant improvements consistently on various downstream NLP tasks that require coreferential reasoning, while maintaining comparable performance to previous models on other common NLP tasks. The source code and experiment details of this paper can be obtained from https://github.com/thunlp/CorefBERT.</p>
+      </details>
       
 
       
@@ -3218,6 +4078,18 @@
 
       
       
+      <div class="citation-description">
+        提出核图注意力网络 KGAN，用核池化对证据图做细粒度建模，提升事实验证的推理精度。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Fact Verification requires fine-grained natural language inference capability that finds subtle clues to identify the syntactical and semantically correct but not well-supported claims. This paper presents Kernel Graph Attention Network (KGAT), which conducts more fine-grained fact verification with kernel-based attentions. Given a claim and a set of potential evidence sentences that form an evidence graph, KGAT introduces node kernels, which better measure the importance of the evidence node, and edge kernels, which conduct fine-grained evidence propagation in the graph, into Graph Attention Networks for more accurate fact verification. KGAT achieves a 70.38% FEVER score and significantly outperforms existing fact verification models on FEVER, a large-scale benchmark for fact verification. Our analyses illustrate that, compared to dot-product attentions, the kernel-based attention concentrates more on relevant evidence sentences and meaningful clues in the evidence graph, which is the main source of KGAT’s effectiveness. All source codes of this work are available at https://github.com/thunlp/KernelGAT.</p>
+      </details>
+      
 
       
 
@@ -3258,6 +4130,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 ConceptFlow，把对话生成建模为常识知识图谱上的引导式游走，让回复围绕相关概念自然展开。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Human conversations naturally evolve around related concepts and hop to distant concepts. This paper presents a new conversation generation model, ConceptFlow, which leverages commonsense knowledge graphs to explicitly model conversation flows. By grounding conversations to the concept space, ConceptFlow represents the potential conversation flow as traverses in the concept space along commonsense relations. The traverse is guided by graph attentions in the concept graph, moving towards more meaningful directions in the concept space, in order to generate more semantic and informative responses. Experiments on Reddit conversations demonstrate ConceptFlow’s effectiveness over previous knowledge-aware conversation models and GPT-2 based models while using 70% fewer parameters, confirming the advantage of explicit modeling conversation structures. All source codes of this work are available at https://github.com/thunlp/ConceptFlow.</p>
+      </details>
       
 
       
@@ -3300,6 +4184,18 @@
 
       
       
+      <div class="citation-description">
+        系统分析实体嵌入在实体检索中的有效性，比较不同实体表示与检索模型的组合方式。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>This paper explores entity embedding effectiveness in ad-hoc entity retrieval, which introduces distributed representation of entities into entity retrieval. The knowledge graph contains lots of knowledge and models entity semantic relations with the well-formed...</p>
+      </details>
+      
 
       
 
@@ -3341,6 +4237,18 @@
 
       
       
+      <div class="citation-description">
+        构建大规模文档级关系抽取数据集 DocRED，覆盖跨句实体关系，并给出系统性基线分析。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Multiple entities in a document generally exhibit complex inter-sentence relations, and cannot be well handled by existing relation extraction (RE) methods that typically focus on extracting intra-sentence relations for single entity pairs. In order to accelerate the research on document-level RE, we introduce DocRED, a new dataset constructed from Wikipedia and Wikidata with three features: (1) DocRED annotates both named entities and relations, and is the largest human-annotated dataset for document-level RE from plain text; (2) DocRED requires reading multiple sentences in a document to extract entities and infer their relations by synthesizing all information of the document; (3) along with the human-annotated data, we also offer large-scale distantly supervised data, which enables DocRED to be adopted for both supervised and weakly supervised scenarios. In order to verify the challenges of document-level RE, we implement recent state-of-the-art methods for RE and conduct a thorough evaluation of these methods on DocRED. Empirical results show that DocRED is challenging for existing RE methods, which indicates that document-level RE remains an open problem and requires further efforts. Based on the detailed analysis on the experiments, we discuss multiple promising directions for future research. We make DocRED and the code for our baselines publicly available at https://github.com/thunlp/DocRED.</p>
+      </details>
+      
 
       
 
@@ -3381,6 +4289,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 EDRM，把知识图谱实体语义注入神经检索，用词—实体双通道交互提升排序效果。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>This paper presents the Entity-Duet Neural Ranking Model (EDRM), which introduces knowledge graphs to neural search systems. EDRM represents queries and documents by their words and entity annotations. The semantics from knowledge graphs are integrated in the distributed representations of their entities, while the ranking is conducted by interaction-based neural ranking networks. The two components are learned end-to-end, making EDRM a natural combination of entity-oriented search and neural information retrieval. Our experiments on a commercial search log demonstrate the effectiveness of EDRM. Our analyses reveal that knowledge graph semantics significantly improve the generalization ability of neural ranking models.</p>
+      </details>
       
 
       
@@ -3429,6 +4349,18 @@
 
       
       
+      <div class="citation-description">
+        系统讨论知识密集型智能体的构建思路，探索让大模型可靠调用外部知识完成复杂任务。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Large Language Models (LLMs) have exhibited impressive capabilities in reasoning and language understanding. However, their reliance on memorized knowledge and tendency to generate hallucinated content limit their reliability in real-world applications. Retrieval-Augmented Generation (RAG) mitigates these issues by integrating a retrieval module that supplements LLMs with relevant external knowledge. This paradigm bridges parametric memory and explicit retrieval, offering a principled way to ground generation in factual evidence. Despite substantial progress, most prior work has focused on optimizing isolated components, either retrieval or generation, while overlooking the agentic perspective, in which LLMs act as autonomous agents capable of actively acquiring and strategically utilizing knowledge. In this perspectives paper, we argue for reinterpreting RAG as a collaborative knowledge process among agents with distinct yet complementary roles. We categorize knowledge-intensive agents into two primary roles: knowledge acquisition (e.g., routing, query reformulation) and knowledge utilization (e.g., knowledge refinement, response generation). From this viewpoint, RAG becomes a dynamic system in which knowledge is continuously transmitted, transformed, and aligned across agent roles. To fully realize this paradigm, we advocate a joint optimization framework for knowledge-intensive agents within RAG systems. This framework explicitly models the dynamics of knowledge flow in multi-agent settings, aligning knowledge supply with knowledge demand through LLM-driven data synthesis, feedback, and evaluation. By fostering adaptive and targeted knowledge exchange, the framework mitigates conflicts between parametric and retrieved knowledge, thereby enhancing both coherence and factuality. We argue that this multi-agent joint optimization paradigm improves RAG systems in scalability, reliability, and adaptability, unlocking the potential for next-generation knowledge-intensive LLMs that reason, retrieve, and collaborate across deep retrieval processes and diverse vertical domains.</p>
+      </details>
+      
 
       
 
@@ -3469,6 +4401,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        基于检索增强语言模型构建编程助手 CODER，覆盖代码检索、生成与补全等任务。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Pretrained language models have shown strong effectiveness in code-related tasks, such as code retrieval, code generation, code summarization, and code completion tasks. In this article, we propose COde assistaNt viA retrieval-augmeNted language model (CONAN), which aims to build a code assistant by mimicking the knowledge-seeking behaviors of humans during coding. Specifically, it consists of a code structure-aware retriever (CONAN-R) and a dual-view code representation-based retrieval-augmented generation model (CONAN-G). CONAN-R pretrains CodeT5 using Code-Documentation Alignment and Masked Entity Prediction tasks to make language models code structure-aware and learn effective representations for code snippets and documentation. Then CONAN-G designs a dual-view code representation mechanism for implementing a retrieval-augmented code generation model. CONAN-G regards the code documentation descriptions as prompts, which help language models better understand the code semantics. Our experiments show that CONAN achieves convincing performance on different code generation tasks and significantly outperforms previous retrieval augmented code generation models. Our further analyses show that CONAN learns tailored representations for both code snippets and documentation by aligning code-documentation data pairs and capturing structural semantics by masking and predicting entities in the code data. Additionally, the retrieved code snippets and documentation provide necessary information from both program language and natural language to assist the code generation process. CONAN can also be used as an assistant for Large Language Models (LLMs), providing LLMs with external knowledge in shorter code document lengths to improve their effectiveness on various code tasks. It shows the ability of CONAN to extract necessary information and help filter out the noise from retrieved code documents.</p>
+      </details>
       
 
       
@@ -3511,6 +4455,18 @@
 
       
       
+      <div class="citation-description">
+        提出 CHGNN，用半监督对比学习建模超图中的高阶关系。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Hypergraphs can model higher-order relationships among data objects that are found in applications such as social networks and bioinformatics. However, recent studies on hypergraph learning that extend graph convolutional networks to hypergraphs cannot learn effectively from features of unlabeled data. To such learning, we propose a contrastive hypergraph neural network, CHGNN, that exploits self-supervised contrastive learning techniques to learn from labeled and unlabeled data. First, CHGNN includes an adaptive hypergraph view generator that adopts an auto-augmentation strategy and learns a perturbed probability distribution of minimal sufficient views. Second, CHGNN encompasses an improved hypergraph encoder that considers hyperedge homogeneity to fuse information effectively. Third, CHGNN is equipped with a joint loss function that combines a similarity loss for the view generator, a node classification loss, and a hyperedge homogeneity loss to inject supervision signals. It also includes basic and cross-validation contrastive losses, associated with an enhanced contrastive loss training process. Experimental results on nine real datasets offer insight into the effectiveness of CHGNN, showing that it outperforms 19 competitors in terms of classification accuracy consistently.</p>
+      </details>
+      
 
       
 
@@ -3551,6 +4507,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        研究复杂度可控的释义生成，为语言学习者提供难度可调的词语释义。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>The task of complexity-controllable definition generation refers to providing definitions with different readability for words in specific contexts. This task can be utilized to help language learners eliminate reading barriers and facilitate language acquisition. However, the available training data for this task remains scarce due to the difficulty of obtaining reliable definition data and the high cost of data standardization. To tackle those challenges, we introduce a general solution from both the data-driven and method-driven perspectives. We construct a large-scale standard Chinese dataset, COMPILING, which contains both difficult and simple definitions and can serve as a benchmark for future research. Besides, we propose a multitasking framework SimpDefiner for unsupervised controllable definition generation. By designing a parameter-sharing scheme between two decoders, the framework can extract the complexity information from the non-parallel corpus. Moreover, we propose the SimpDefiner guided prompting (SGP) method, where simple definitions generated by SimpDefiner are utilized to construct prompts for GPT-4, hence obtaining more realistic and contextually appropriate definitions. The results demonstrate SimpDefiner's outstanding ability to achieve controllable generation and better results could be achieved when GPT-4 is incorporated.</p>
+      </details>
       
 
       
@@ -3593,6 +4561,18 @@
 
       
       
+      <div class="citation-description">
+        提出基于置信图神经网络的多证据事实验证方法，避免全连接推理图中的信息冗余。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Fact verification tasks aim to identify the integrity of textual contents according to the truthful corpus. Existing fact verification models usually build a fully connected reasoning graph, which regards claim-evidence pairs as nodes and connects them with edges. They employ the graph to propagate the semantics of the nodes. Nevertheless, the noisy nodes usually propagate their semantics via the edges of the reasoning graph, which misleads the semantic representations of other nodes and amplifies the noise signals. To mitigate the propagation of noisy semantic information, we introduce a Confidential Graph Attention Network (CO-GAT), which proposes a node masking mechanism for modeling the nodes. Specifically, CO-GAT calculates the node confidence score by estimating the relevance between the claim and evidence pieces. Then, the node masking mechanism uses the node confidence scores to control the noise information flow from the vanilla node to the other graph nodes. CO-GAT achieves a 73.59% FEVER score on the FEVER dataset and shows the generalization ability by broadening the effectiveness to the science-specific domain.</p>
+      </details>
+      
 
       
 
@@ -3633,6 +4613,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出用生成式神经模型对多个句法分析器的候选结果做组合重排序，提升成分句法分析的准确率。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Analyzing the syntactic structure of natural languages by parsing is an important task in artificial intelligence. Due to the complexity of natural languages, individual parsers tend to make different yet complementary errors. We propose a neural network based approach to combine parses from different parsers to yield a more accurate parse than individual ones. Unlike conventional approaches, our method directly transforms linearized candidate parses into the ground-truth parse. Experiments on the Penn English Treebank show that the proposed method improves over a state-of-the-art parser combination approach significantly.</p>
+      </details>
       
 
       

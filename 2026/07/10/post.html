@@ -96,7 +96,7 @@
 <link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
 
-  <link href="/assets/css/site.css?v=1796015270" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796019726" rel="stylesheet">
 
   
 <script>
@@ -110,7 +110,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796015270" defer></script>
+<script src="/assets/js/site.js?v=1796019726" defer></script>
 
 
 
@@ -128,6 +128,7 @@
 
 
 <header class="background" style="--image: url('/images/thumbnails/backgrounds/school-1920.webp'); --image-small: url('/images/thumbnails/backgrounds/school-960.webp')" data-dark="true">
+  
   <a href="/" class="home">
     
       <span class="logo">
@@ -297,6 +298,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 VisRAG 2.0，用证据引导的多图推理提升视觉 RAG 的跨图证据整合与答案质量。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Visual Retrieval-Augmented Generation (VRAG) has emerged as a promising paradigm for equipping Vision-Language Models (VLMs) with external visual evidence, enabling them to go beyond parametric knowledge when answering visually grounded questions. However, in such multi-image settings, VLMs still often suffer from visual hallucinations and struggle to accurately identify the question-relevant evidence needed for reliable reasoning. Existing methods usually lack an explicit cross-image evidence collection process, and also provide limited credit assignment when jointly optimizing perception and reasoning. To address this issue, we propose EVisRAG, an evidence-guided visual retrieval-augmented framework for multi-image reasoning. EVisRAG first observes the retrieved images, records question-relevant visual evidence from each image, and then performs reasoning and answer generation based on the aggregated evidence. We further introduce RS-GRPO, which aligns reward signals with token spans from different stages, improving training stability and strengthening the joint optimization of evidence localization and reasoning. Experiments on multiple visual question answering benchmarks show that EVisRAG consistently outperforms the backbone VLM by an average of about 19\%, while substantially reducing visual hallucinations. These results demonstrate that explicit evidence collection and</p>
+      </details>
       
 
       

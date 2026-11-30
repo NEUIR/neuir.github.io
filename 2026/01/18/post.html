@@ -96,7 +96,7 @@
 <link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
 
-  <link href="/assets/css/site.css?v=1796015270" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796019726" rel="stylesheet">
 
   
 <script>
@@ -110,7 +110,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796015270" defer></script>
+<script src="/assets/js/site.js?v=1796019726" defer></script>
 
 
 
@@ -128,6 +128,7 @@
 
 
 <header class="background" style="--image: url('/images/thumbnails/backgrounds/school-1920.webp'); --image-small: url('/images/thumbnails/backgrounds/school-960.webp')" data-dark="true">
+  
   <a href="/" class="home">
     
       <span class="logo">
@@ -298,6 +299,13 @@
 
       
       
+      <div class="citation-description">
+        提出 LegalΔ，用思维链引导的信息增益强化学习提升大模型的法律推理能力。
+
+      </div>
+      
+
+      
 
       
 
@@ -338,6 +346,18 @@
 </div>
 
       
+      
+      <div class="citation-description">
+        提出 EditMem，用可编辑记忆增强多跳事实验证中的证据组织与更新。
+
+      </div>
+      
+
+      
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>Multi-hop fact verification requires validating complex claims by gathering supporting evidence distributed across multiple documents. Existing approaches face two critical challenges that hinder effective reasoning: single-pass retrieval often fails to capture sufficient evidence, while iterative methods tend to accumulate sparse and noisy evidence pools that overwhelm relevant information. To overcome these limitations, we introduce EditMem, a multi-hop fact verification framework that employs an editable memory to iteratively consolidate evidence and enhance claim verification. At each iteration, EditMem analyzes the current memory to generate several target queries to retrieve missing information. Then, the cross-rerank mechanism is used to select the relevant evidence pieces. Finally, the essential information in the evidence is integrated into the editable memory for the next iteration. This iterative refinement and editing process converges to a stable, comprehensive memory representation that provides a robust foundation for claim verification. Extensive experiments on the challenging HoVer and FEVEROUS benchmarks demonstrate that our approach significantly outperforms the baseline models. Our analysis reveals that the editable memory not only facilitates comprehensive evidence gathering but also achieves high information density representation throughout the iterative process, enabling more robust and reliable fact verification reasoning. All code and data are available at https://github.com/NEUIR/EditMem.</p>
+      </details>
       
 
       
