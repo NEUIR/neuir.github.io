@@ -75,7 +75,11 @@ profiles = Dir['_members/*.md'].map { |file| YAML.safe_load_file(file) }
 names = team.css('.portrait-name, .faculty-name').map { |e| e.text.strip }
 errors << 'Team profiles missing or duplicated' unless names.sort == profiles.map { |m| m['name_cn'] }.sort
 masters = team.css('.member-grid:not(.member-grid-faculty) .portrait-name').map { |e| e.text.strip }
-errors << 'Incoming members must follow enrolled masters' unless masters.last(5) == %w[王丽莎 王昕亮 郝智泽 张家瑞 宋佳烨]
+enrolled = profiles.select { |m| m['role'] == 'ms' && m['status'] != 'incoming' }.map { |m| m['name_cn'] }
+incoming = profiles.select { |m| m['role'] == 'ms' && m['status'] == 'incoming' }.map { |m| m['name_cn'] }
+masters = masters.last(enrolled.length + incoming.length)
+errors << 'Masters must all appear in the masters grid' unless masters.sort == (enrolled + incoming).sort
+errors << 'Incoming members must follow enrolled masters' unless masters.first(enrolled.length).sort == enrolled.sort && masters.last(incoming.length).sort == incoming.sort
 errors << 'Team layout unexpectedly changed' unless team.at_css('.faculty-card') && team.css('.member-grid').length == 3
 
 # Every publication needs an actual illustration and must remain searchable.
