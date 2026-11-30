@@ -14,7 +14,7 @@ nav:
   <img class="faculty-photo" src="{{ '/images/headshots/zhenghao_liu.webp' | relative_url }}" alt="刘正皓" width="200" height="200" loading="lazy" decoding="async">
   <div class="faculty-body">
     <h3><span class="faculty-name">刘正皓</span><span class="faculty-role">副教授 · 实验室负责人</span></h3>
-    <p>东北大学计算机科学与工程学院副教授，NEU-ModelBest 数据智能联合实验室负责人。主持国家自然科学基金面上项目、青年项目等国家级项目 4 项，以及阿里巴巴、面壁智能、启元实验室等校企合作项目 10 余项。</p>
+    <p>东北大学计算机科学与工程学院副教授，NEU-ModelBest 数据智能联合实验室负责人。主持国家自然科学基金面上项目、青年项目以及国防重点课题、中国科协青年人才托举工程、中国博士后科学基金等国家级项目 5 项，以及阿里巴巴、面壁智能、智源、沈阳自动化研究所等校企与院所合作项目 7 项。</p>
     <p class="faculty-focus">研究方向：语义相关性建模 · 视觉语义增强的文档理解 · 内外源知识协同的检索增强生成</p>
     <div class="faculty-links">
       <a href="https://edwardzh.github.io" target="_blank" rel="noopener">个人主页</a>
