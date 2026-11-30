@@ -83,3 +83,33 @@ $one: 500px;
 .contact-card[data-style="center"] {
   align-items: center;
 }
+
+// prominent link to the THUNLP joint-training admissions page
+.join-cta {
+  margin: 0 0 30px 0;
+}
+
+.join-cta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--background);
+  font-weight: var(--bold);
+  text-decoration: none;
+  transition: filter var(--transition);
+}
+
+.join-cta a:hover {
+  filter: brightness(1.08);
+}
+
+// number badge used where the icon subset has no matching glyph
+.contact-card .contact-card-num {
+  font-family: var(--heading);
+  font-size: 15px;
+  font-weight: var(--bold);
+  letter-spacing: 0.02em;
+}
