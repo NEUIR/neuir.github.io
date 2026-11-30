@@ -104,8 +104,9 @@
       const groupCounts = new Map(groups.map(group => [group, 0]));
       for (const item of items) {
         const matched = core.matches(item.record, query);
-        const holder = item.element.closest(".citation-container") || item.element;
-        holder.style.display = matched ? "" : "none";
+        item.element.style.display = matched ? "" : "none";
+        const holder = item.element.closest(".citation-container");
+        if (holder) holder.style.display = matched ? "" : "none";
         if (matched) {
           visible.push(item);
           groupCounts.set(item.group, (groupCounts.get(item.group) || 0) + 1);
@@ -114,7 +115,7 @@
       groups.forEach(group => { group.hidden = !groupCounts.get(group); });
       root.querySelectorAll("[data-year-group]").forEach(yearGroup => {
         const shown = [...yearGroup.querySelectorAll(".citation")]
-          .filter(citation => citation.offsetParent !== null);
+          .filter(citation => citation.style.display !== "none");
         yearGroup.hidden = !shown.length;
         const label = yearGroup.querySelector(".pub-year-title span");
         if (label) label.textContent = shown.length + " 篇";
