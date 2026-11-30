@@ -1,7 +1,7 @@
 ---
 title: 最新动态
 nav:
-  order: 4
+  order: 5
 ---
 
 # {% include icon.html icon="fa-solid fa-feather-pointed" %}最新动态

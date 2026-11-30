@@ -1062,6 +1062,14 @@ section:has(> .paper-page) {
   color: var(--gray);
 }
 
+.lab-projects-note {
+  margin: 22px 0 0;
+  color: var(--gray);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  text-align: left;
+}
+
 @media (max-width: 640px) {
   .lab-partners {
     grid-template-columns: minmax(0, 1fr);
