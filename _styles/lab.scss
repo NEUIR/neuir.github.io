@@ -1986,6 +1986,11 @@ header:not([data-big]) .subtitle {
   }
 
   .lab-awards td:nth-child(3)::before {
+    content: "层次 ";
+    color: var(--light-gray);
+  }
+
+  .lab-awards td:nth-child(4)::before {
     content: "荣誉 ";
     color: var(--light-gray);
   }
@@ -2009,9 +2014,4 @@ header:not([data-big]) .subtitle {
     content: "授予单位 ";
     color: var(--light-gray);
   }
-}
-
-.lab-subhead {
-  margin-top: 2rem;
-  font-size: 1.05rem;
 }
