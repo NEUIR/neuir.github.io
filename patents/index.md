@@ -12,9 +12,9 @@ nav:
 
 | 授权公告日 | 专利名称 | 专利权人 | 发明人 | 专利号 / 授权公告号 |
 | --- | --- | --- | --- | --- |
-| 2026.06.23 | 一种基于长用户行为的序列化推荐方法、装置及存储介质 | 东北大学 | **刘正皓**、梅森、李晓华、谷峪、于戈 | ZL 2023 1 1042889.5 / CN 117390074 B |
-| 2025.10.31 | 一种面向结构化数据的稠密向量检索方法 | 东北大学 | **刘正皓**、李欣泽、谷峪、于戈 | ZL 2023 1 0589259.3 / CN 116662581 B |
-| 2024.11.01 | 语法改错质量评估方法和系统 | 清华大学 | 孙茂松、**刘正皓**、矣晓沅 | ZL 2021 1 0393905.X / CN 113128204 B |
+| 2026.06.23 | 一种基于长用户行为的序列化推荐方法、装置及存储介质 | 东北大学 | 刘正皓、梅森、李晓华、谷峪、于戈 | ZL 2023 1 1042889.5 / CN 117390074 B |
+| 2025.10.31 | 一种面向结构化数据的稠密向量检索方法 | 东北大学 | 刘正皓、李欣泽、谷峪、于戈 | ZL 2023 1 0589259.3 / CN 116662581 B |
+| 2024.11.01 | 语法改错质量评估方法和系统 | 清华大学 | 孙茂松、刘正皓、矣晓沅 | ZL 2021 1 0393905.X / CN 113128204 B |
 
 </div>
 
@@ -34,8 +34,8 @@ nav:
 
 | 年份 | 奖励 | 成果 | 完成人 | 授予单位 |
 | --- | --- | --- | --- | --- |
-| 2025 | 最佳论文奖 | LegalDuet: Dual-View Contrastive Learning for Legal Judgment Prediction | 徐步强、戴鑫、**刘正皓** 等 | ADMA 2025（日本京都） |
-| 2025 | 亮点墙报 | ParamMute: Suppressing Knowledge-Critical FFNs for Faithful Retrieval-Augmented Generation | 黄鹏程、**刘正皓** 等 | 第二十二届自然语言处理青年学者研讨会（YSSNLP 2025） |
+| 2025 | 最佳论文奖 | LegalDuet: Dual-View Contrastive Learning for Legal Judgment Prediction | 徐步强、戴鑫、刘正皓 等 | ADMA 2025（日本京都） |
+| 2025 | 亮点墙报 | ParamMute: Suppressing Knowledge-Critical FFNs for Faithful Retrieval-Augmented Generation | 黄鹏程、刘正皓 等 | 第二十二届自然语言处理青年学者研讨会（YSSNLP 2025） |
 
 </div>
 
