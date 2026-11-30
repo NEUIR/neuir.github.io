@@ -976,3 +976,122 @@ section:has(> .paper-page) {
     font-size: 0.78rem;
   }
 }
+
+/* ---------- partners & projects ---------- */
+
+.lab-partners {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.lab-partner {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 22px 20px;
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  background: var(--background);
+}
+
+.lab-partner-tag {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+  background: linear-gradient(135deg, #0b5cd51a, #14b8a61a);
+}
+
+.lab-partner h3 {
+  margin: 12px 0 8px;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.lab-partner p {
+  margin: 0;
+  color: var(--gray);
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
+.lab-projects {
+  margin-top: 26px;
+}
+
+.lab-projects table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.lab-projects th {
+  padding: 0 16px 10px 0;
+  border: 0;
+  border-bottom: 1px solid var(--card-border);
+  text-align: left;
+  font-weight: var(--semi-bold);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--gray);
+}
+
+.lab-projects td {
+  padding: 13px 16px 13px 0;
+  border: 0;
+  border-bottom: 1px solid var(--card-border);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.lab-projects td:first-child {
+  width: 156px;
+  white-space: nowrap;
+  color: var(--gray);
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-projects td:last-child {
+  padding-right: 0;
+  color: var(--gray);
+}
+
+@media (max-width: 640px) {
+  .lab-partners {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .lab-projects table,
+  .lab-projects tbody,
+  .lab-projects tr,
+  .lab-projects td {
+    display: block;
+    width: auto;
+  }
+
+  .lab-projects thead {
+    display: none;
+  }
+
+  .lab-projects tr {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .lab-projects td {
+    border: 0;
+    padding: 2px 0;
+  }
+
+  .lab-projects td:first-child {
+    width: auto;
+    font-size: 0.78rem;
+  }
+}
