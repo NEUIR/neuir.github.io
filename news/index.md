@@ -6,4 +6,10 @@ nav:
 
 # {% include icon.html icon="fa-solid fa-feather-pointed" %}最新动态
 
-{% include list.html data="posts" component="post-excerpt" %}
+{% assign news_years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in news_years %}
+<section class="news-year" aria-labelledby="news-year-{{ year.name }}">
+  <h2 class="news-year-title" id="news-year-{{ year.name }}">{{ year.name }} 年<span>{{ year.items.size }} 条</span></h2>
+  {% for post in year.items %}{% include post-excerpt.html lookup=post.slug %}{% endfor %}
+</section>
+{% endfor %}

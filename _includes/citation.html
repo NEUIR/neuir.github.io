@@ -30,8 +30,8 @@
       {% assign type = site.data.types[citation.type] %}
       {% include icon.html icon=type.icon %}
 
-      {% if citation.link %}
-        <a href="{{ citation.link | relative_url }}" class="citation-title">
+      {% if citation.url %}
+        <a href="{{ citation.url | relative_url }}" class="citation-title">
           {{ citation.title | default: "[no title info]" }}
         </a>
       {% else %}
@@ -89,11 +89,10 @@
       </div>
       {% endif %}
 
-      {% if citation.abstract %}
-      <details class="citation-abstract">
-        <summary>论文摘要</summary>
-        <p>{{ citation.abstract }}</p>
-      </details>
+      {% if citation.url %}
+      <a class="citation-more" href="{{ citation.url | relative_url }}">
+        查看导读<span aria-hidden="true">→</span>
+      </a>
       {% endif %}
 
       {% if citation.buttons.size > 0 %}

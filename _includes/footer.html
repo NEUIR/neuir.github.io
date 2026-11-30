@@ -12,14 +12,6 @@
   -->
 
   <div>
-    {% for link in site.links %}
-    {% assign key = link[0] %}
-    {% assign value = link[1] %}
-    {% include button.html type=key text="" link=value style="bare" %}
-    {% endfor %}
-  </div>
-
-  <div>
     &copy; {{ site.time | date: "%Y" }}
     {{ site.title }}
     &nbsp; | &nbsp; 辽宁省沈阳市浑南区创新路 195 号 &nbsp; | &nbsp; 邮编：110169

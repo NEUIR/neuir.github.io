@@ -1,0 +1,85 @@
+---
+layout: default
+---
+
+{% assign citation = page.citation %}
+{% assign note = citation.note %}
+
+{% include breadcrumb.html section="论文发表" section_url="/research/" current=page.title %}
+
+<article class="paper-page">
+  <h1 class="paper-title">{{ page.title }}</h1>
+
+  <p class="paper-authors">
+    {{ citation.authors | join: ", " }}
+  </p>
+
+  <p class="paper-meta">
+    <span>{{ citation.publisher | default: "预印本" }}</span>
+    {% if citation.date %}<span>{{ citation.date | date: "%Y" }}</span>{% endif %}
+    {% assign current_pub = citation.publisher | strip %}
+    {% if site.data.ccf.a_publishers contains current_pub %}<span class="ccf-badge ccf-a">CCF-A</span>{% endif %}
+    {% if site.data.ccf.b_publishers contains current_pub %}<span class="ccf-badge ccf-b">CCF-B</span>{% endif %}
+    {% if site.data.ccf.c_publishers contains current_pub %}<span class="ccf-badge ccf-c">CCF-C</span>{% endif %}
+    {% if site.data.ccf.expanded_publishers contains current_pub %}<span class="ccf-badge ccf-expanded">CCF-Expanded</span>{% endif %}
+  </p>
+
+  {% if citation.description %}
+  <p class="paper-summary">{{ citation.description }}</p>
+  {% endif %}
+
+  {% if note.background or note.approach or note.results or note.highlights %}
+  <div class="paper-note">
+    {% if note.background %}
+    <div class="paper-note-block">
+      <h2><span class="paper-note-index">01</span>研究背景</h2>
+      <p>{{ note.background }}</p>
+    </div>
+    {% endif %}
+
+    {% if note.approach %}
+    <div class="paper-note-block">
+      <h2><span class="paper-note-index">02</span>研究内容</h2>
+      <p>{{ note.approach }}</p>
+    </div>
+    {% endif %}
+
+    {% if note.results %}
+    <div class="paper-note-block">
+      <h2><span class="paper-note-index">03</span>实验结果</h2>
+      <p>{{ note.results }}</p>
+    </div>
+    {% endif %}
+
+    {% if note.highlights %}
+    <div class="paper-note-block">
+      <h2><span class="paper-note-index">04</span>亮点</h2>
+      <p>{{ note.highlights }}</p>
+    </div>
+    {% endif %}
+  </div>
+  {% elsif citation.abstract %}
+  <div class="paper-note">
+    <div class="paper-note-block">
+      <h2><span class="paper-note-index">01</span>论文摘要</h2>
+      <p>{{ citation.abstract }}</p>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="paper-actions">
+    {% if citation.link %}
+    <a class="paper-action paper-action-primary" href="{{ citation.link }}" target="_blank" rel="noopener">
+      论文原文 →
+    </a>
+    {% endif %}
+    {% for button in citation.buttons %}
+      {% if button.link %}
+      <a class="paper-action" href="{{ button.link }}" target="_blank" rel="noopener">
+        {{ button.text | default: "代码" }}
+      </a>
+      {% endif %}
+    {% endfor %}
+    <a class="paper-action paper-action-ghost" href="{{ "/research/" | relative_url }}">← 返回论文列表</a>
+  </div>
+</article>

@@ -1,0 +1,499 @@
+# 每篇论文的「读论文」导读，以 _plugins/papers.rb 生成的 slug 为键。
+# 字段：background 研究背景 / approach 研究内容 / results 实验结果 / highlights 亮点
+neural-parse-combination:
+  background: "句法分析是自然语言处理的基础任务，但不同解析器各有盲区，错误往往互补，单靠一个解析器很难再往上提。"
+  approach: "把不同解析器输出的候选句法树线性化，用一个神经网络直接把它改写为正确的句法树，而不是传统的事后投票或重排序。"
+  results: "在 Penn English Treebank 上显著优于当时最好的解析器组合方法。"
+  highlights: "用生成式改写替代规则融合，思路简洁；验证了「组合」比「挑最好的那个」更能提升句法精度。"
+
+entity-duet-neural-ranking-understanding-the-role-of-knowledge-g:
+  background: "神经检索模型大多只看词面匹配，知识图谱里现成的实体语义没有被利用起来。"
+  approach: "把查询和文档同时表示为「词 + 实体」两路输入，用知识图谱的实体向量补充语义，再交给交互式神经排序网络端到端训练。"
+  results: "在商业搜索日志上效果显著，分析显示知识图谱语义明显提升了神经排序模型的泛化能力。"
+  highlights: "首次把实体检索与神经检索打通；证明结构化知识能教模型举一反三，而不只是记住训练集。"
+
+docred-a-large-scale-document-level-relation-extraction-dataset:
+  background: "真实文档里的关系常常跨句、跨实体，而当时的关系抽取方法大多只看单句内的单个实体对。"
+  approach: "从 Wikipedia 与 Wikidata 构建大规模数据集，同时标注实体与关系，并附带大规模远程监督数据。"
+  results: "评测显示当时最强的关系抽取方法在 DocRED 上明显掉点，说明文档级关系抽取仍是开放问题。"
+  highlights: "长期作为文档级关系抽取的基准数据集；监督与弱监督两种设定都能直接使用。"
+
+grounded-conversation-generation-as-guided-traverses-in-commonse:
+  background: "人类聊天会围绕相关概念自然跳跃，而普通对话模型缺少这种「概念流」，回应容易停在表面。"
+  approach: "用常识知识图谱把对话映射到概念空间，把话题走向建模为图上的路径遍历，由图注意力引导生成更贴题的回复。"
+  results: "在 Reddit 对话数据上超过此前的知识感知模型与 GPT-2 基线，参数量还少 70%。"
+  highlights: "显式建模对话的话题跳跃；小模型打赢大模型，说明结构先验有时比堆参数更有效。"
+
+fine-grained-fact-verification-with-kernel-graph-attention-netwo:
+  background: "事实核查的难点是找出细微却关键的证据句，普通点积注意力容易把噪声句也当成证据。"
+  approach: "在证据图上引入核注意力：节点核度量证据句重要性，边核控制证据传播，从而做更细粒度的事实核查。"
+  results: "在 FEVER 上取得 70.38% 的 FEVER score，显著超过当时的模型。"
+  highlights: "用核函数替代点积注意力，证据定位更聚焦；分析清楚解释了性能提升来自哪里。"
+
+few-shot-text-ranking-with-meta-adapted-synthetic-weak-supervisi:
+  background: "神经检索靠大量域内标注吃饭，换到新闻、生物医学等新领域时往往没有相关性标签可用。"
+  approach: "先从标注充足的源域对比式合成大量弱监督信号，再用元学习按「对目标域排序精度的收益」给这些数据重新加权。"
+  results: "在 web、news、biomedical 三个 TREC 基准上显著提升少样本排序精度。"
+  highlights: "合成与元重加权缺一不可；让神经检索能在低资源领域真正落地。"
+
+leveraging-prefix-transfer-for-multi-intent-text-revision:
+  background: "改稿时的编辑意图本身是模糊的，而以往系统大多只针对某一种意图做修改，换个意图就得换模型。"
+  approach: "基于 prefix-tuning 为每种编辑意图学一个前缀，再用前缀迁移模块根据输入文本自动选择、组合这些意图知识。"
+  results: "在 IteraTeR 数据集上优于基线，SARI 提升超过 3 个点。"
+  highlights: "不需要标注意图就能做多意图改稿；一个模型覆盖多种改写风格。"
+
+structure-aware-language-model-pretraining-improves-dense-retrie:
+  background: "检索代码、商品这类结构化数据时，纯文本预训练模型读不懂字段与结构，效果明显打折。"
+  approach: "提出两种结构感知预训练：结构化数据对齐做对比学习，掩码实体预测让模型学会补全被遮住的字段值。"
+  results: "在代码检索与商品检索上达到 SOTA，零样本设定下同样有效。"
+  highlights: "一个统一嵌入空间同时处理结构化与非结构化文本；结构语义靠「预测实体」注进模型。"
+
+cleaner-pretraining-corpus-curation-with-neural-web-scraping:
+  background: "网页结构越来越复杂，靠规则和特征写出来的正文抽取器越来越不够用，脏数据会直接拖累预训练。"
+  approach: "用神经网络做网页正文抽取 NeuScraper，输入网页结构信息，快速干净地剥离导航、广告等噪声。"
+  results: "相比基线抽取器提升 20% 以上，抽出的数据质量可直接支撑语言模型预训练。"
+  highlights: "简单、快速、可直接上线；说明「数据清洗」本身也是一个模型能力问题。"
+
+ultralink-an-open-source-knowledge-enhanced-multilingual-supervi:
+  background: "开源大模型的多语言能力长期被忽视，而只把英文指令翻译成其他语言，并不能带来真正的本地知识。"
+  approach: "用知识驱动的数据增强激发各语言特有知识，同时利用跨语言迁移能力裁剪语言无关的 SFT 数据，避免重复学习同一内容。"
+  results: "构建约 100 万条、覆盖英中俄法西五种语言的数据集，UltraLink-LM 在多项任务上超过代表性基线。"
+  highlights: "数据构建方法可平滑扩展到更多语言；证明多语言 SFT「少而精」比「多而杂」更有效。"
+
+marvel-unlocking-the-multi-modal-capability-of-dense-retrieval-v:
+  background: "稠密检索擅长纯文本，但真实搜索结果里大量图文混排内容被直接忽略。"
+  approach: "把视觉模块编码的图像特征作为插件接进稠密检索器 T5-ANCE，让查询和多模态文档共享一个嵌入空间，并构建 ClueWeb22-MM 数据集。"
+  results: "在 WebQA 与 ClueWeb22-MM 上显著超过 SOTA。"
+  highlights: "图像能力以插件方式注入，无需重训检索器；分析发现语言模型能把图像语义部分映射进词向量空间。"
+
+intervenor-prompting-the-coding-ability-of-large-language-models:
+  background: "大模型写代码经常出错，而单轮的「生成—报错—重写」缺少人类调试时的诊断与定位过程。"
+  approach: "让模型分饰 Code Learner 与 Code Teacher：Teacher 依据编译器反馈写出修复链，指导 Learner 逐轮定位并修好代码。"
+  results: "相比 GPT-3.5，代码生成任务提升约 18%，代码翻译任务提升约 4.3%。"
+  highlights: "把编译反馈显式写进推理链；能区分语法错误与断言错误，并给出精确修复指令。"
+
+matplotagent-method-and-evaluation-for-llm-based-agentic-scienti:
+  background: "科研数据可视化既要会写绘图代码，又要能判断图画得对不对，而大模型在这块几乎没有系统评测。"
+  approach: "MatPlotAgent 把任务拆成三步：理解查询、生成代码并迭代调试、看图做视觉反馈纠错；同时提出 100 条人工校验的 MatPlotBench 评测集。"
+  results: "在商用和开源模型上都能稳定提升绘图质量；用 GPT-4V 自动打分的结论与人工评分高度相关。"
+  highlights: "首个覆盖「写代码—看图—改图」闭环的科学绘图智能体；给出的基准与自动评测方法已可复用。"
+
+rankcot-refining-knowledge-for-retrieval-augmented-generation-th:
+  background: "检索增强生成虽然接入了外部知识，但模型常被无关或噪声文档带偏，关键信息反被淹没。"
+  approach: "RankCoT 先用单篇文档生成多个思维链候选，再训练模型在全部检索文档下直接复现最优思维链，相当于把重排序信号写进摘要生成过程，并加自反思提升数据质量。"
+  results: "超过此前的知识精炼模型，且精炼结果更短，生成器据此能给出更准确的答案。"
+  highlights: "把「排序」和「摘要」合成一件事；短小精炼的上下文比堆文档更有效。"
+
+judge-as-a-judge-improving-the-evaluation-of-retrieval-augmented:
+  background: "训练和评测 RAG 模型时需要可靠的自动打分，但现有指标不公平，用大模型当裁判又对提示词极其敏感、结论摇摆。"
+  approach: "ConsJudge 让模型按不同评价维度组合生成多份判断，用「裁判一致性」筛出可靠样本，构造偏好对做 DPO 训练。"
+  results: "在多种 RAG 模型与数据集上都能给出更准确的判断，并直接提升 RAG 优化效果。"
+  highlights: "把裁判的不一致性变成训练信号；判断结果与更强模型高度一致。"
+
+rageval-scenario-specific-rag-evaluation-dataset-generation-fram:
+  background: "专业场景下的 RAG 系统很难评：构造数据贵，又缺少合适的评价指标。"
+  approach: "RAGEval 用基于 schema 的流水线自动生成文档、问题、答案与参考答案，并提出完整性、幻觉、无关性三个指标做严格评估。"
+  results: "生成的样本在清晰度、安全性、合规性与丰富度上优于零样本和单样本方法；大模型打分与人工评价高度一致。"
+  highlights: "按行业「造题」而不是人工标注，评测成本大幅下降；三个指标可直接用于线上质量监控。"
+
+checkrlm-effective-knowledge-thought-coherence-checking-in-retri:
+  background: "推理模型的思维链越长越容易夹带事实错误，在知识密集型任务里错误还会一路累积。"
+  approach: "CheckRLM 从推理链中抽取事实性论断，定位细粒度的知识不一致，再借助外部知识做低成本、精确的局部修正。"
+  results: "大幅超过现有基线，在长程推理中抑制错误累积，同时推理成本更低。"
+  highlights: "边推理边核查，而不是事后整体重写；只改错的那一步，代价小、收益大。"
+
+mitigating-judgment-preference-bias-in-large-language-models-thr:
+  background: "用大模型当裁判时存在「自我偏好」：模型倾向于给自己生成的答案打高分，评价可靠性因此打折。"
+  approach: "Genii 把多个裁判模型组成多智能体系统，模拟客户端—服务端的轮询机制，在无标注条件下对每个裁判做无监督优化。"
+  results: "效果超过用人工标注训练的监督模型，即使服务端换成较弱模型，客户端也能持续变好。"
+  highlights: "不需要任何人工标注；从机制上削弱自我偏好，而不是靠提示词绕开。"
+
+chunks-as-arms-multi-armed-bandit-guided-sampling-for-long-conte:
+  background: "长上下文能力通常靠合成数据微调，但合成数据多样性差、还容易与原文事实不一致。"
+  approach: "LongMab 把长文本切块当作多臂老虎机的「臂」，按期望收益挑选片段喂给模型生成回答，再用反馈迭代更新分数，构造偏好对做 DPO。"
+  results: "在 Llama 与 Qwen 上长上下文推理基准提升 4% 以上。"
+  highlights: "用探索—利用的采样策略同时解决多样性与忠实度；偏好数据自动生成，省去人工标注。"
+
+enhancing-long-chain-reasoning-distillation-through-error-aware:
+  background: "从长思维链蒸馏推理能力时，教师模型并不知道学生的短板，给出的推理轨迹往往「不对症」。"
+  approach: "ORION 让学生模型先暴露自己的错误，再以错误感知的反思过程改写教师思维链，使监督信号更贴合学生能力。"
+  results: "在多个数学推理基准上稳定超过所有基线 2 个点以上。"
+  highlights: "把「学生错在哪」反馈给教师；改写后的思维链更连贯，作为 SFT 监督更有效。"
+
+unikie-bench-benchmarking-large-multimodal-models-for-key-inform:
+  background: "真实文档版式千差万别、图像质量参差不齐，端到端关键信息抽取到底能做到什么程度缺少统一评测。"
+  approach: "UNIKIE-BENCH 设计两条赛道：按场景预定义字段的受限抽取，以及抽取文档中任意显式关键信息的开放抽取。"
+  results: "评测 15 个主流多模态大模型，发现换 schema、遇长尾字段或复杂版式时性能明显下滑，不同文档类型差异巨大。"
+  highlights: "首次系统暴露多模态模型在「版面理解 + 定位」上的真实短板；数据与代码全部开源。"
+
+empirical-analysis-of-decoding-biases-in-masked-diffusion-models:
+  background: "掩码扩散模型作为非自回归生成范式很有潜力，但生成质量高度依赖解码策略，常用策略其实带着系统性偏差。"
+  approach: "论文先指出不确定性解码存在刚性边界偏差与平凡词元偏差，再提出 UNCODE 用两种互补先验对解码轨迹做校准。"
+  results: "在 3 个先进扩散模型、7 个推理与规划基准上稳定提升 7% 以上，效果接近同规模自回归模型。"
+  highlights: "把「解码偏差」讲清楚并给出通用修正方案；不改模型结构就能涨点。"
+
+hqekv-towards-hybrid-quantization-and-eviction-for-kv-cache-in-l:
+  background: "长上下文推理时 KV 缓存显存开销巨大，现有压缩方法要么只量化、要么只淘汰，压缩粒度粗、重要性估计也不准。"
+  approach: "HqeKV 把量化与淘汰组合成细粒度动作空间，用优化器为每个缓存元素自动选择压缩动作，并设计联合 K–V 重要性度量。"
+  results: "在同等显存约束下输出质量优于现有方法，并支持多级量化精度之间灵活转换。"
+  highlights: "量化与淘汰不再二选一；自动决策让使用者无需手工调参。"
+
+metamem-evolving-meta-memory-for-knowledge-utilization-through-s:
+  background: "记忆系统能帮大模型跨越上下文窗口，但存下来的片段常被打散，破坏了原有的逻辑与时间关系，推理反而变差。"
+  approach: "MetaMem 在记忆之外再演化一层「元记忆」，通过自我反思与符号化操作，把跨任务可迁移的知识使用经验沉淀下来，指导模型从碎片中找回关键证据。"
+  results: "显著超过强基线 3.6% 以上。"
+  highlights: "不只记「发生了什么」，还记「该怎么用」；元记忆可随任务自我进化。"
+
+revealing-the-attention-floating-mechanism-in-masked-diffusion-m:
+  background: "掩码扩散模型靠双向注意力与去噪过程不断逼近自回归模型，但它的内部注意力到底怎么工作几乎没人拆开看。"
+  approach: "论文系统分析 MDM 的注意力行为，发现「注意力漂浮」现象：注意力锚点是动态漂移的，并揭示浅层搭结构、深层抓内容的机制。"
+  results: "这一机制解释了 MDM 强大的上下文学习能力——在知识密集型任务上性能可达到自回归模型的两倍。"
+  highlights: "从机制层面解释扩散语言模型为何擅长少样本；为后续结构改进提供了明确抓手。"
+
+lang2act-fine-grained-visual-reasoning-through-self-emergent-lin:
+  background: "视觉检索增强生成通常依赖预定义的外部工具，把「看」和「想」硬性切开，裁剪等操作还会丢掉关键视觉信息。"
+  approach: "Lang2Act 不再调用固定引擎，而是让模型自己探索出可复用的语言化动作作为「工具」，并用两阶段强化学习先建工具箱、再做下游推理。"
+  results: "视觉感知与推理能力显著提升，整体性能提升超过 4%。"
+  highlights: "工具由模型自发生成而非人工预设；感知与推理不再割裂，减少信息损失。"
+
+towards-efficient-and-effective-diffusion-language-model-inferen:
+  background: "扩散语言模型的迭代并行去噪带来巨大算力开销，而现有加速方法判别「已收敛词元」并不准，加速效果有限。"
+  approach: "论文首次系统研究扩散模型收敛动态，发现标量判据与语义收敛错位、峰值后置信度浪费算力，进而提出语义感知的自适应去噪 Ada-DLM。"
+  results: "相比 SOTA 方案最高 2 倍加速，同时质量提升 19%。"
+  highlights: "把「何时停止去噪」从拍脑袋变成可学习的语义判断；配系统级优化，工程可落地。"
+
+long-chain-reasoning-distillation-via-adaptive-prefix-alignment:
+  background: "用教师模型的长思维链蒸馏小模型时，轨迹又长又绕，学生的接受能力跟不上，监督信号与学习能力错位。"
+  approach: "P-ALIGN 自适应截断教师轨迹：判断剩余后缀是否仍简洁够用，只用高质量前缀做对齐监督。"
+  results: "在多个数学推理基准上超过所有基线 3 个点以上。"
+  highlights: "「截断」比「照抄全文」更有效；规避了冗余与不确定推理片段的负面影响。"
+
+lexrel-benchmarking-legal-relation-extraction-for-chinese-civil:
+  background: "民事案件的争议解决高度依赖法律关系分析，但法律 AI 领域缺少体系化的法律关系 schema 与评测数据。"
+  approach: "论文先给出民事法律关系 schema（层级分类 + 论元定义），据此定义法律关系抽取任务，并构建专家标注基准 LexRel。"
+  results: "评测显示当前大模型在识别民事法律关系上仍有明显不足；把法律关系信息显式引入后，其他下游法律任务也同步受益。"
+  highlights: "补齐中文民事法律 AI 的基础设施；证明法律关系是法律任务的关键中间表示。"
+
+explore-entity-embedding-effectiveness-in-entity-retrieval:
+  background: "实体检索长期依赖字面匹配，知识图谱中实体之间的语义关系没有被用进检索排序。"
+  approach: "把实体的分布式表示引入即席实体检索，让知识图谱刻画的实体语义关系参与相关性建模。"
+  results: "实验表明实体嵌入能有效提升实体检索效果，并分析了不同嵌入与融合方式的影响。"
+  highlights: "把「实体链接 + 向量表示」的思路落到检索端到端；为后续实体检索工作提供了基线。"
+
+coreferential-reasoning-learning-for-language-representation:
+  background: "BERT 类模型能从文本中学到上下文语义，但无法显式处理指代关系，而指代是理解整篇话语的关键。"
+  approach: "CorefBERT 在预训练中引入指代推理任务，让模型学会在上下文中捕捉共指关系。"
+  results: "在需要指代推理的下游任务上稳定显著提升，在其他常规 NLP 任务上保持同等水平。"
+  highlights: "不改结构、只改预训练目标；证明指代能力可以被「预训练」出来。"
+
+dimension-reduction-for-efficient-dense-retrieval-via-conditiona:
+  background: "稠密检索需要高维向量才能拟合训练信号，但高维带来更大的索引存储与更高的检索延迟。"
+  approach: "提出条件自编码器 ConAE，把高维嵌入压缩到低维，同时保持嵌入分布并更好恢复排序特征。"
+  results: "压缩后排序效果与教师模型相当，检索系统更省存储、更快。"
+  highlights: "仅用一个线性层就能缓解嵌入冗余；为大模型检索的工程落地降本。"
+
+enhancing-legal-case-retrieval-via-scaling-high-quality-syntheti:
+  background: "类案检索是司法公平的重要支撑，但现有工作多用冗长的案情描述做类案匹配，与真实场景不符，数据规模也只有几百条。"
+  approach: "论文设计自动化方法合成「查询—候选」对，构建迄今最大的类案检索数据集 LEAD，规模比现有数据大数百倍。"
+  results: "用该数据训练在两大类案检索基准上达到 SOTA，方法同样适用于民事案件。"
+  highlights: "用合成数据解决法律领域标注稀缺；查询形式更贴近法官的真实使用方式。"
+
+expandr-teaching-dense-retrievers-beyond-queries-with-llm-guidan:
+  background: "用大模型做查询扩展能提升稠密检索，但生成模型与检索器通常各自为战，生成目标与排序目标并不对齐。"
+  approach: "ExpandR 把两者放进一个框架联合优化：LLM 生成语义丰富的扩展，检索器用扩展训练，LLM 则按「检索效果 + 生成一致性」的奖励做 DPO。"
+  results: "在多个检索基准上稳定超过强基线，检索性能提升 5% 以上。"
+  highlights: "生成与排序互相适配，而不是单向喂数据；扩展后的查询既包含充足信息、又真正利于召回。"
+
+finding-what-matters-anchoring-context-knowledge-with-evolving-i:
+  background: "多跳问答中关键证据散落在大量噪声文档里，现有 RAG 难以把它们有效整合起来推理。"
+  approach: "KAIR 在迭代检索中不断更新「知识锚定索引」，把检索到的显著证据锚住，并用它判断知识是否足够、下一步该检索什么。"
+  results: "在四个多跳问答基准上稳定超过强 RAG 基线，并有效缓解上下文噪声。"
+  highlights: "把「检索笔记」做成可演化的索引；模型能自主判断「还缺什么」，迭代更有方向。"
+
+memorycard-topic-aware-multi-modal-clue-compression-for-long-vid:
+  background: "长视频问答中，与答案相关的证据稀疏、短暂且分散，而现有方法以孤立帧为基本单位，抓不住连贯的事件语义。"
+  approach: "MemoryCard 先把视频按话题/事件切成语义连贯的单元，为每个单元生成事件级摘要并挑选代表画面，打包成可检索的「记忆卡」。"
+  results: "在相同视觉 token 预算下长视频问答稳定提升，准确率最高相对提升 21.8%。"
+  highlights: "从「选帧」升级到「选事件」；用摘要卡替代堆帧，token 更省、语义更完整。"
+
+pvfh-bench-benchmarking-premise-induced-visual-fixation-hallucin:
+  background: "多模态大模型的物体幻觉一直难解，而认知科学里的知觉偏差提示：模型可能被一个错误前提「钉」在似是而非的视觉证据上。"
+  approach: "论文提出「前提诱导的视觉固着幻觉」这一新失效模式，并构建 PVFH-Bench：自动构造视觉上易混淆但实际不存在的目标，配诊断子集追踪幻觉成因。"
+  results: "10 个主流多模态模型全部高度易感；更意外的是，显式思维链反而会让模型把微弱线索过度解读为证据，加重幻觉。"
+  highlights: "揭示了「越推理越错」的机制；为多模态幻觉评测补上了前提诱导这一类。"
+
+tiage-a-benchmark-for-topic-shift-aware-dialog-modeling:
+  background: "人类聊天会自然换话题，而对话系统研究长期忽视「何时该换、怎么换得顺」这项能力。"
+  approach: "基于人工标注的话题切换构建 TIAGE 基准，并定义话题切换检测、切换触发回应生成、话题感知对话生成三个任务。"
+  results: "实验表明话题切换信号确实有助于生成更自然的回应；但系统仍难以判断何时该切换话题。"
+  highlights: "把「跑题」从缺陷变成可研究对象；为对话系统的主动性研究提供了评测基础。"
+
+adapting-open-domain-fact-extraction-and-verification-to-covid-f:
+  background: "疫情期间科学类谣言泛滥，但科学领域缺少训练数据，事实核查模型直接迁移过来效果很差。"
+  approach: "提出领域内语言建模方法 SciKGAT，把开放域文献检索、先进事实核查系统与医学领域知识结合起来。"
+  results: "在专家撰写的 SCIFACT 数据集上精确率绝对提升 30%。"
+  highlights: "靠领域语言模型挑出更相关的证据句；小数据领域也能做可靠核查。"
+
+recut-balancing-reasoning-length-and-accuracy-in-llms-via-stepwi:
+  background: "思维链让模型更能推理，但也带来「过度思考」：推理又长又绕，白白消耗 token。"
+  approach: "ReCUT 用步进式探索 + 长短切换采样生成多样推理路径，据此构造偏好对，训练「更准」和「更短」两个模型，再插值合并参数。"
+  results: "在多个数学推理数据集与底座模型上，推理长度缩短约 30–50%，精度保持甚至提升。"
+  highlights: "不做硬截断，而是学会「该简则简」；一次训练同时兼顾准确率与成本。"
+
+clueanchor-clue-anchored-knowledge-reasoning-exploration-and-opt:
+  background: "RAG 常常「拿到了却没用好」：关键线索隐晦、分散或被噪声掩盖时，模型难以完成忠实、可解释的推理。"
+  approach: "ClueAnchor 先从检索内容中抽取关键线索，再基于不同知识配置生成多条推理路径，用基于奖励的偏好优化挑出最契合当前上下文的路径。"
+  results: "在推理完整性与鲁棒性上显著超过已有 RAG 基线，对噪声或部分相关文档也表现稳健。"
+  highlights: "即使推理时没有线索标注，也能自己找到支撑证据；噪声环境下的稳定性是最大卖点。"
+
+persllm-a-personified-training-approach-for-large-language-model:
+  background: "让大模型「有个人设」通常靠特殊数据或手写提示词，结果是数据用不充分、行为模式僵硬，观点也立不住。"
+  approach: "PersLLM 在数据构造上引入思维链与反诱导，更完整地捕捉人物经历、知识与观点；在微调上引入自动化 DPO，让性格表达更具体、更自然。"
+  results: "自动指标与专家人工评测都显示效果更好，在人机交互与多智能体场景中也有应用潜力。"
+  highlights: "人设不只是「说话像」，还要「观点稳」；数据与训练两侧同时下手。"
+
+kbalign-efficient-self-adaptation-on-specific-knowledge-bases:
+  background: "在小规模专业知识库上做 RAG，无监督训练效果差，用 GPT-4 之类做监督又太贵。"
+  approach: "KBAlign 用多粒度自标注构造训练数据，再用自我验证做迭代微调，全程不需要人工标注或外部模型。"
+  results: "用更小的模型自标注即可拿到 GPT-4 监督方案约 90% 的收益，多领域问答准确率明显提升，成本极低。"
+  highlights: "自监督就能完成领域适配；对专用语料的深度知识整合尤其有效。"
+
+deepnote-note-centric-deep-retrieval-augmented-generation:
+  background: "自适应 RAG 让模型自己决定何时检索，但「何时该查」的判断往往偏离真实信息需求，检索到的知识也没被充分用上。"
+  approach: "DeepNote 以「笔记」为载体：用笔记判断检索时机、组织检索查询、评估知识增量，最后用最好的笔记生成答案。"
+  results: "显著超过所有基线（+10.2% 到 +20.1%），收集到的知识密度与质量都更高，DPO 还能进一步提升。"
+  highlights: "把检索过程写成可迭代的笔记；模型能清楚知道自己「学到了多少」。"
+
+kare-rag-knowledge-aware-refinement-and-enhancement-for-rag:
+  background: "真实检索结果往往残缺、碎片、噪声甚至互相冲突，直接用这些上下文微调生成器，监督信号既贵又难泛化。"
+  approach: "KARE-RAG 用结构化知识草图作「临时脚手架」暴露证据组织，据此做局部事实修正并构造细粒度偏好对，用 token 加权 DDPO 训练。"
+  results: "在有限训练数据下提升问答与关系抽取的迁移效果，通用能力基本无损。"
+  highlights: "脚手架只在训练时用，推理时零额外开销；可作为现有 RAG 训练的附加对齐阶段。"
+
+writing-as-reasoning-interleaving-drafting-and-deepening-for-ope:
+  background: "写深度研究报告需要边查资料边形成洞见，而现有「先列提纲再写」的范式高度依赖初始提纲质量。"
+  approach: "WARP 让模型在写作过程中动态修改提纲：在「基于证据的起草」与「推理驱动的深化」之间交替，并配套冷启动、原子技能 RL、全流程 RL 三阶段训练。"
+  results: "在 DeepResearch Bench、DeepConsult 等基准上，小模型超过领先的闭源系统，洞见维度提升尤为明显。"
+  highlights: "把写作本身当作推理过程；提纲不再是死约束，而是随证据演化。"
+
+scientific-knowledge-driven-decoding-constraints-improving-the-r:
+  background: "科学领域的理论与规则高度凝练，可有效约束人的操作，但大模型既没学会也没被约束住，幻觉严重。"
+  approach: "SciDC 用强模型把灵活的科学知识自动转成多层标准化规则，再在解码阶段施加约束，形成可扩展的领域生成框架。"
+  results: "在工业配方设计、临床肿瘤诊断、逆合成规划等任务上平均提升 12% 准确率。"
+  highlights: "把「领域规范」落到解码约束上，而不是只写在提示词里；框架可迁移到新学科。"
+
+selective-weak-supervision-for-neural-information-retrieval:
+  background: "神经检索需要大规模相关性标注，而多数团队拿不到商业搜索日志，这限制了它的普及。"
+  approach: "ReInfoSelect 回到「锚文本近似查询—文档相关性」的经典直觉，用强化学习挑选最能弱监督排序模型的锚文本对，以小验证集上的 NDCG 作奖励。"
+  results: "在三个 TREC 基准上，仅用公开锚数据训练的神经排序模型就超过基于特征的 LTR，并追平用私有商业日志训练的效果。"
+  highlights: "让「选数据」跟着训练阶段走；弱监督也能逼近强监督。"
+
+modeling-user-viewing-flow-using-large-language-models-for-artic:
+  background: "文章推荐要同时抓住用户的长期偏好和当下兴趣，但传统方法只看点击序列，读不出点击背后的技能与岗位需求。"
+  approach: "SINGLE 用大模型从历史文章中归纳用户稳定的兴趣画像，再把历史文章与候选文章做交互式匹配，刻画即时的阅读兴趣。"
+  results: "在阿里巴巴技术协会（ATA）站点的线上 A/B 实验中，相比基线提升 2.4%。"
+  highlights: "长期偏好与即时兴趣分开建模；线上真实流量验证，不只是离线涨点。"
+
+text-style-transfer-via-learning-style-instance-supported-latent:
+  background: "文本风格迁移要在改风格的同时保住内容，但缺乏平行语料，而无监督方法很难把内容和风格彻底解耦。"
+  approach: "StyIns 不用单句学到的向量表示风格，而是借助生成流从同一风格的多个实例中提取共性风格属性，构造更有判别力的风格隐空间。"
+  results: "在情感转换、正式化改写、诗意化生成三个任务上，内容保留与风格准确率之间的平衡优于多个近期基线。"
+  highlights: "「多实例」比「单句」更能代表风格；方法还能自然扩展到半监督设定。"
+
+capturing-global-informativeness-in-open-domain-keyphrase-extrac:
+  background: "开放域关键词抽取面对的是质量参差、领域各异的网页，只靠局部上下文打分很难判断哪些短语真正重要。"
+  approach: "论文强调关键词的「全局信息量」，在神经抽取框架中同时考虑文档级信息来判断候选短语的重要性。"
+  results: "在开放域关键词抽取任务上取得优于既有神经方法的抽取效果。"
+  highlights: "把「全局」视角引入关键词抽取；对网页这类噪声大的文本更稳健。"
+
+few-shot-conversational-dense-retrieval:
+  background: "多轮对话检索的查询又长又绕，稀疏词面匹配容易被历史轮次的噪声带偏，而稠密检索又缺监督信号。"
+  approach: "ConvDR 直接为多轮对话查询学习上下文化向量，用向量点积检索；再用教师—学生框架，让查询编码器去模仿「理想改写后的查询」的向量。"
+  results: "在 TREC CAsT 与 OR-QuAC 上，少样本与全监督设定均优于稀疏方法，效果接近用理想改写查询的上界，且更高效。"
+  highlights: "省掉显式查询改写这一步；越聊越准，而不是被历史噪声拖垮。"
+
+openmatch-an-open-source-library-for-neu-ir-research:
+  background: "神经检索研究重复造轮子严重：每个模型各自实现、基线难以复现，实验成本高。"
+  approach: "OpenMatch 提供自包含的神经与传统 IR 模块、近期模型实现、完整实验脚本与少样本训练方法。"
+  results: "在多个常用 IR 基准上复现了已有工作的排序结果，并给出多个任务上的靠前成绩。"
+  highlights: "把「可复现」当第一目标；成为 NEU-IR 系列工作共同的实验底座。"
+
+p3-ranker-mitigating-the-gaps-between-pre-training-and-ranking-f:
+  background: "把预训练模型直接拿来排序效果常常不理想：预训练与排序微调在训练形式和任务知识上都存在错位。"
+  approach: "P3 Ranker 用提示学习把排序任务改造成「像预训练」的形式，再用中间任务做预微调，提前注入排序所需知识。"
+  results: "在 MS MARCO 与 Robust04 上，少样本排序表现优于基线。"
+  highlights: "把两处「错位」分别对症下药；小样本条件下更省标注。"
+
+openmatch-v2-an-all-in-one-multi-modality-plm-based-information:
+  background: "预训练模型已成为检索系统的基础，但新模型、跨模态与领域适配方法分散，缺少统一、易扩展的工具链。"
+  approach: "OpenMatch-v2 在 2021 版基础上升级：支持跨模态检索模型、更强的领域适配算法，并重构了训练与部署基础设施。"
+  results: "以一整套开源实现支撑最新的 PLM 检索研究，接口与流程更精简。"
+  highlights: "一次安装覆盖文本与多模态检索；为复现和新模型开发省下大量工程时间。"
+
+enhancing-the-patent-matching-capability-of-large-language-model:
+  background: "专利匹配是知识产权管理的核心任务，但现有方法多靠关键词匹配，忽略了专利的层级分类与类别关系。"
+  approach: "MemGraph 让大模型遍历自身参数记忆，识别专利中的相关实体，再把这些实体归入对应本体，用记忆图增强语义理解。"
+  results: "在 PatentMatch 数据集上比基线大模型提升 17.68%，并在域内、域外以及不同底座模型上都表现出泛化能力。"
+  highlights: "把大模型的「记忆」显式组织成图；分类体系成为可用的推理结构。"
+
+realign-optimizing-the-visual-document-retriever-with-reasoning:
+  background: "视觉文档检索中，关键证据散落在复杂版面里，普通对比学习很难让模型注意到真正相关的局部区域。"
+  approach: "ReAlign 先用更强的多模态模型定位与查询相关的页面区域，生成以区域为依据的查询感知描述，再让检索器对齐这套细粒度监督。"
+  results: "在多个富视觉文档检索基准上稳定提升，域内域外均有效，相对提升最高约 2%，且可跨不同视觉语言底座泛化。"
+  highlights: "用「带推理的描述」当监督；让检索器学会把注意力放在关键版面上。"
+
+mixture-of-retrieval-experts-for-reasoning-guided-multimodal-kno:
+  background: "多模态 RAG 往往照搬固定的检索轨迹，无法按推理状态动态调用不同检索专家，知识利用效率低。"
+  approach: "MoRE 让多模态大模型在推理过程中动态决定该找哪个检索专家，并用 Step-GRPO 提供步级细粒度奖励来训练这种协作能力。"
+  results: "在多个开放域问答基准上平均提升 7% 以上，能灵活协调异构专家精确定位信息。"
+  highlights: "把「混合专家」搬到检索侧；奖励从结果级细化到步骤级，学会边想边查。"
+
+more-robust-dense-retrieval-with-contrastive-dual-learning:
+  background: "稠密检索只用「查询对齐文档」训练，查询向量因此分布粗放、空间各向异性，负采样与排序都受影响。"
+  approach: "DANCE 借鉴查询似然的经典直觉，加入「文档反查查询」的对偶训练目标，用对比学习同时优化两侧表示。"
+  results: "在 MS MARCO 文档检索上排序效果提升，查询分布更集中、文档分布更具判别力。"
+  highlights: "双向训练让嵌入空间更平滑均匀；思路来自经典 IR 理论，却对现代稠密检索有效。"
+
+neural-quality-estimation-with-multiple-hypotheses-for-grammatic:
+  background: "语法纠错模型有时乱改、有时漏改，学习者需要一个质量评估来避免被错误纠正误导。"
+  approach: "VERNet 利用束搜索得到的多个纠错候选，用推理图建立候选之间的交互，并通过两种注意力传播纠错证据来评估质量。"
+  results: "在四个 GEC 数据集上取得 SOTA 的语法错误检测与质量评估结果，用其重排序还能显著提升纠错效果。"
+  highlights: "把「多个候选的差异」当作证据；质量评估直接反哺纠错主任务。"
+
+toolink-linking-toolkit-creation-and-using-through-chain-of-solv:
+  background: "让大模型用工具很有效，但闭源模型成本高、不可控，开源小模型又缺乏工具规划与调用的能力。"
+  approach: "Toolink 先让模型依据任务自建工具集，再用「求解链」把工具规划与调用串起来；据此构造 CoS-GPT 数据微调 LLaMA-7B 得到 LLaMA-CoS。"
+  results: "在 BIG-bench 的多样任务上，求解链能力可对标 ChatGPT，效果优于思维链方法，并能泛化到未见任务。"
+  highlights: "工具可以「现造现用」，而非预先枚举；7B 开源模型也能完成复杂工具编排。"
+
+coast-enhancing-the-code-debugging-ability-of-llms-through-commu:
+  background: "调试包含定位、识别、修复、复核多个阶段，但现有基准只看「改没改对」，无法反映真实调试能力。"
+  approach: "论文先构建覆盖多阶段调试的 DEBUGEVAL 基准，发现 7B 级模型明显吃力，进而提出 COAST：用多智能体协作合成高质量调试训练数据。"
+  results: "COAST 合成的数据优于人工整理与 GPT-4 生成的数据，使 7B 模型的调试水平追平 GPT-3.5。"
+  highlights: "评测与数据两侧同时补齐；小模型靠好数据补上调试短板。"
+
+universal-vision-language-dense-retrieval-learning-a-unified-rep:
+  background: "多模态检索通常「文本走文本管道、图片走图片管道」，分而治之，难以统一优化。"
+  approach: "UniVL-DR 用统一模型把查询与多模态资源编码进同一空间：提出模态均衡的难负样本优化策略，以及把图像「语言化」以弥合模态鸿沟。"
+  results: "在多模态开放域问答基准 WebQA 上达到 SOTA，文本—文本、文本—图像两个子任务均超过所有检索模型。"
+  highlights: "用一个模型替代分治流水线；单模态任务同样受益。"
+
+rag-ddr-optimizing-retrieval-augmented-generation-using-differen:
+  background: "RAG 各模块通常靠指令微调分别优化，容易过拟合训练信号，模块之间的数据偏好也不一致。"
+  approach: "DDR 用 rollout 给每个模块采样扰动响应，评估其对整个 RAG 系统的影响，把这份「可微的数据奖励」回传以端到端对齐各模块偏好。"
+  results: "在多种知识密集型任务上显著优于 SFT，对小参数模型（更依赖检索）收益更大。"
+  highlights: "把「整条链路的效果」当奖励；生成端更会抓文档要点，也更少与参数记忆冲突。"
+
+visrag-vision-based-retrieval-augmented-generation-on-multi-moda:
+  background: "传统 RAG 只有文本通路，文档里的版面、图表、图片信息在解析成文本时就丢失了。"
+  approach: "VisRAG 干脆不解析：把文档页当图片直接用视觉语言模型编码建索引，检索与生成全程在视觉侧完成。"
+  results: "检索与生成两个阶段都优于文本 RAG，端到端性能提升 20–40%，且训练数据效率高、泛化好。"
+  highlights: "「不解析」反而信息更全；为富视觉文档的 RAG 提供了新范式。"
+
+advancing-llm-reasoning-generalists-with-preference-trees:
+  background: "开源模型的推理能力与闭源差距明显，而通用对话的偏好数据并不适合数学、代码这类推理任务。"
+  approach: "Eurus 系列基于 UltraInteract 数据集训练：每条指令配一棵偏好树，含多种规划策略的推理链、多轮环境交互与批评、以及成对偏好数据；并据此改进奖励建模目标。"
+  results: "Eurus-70B 在 12 项测试中超过 GPT-3.5 Turbo，LeetCode pass@1 达 33.3%，TheoremQA 达 32.6%，大幅领先开源模型。"
+  highlights: "偏好树比扁平偏好对更适合推理；发现通用偏好算法在推理任务上并不最优，并给出替代目标。"
+
+lisrec-modeling-user-preferences-with-learned-item-shortcuts-for:
+  background: "序列推荐依赖用户历史，但历史里混着误点击等噪声，直接建模会被带偏。"
+  approach: "LISRec 先学任务无关的语义表示衡量商品相似度，再在用户交互历史上构建个性化语义图，取最大语义连通子集作为「语义捷径」来表征稳定偏好。"
+  results: "在 Yelp 与 Amazon 商品数据上比基线推荐模型提升 13%。"
+  highlights: "用「语义捷径」过滤噪声同时保留兴趣多样性；对长尾商品与冷启动更友好。"
+
+visrag-2-0-evidence-guided-multi-image-reasoning-in-visual-retri:
+  background: "多图视觉 RAG 里，模型容易产生视觉幻觉，也难以在多张图之间准确找到与问题相关的证据。"
+  approach: "EVisRAG 先逐图记录与问题相关的视觉证据，再基于汇总证据做推理与作答；并用 RS-GRPO 把奖励对齐到不同阶段的 token 片段。"
+  results: "在多个视觉问答基准上平均超过底座模型约 19%，视觉幻觉显著减少。"
+  highlights: "把「找证据」和「推理」显式分阶段；奖励能精确归因到证据定位这一步。"
+
+benchmarking-retrieval-augmented-generation-in-multi-modal-conte:
+  background: "多模态大模型理解图文的能力提升很快，但它们能否真正用好多模态检索上下文，一直缺少系统评测。"
+  approach: "论文提出 M2RAG 基准，覆盖图像描述、多模态问答、多模态事实核查、图像重排序四个开放域任务；并提出多模态检索增强指令微调 MM-RAIT。"
+  results: "MM-RAIT 显著提升不同 RAG 模型的回答质量，相较 MiniCPM-V 2.6 与 Qwen2-VL 分别提升 34% 与 33%。"
+  highlights: "第一个覆盖四类任务的多模态 RAG 基准；指令微调直接提升上下文利用能力。"
+
+text-matching-improves-sequential-recommendation-by-reducing-pop:
+  background: "基于商品 ID 的序列推荐受流行度偏置困扰：热门商品被过度推荐，长尾商品几乎没机会。"
+  approach: "TASTE 用商品的标识与属性把商品和用户「语言化」，在文本表示空间做匹配推荐，并用注意力稀疏化支持更长的交互序列。"
+  results: "在常用序列推荐数据集上超过 SOTA，缓解冷启动与流行度偏置，能召回更贴合用户文本兴趣的商品。"
+  highlights: "把推荐变成文本匹配问题；预训练语言模型的能力被直接搬进推荐系统。"
+
+fusion-in-t5-unifying-document-ranking-signals-for-improved-info:
+  background: "工业搜索的排序是多层级的级联流水线，文本匹配、排序特征、全局信息分散在不同环节，难以联合优化。"
+  approach: "FiT5 用模板化输入与全局注意力，把文本匹配信息、排序特征和文档全局信息一次性融合进单个重排序模型。"
+  results: "在 MS MARCO 与 TREC DL 上，单个模型显著优于复杂的级联流水线。"
+  highlights: "用注意力融合替代多级流水线；对细微相关性差异的判别更强。"
+
+mcts-a-multi-reference-chinese-text-simplification-dataset:
+  background: "中文文本简化长期缺乏通用评测数据，研究进展因此缓慢。"
+  approach: "构建多参考中文文本简化数据集 MCTS，详细说明标注流程并给出数据分析；同时提供可用的中文平行训练数据。"
+  results: "评测了多种无监督方法与先进大模型，勾勒出中文文本简化的现状与差距。"
+  highlights: "补齐中文文本简化的基础数据缺口；多参考设定让评测更公平。"
+
+chameleon-towards-update-efficient-learned-indexing-for-locally:
+  background: "学习型索引省内存、查询快，但遇到局部倾斜的数据分布（频繁更新会加剧）时查询效率骤降，需要反复重训与重建。"
+  approach: "Chameleon 先给出局部倾斜度量，用多智能体强化学习定位倾斜区域并优化索引结构，再用轻量的区间锁实现不阻塞的重训。"
+  results: "在不增加内存的前提下，只读与混合负载的查询速度最高分别提升 3.75 倍与 4.37 倍，更新处理加速最高 2.92 倍。"
+  highlights: "索引能随数据分布自适应变形；用锁的巧思把重训停顿也解决掉。"
+
+multi-evidence-based-fact-verification-via-a-confidential-graph:
+  background: "事实核查常把「论断—证据」对建一张全连接推理图，但噪声节点会沿着边把错误语义扩散出去。"
+  approach: "CO-GAT 先用论断与证据的相关性算节点置信度，再用节点掩码机制控制噪声信息流向其他节点。"
+  results: "在 FEVER 上取得 73.59% 的 FEVER score，并成功把有效性扩展到科学领域。"
+  highlights: "给证据图装上「降噪阀门」；跨领域泛化是其区别于同期工作的重点。"
+
+tailored-definitions-with-easy-reach-complexity-controllable-def:
+  background: "语言学习者常被生词卡住，而现有词典释义只有一种难度，无法按读者水平给出不同版本。"
+  approach: "论文构建含难、易两版释义的大规模中文数据集 COMPILING，并提出多任务框架 SimpDefiner，用参数共享从非平行语料中学出复杂度，再用简易释义引导 GPT-4 生成。"
+  results: "SimpDefiner 能实现可控难度的释义生成，与 GPT-4 结合后质量进一步提升。"
+  highlights: "把「释义难度」变成可调旋钮；数据与方法双管齐下，直接服务语言学习场景。"
+
+chgnn-a-semi-supervised-contrastive-hypergraph-learning-network:
+  background: "超图能刻画社交网络、生物信息中的高阶关系，但现有超图卷积难以从无标注数据中学到有效特征。"
+  approach: "CHGNN 引入自监督对比学习：自适应超图视图生成器学最小充分视图的扰动分布，改进的超图编码器考虑超边同质性，并设计联合损失注入监督信号。"
+  results: "在 9 个真实数据集上分类准确率稳定超过 19 个对比方法。"
+  highlights: "首次把对比学习系统引入超图；半监督设定下优势尤其明显。"
+
+building-a-coding-assistant-via-the-retrieval-augmented-language:
+  background: "写代码时人会在文档、仓库和示例之间来回查找，而模型的参数知识既不全也不新。"
+  approach: "CONAN 由两部分组成：结构感知的代码检索器（代码—文档对齐 + 掩码实体预测预训练）与双视角代码表示的检索增强生成器。"
+  results: "在多个代码生成任务上显著优于此前的检索增强代码生成模型，还能作为大模型的外部知识助手。"
+  highlights: "模拟人类写代码的「边查边写」；检索结果既提供程序语言信息也提供自然语言解释。"
+
+exploring-the-potential-of-dimension-reduction-in-building-effic:
+  background: "稠密检索用高维向量表达查询与文档，代价是索引存储更大、检索延迟更高。"
+  approach: "论文系统考察降维在稠密检索系统中的潜力，分析不同压缩方式对检索效果与效率的影响。"
+  results: "结果表明合理降维能在几乎不损失排序效果的前提下显著降低存储与延迟。"
+  highlights: "为「效果—成本」权衡提供了实证依据；工程侧可直接照着选压缩方案。"
+
+parammute-suppressing-knowledge-critical-ffns-for-faithful-retri:
+  background: "RAG 仍会出现「不忠实」：检索到的证据明明正确，模型却按自己的参数记忆作答。"
+  approach: "论文定位到中深层 FFN 中一批在「不忠实」时被异常激活的单元，提出 ParamMute 抑制这些 FFN 的激活，把模型校准回检索到的知识；并构建 CoFaithfulQA 基准。"
+  results: "在 CoFaithfulQA 与 ConFiQA 上忠实度显著提升，对参数记忆的依赖明显下降。"
+  highlights: "从内部机制下手，而不是只改提示词；揭示「参数知识压过外部证据」的具体位置。"
+
+a-thought-efficient-reasoning-via-bidirectional-compression-for:
+  background: "推理模型靠拉长思维链换性能，但冗长的推理轨迹让效率急剧下降，简单压缩又会掉点。"
+  approach: "A*-Thought 把推理过程建成搜索树，用 A* 搜索加路径代价函数挑出信息密度高、成本低的推理路径，并加入双向重要性估计来替代均匀采样。"
+  results: "低预算下可把 QwQ-32B 的性能提升约 2.39 倍，高预算下输出长度缩短近 50%，并兼容多种推理模型。"
+  highlights: "把「压缩思维链」变成有目标的搜索问题；性能与效率不再二选一。"
+
+knowledge-intensive-agents:
+  background: "RAG 研究大多在单独优化检索或生成，缺少把模型当作「主动获取并使用知识的智能体」的整体视角。"
+  approach: "这篇观点文章把 RAG 重新解释为多智能体的协作知识过程：知识获取（路由、查询改写）与知识利用（精炼、作答）分工协作，并提出联合优化框架来建模知识流动。"
+  results: "给出知识密集智能体的分类、优化路径与评测思路，并论证该范式能缓解参数知识同检索知识的冲突。"
+  highlights: "一篇把 RAG 讲成「知识供应链」的视角文章；为多智能体 RAG 研究画出路线图。"
+
+editmem-enhancing-multi-hop-fact-verification-via-editable-memor:
+  background: "多跳事实核查需要跨文档收集证据，单次检索常常不够，而迭代方法又会攒下一堆稀疏噪声证据。"
+  approach: "EditMem 维护一份「可编辑记忆」：每轮分析记忆缺口生成新查询，用交叉重排序筛证据，再把关键信息合并进记忆。"
+  results: "在 HoVer 与 FEVEROUS 上显著优于基线，迭代过程中始终保持高信息密度的证据表示。"
+  highlights: "记忆可以「编辑」而不只是「追加」；证据池越迭代越干净。"
+
+legal-enhancing-legal-reasoning-in-llms-via-reinforcement-learni:
+  background: "法律推理要求严格依据法条与案情事实，而通用大模型容易给出结论正确但依据错位的回答。"
+  approach: "LegalΔ 用强化学习训练法律推理，并引入思维链引导的信息增益信号，把奖励落到「推理过程中是否真的获得了有效法律信息」上。"
+  results: "在法律推理任务上相比基线明显提升推理的准确性与依据可靠性。"
+  highlights: "奖励不只看得分，还看推理过程的信息增量；让法律推理更像「依法论证」而非「凭感觉答题」。"
