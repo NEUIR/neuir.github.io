@@ -101,7 +101,3 @@ NEU-ModelBest 数据智能联合实验室由东北大学与面壁智能于 2026 
     <figcaption><span class="highlight-video-title">StaffDeck</span><span class="highlight-video-desc">企业数字员工系统：岗位能力、知识库与定时任务一体执行</span></figcaption>
   </figure>
 </div>
-
-<div class="highlight-grid">
-{% include list.html data="citations" component="citation" filters="featured: ^true$" style="rich" %}
-</div>

@@ -669,7 +669,6 @@
   link: 'https://arxiv.org/abs/2601.16462'
   publisher: Proceedings of EMNLP
   title: 'Finding What Matters: Anchoring Context Knowledge with Evolving Indices for Iterative Retrieval'
-  featured: true
   description: >-
     提出以演化索引锚定上下文知识的方法，帮助 RAG 在迭代检索中锁定真正有用的证据。
   abstract: >-
@@ -690,7 +689,6 @@
   link: 'https://arxiv.org/abs/2606.05917'
   publisher: Proceedings of EMNLP
   title: 'MemoryCard: Topic-Aware Multi-Modal Clue Compression for Long-Video Question Answering'
-  featured: true
   description: >-
     提出 MemoryCard，把长视频组织成主题感知的多模态记忆卡，缓解长视频问答中证据稀疏、分散的问题。
   abstract: >-
@@ -707,7 +705,6 @@
   mark: emnlp2026-main
   publisher: Proceedings of EMNLP
   title: 'PVFH-Bench: Benchmarking Premise-Induced Visual Fixation Hallucinations in Vision-Language Models'
-  featured: true
   image: images/projects/pvfh-bench.webp
   link: 'https://arxiv.org/abs/2610.14635'
   description: >-
