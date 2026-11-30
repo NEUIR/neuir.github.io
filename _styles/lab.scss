@@ -2015,3 +2015,52 @@ header:not([data-big]) .subtitle {
     font-size: 17px;
   }
 }
+
+/* mobile menu: float a compact card under the bar instead of a full-height dark slab */
+@media (max-width: 700px) {
+  header:not([data-big]) nav {
+    position: absolute;
+    top: 100%;
+    right: 10px;
+    left: 10px;
+    z-index: 20;
+    width: auto;
+    margin-top: 6px;
+    padding: 6px;
+    gap: 2px;
+    align-items: stretch;
+    background: #ffffff;
+    border: 1px solid #e6edf8;
+    border-radius: 14px;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
+  }
+
+  header:not([data-big]) nav > a {
+    justify-content: flex-start;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 9px;
+    color: #0f172a;
+    font-weight: var(--semi-bold);
+    letter-spacing: 0.04em;
+  }
+
+  header:not([data-big]) nav > a[aria-current="page"] {
+    color: #0b5cd5;
+    background: rgba(11, 92, 213, 0.1);
+  }
+
+  [data-dark="true"] header:not([data-big]) nav {
+    background: #111c2f;
+    border-color: #22304a;
+  }
+
+  [data-dark="true"] header:not([data-big]) nav > a {
+    color: #e6edf8;
+  }
+
+  [data-dark="true"] header:not([data-big]) nav > a[aria-current="page"] {
+    color: #7cc0ff;
+    background: rgba(78, 164, 255, 0.16);
+  }
+}
