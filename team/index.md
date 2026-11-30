@@ -13,7 +13,7 @@ nav:
 <div class="faculty-card">
   <img class="faculty-photo" src="{{ '/images/headshots/zhenghao_liu.webp' | relative_url }}" alt="刘正皓" width="200" height="200" loading="lazy" decoding="async">
   <div class="faculty-body">
-    <h3>刘正皓<span>副教授 · 实验室负责人</span></h3>
+    <h3><span class="faculty-name">刘正皓</span><span>副教授 · 实验室负责人</span></h3>
     <p>东北大学计算机科学与工程学院副教授，NEU-ModelBest 数据智能联合实验室负责人。主持国家自然科学基金面上项目、青年项目等国家级项目 4 项，以及阿里巴巴、面壁智能、启元实验室等校企合作项目 10 余项。</p>
     <p class="faculty-focus">研究方向：语义相关性建模 · 视觉语义增强的文档理解 · 内外源知识协同的检索增强生成</p>
     <div class="faculty-links">

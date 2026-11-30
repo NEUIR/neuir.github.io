@@ -72,21 +72,25 @@ errors << '404 must not be indexed' unless Nokogiri::HTML(File.read(root.join('4
 # Membership must not silently disappear during template or ordering changes.
 team = Nokogiri::HTML(File.read(root.join('team/index.html')))
 profiles = Dir['_members/*.md'].map { |file| YAML.safe_load_file(file) }
-names = team.css('.portrait-name').map { |e| e.text.strip }
+names = team.css('.portrait-name, .faculty-name').map { |e| e.text.strip }
 errors << 'Team profiles missing or duplicated' unless names.sort == profiles.map { |m| m['name_cn'] }.sort
-errors << 'Incoming members must follow enrolled masters' unless names.last(5) == %w[王丽莎 王昕亮 郝智泽 张家瑞 宋佳烨]
-errors << 'Team layout unexpectedly changed' unless team.css('main h3').empty?
+masters = team.css('.member-grid:not(.member-grid-faculty) .portrait-name').map { |e| e.text.strip }
+errors << 'Incoming members must follow enrolled masters' unless masters.last(5) == %w[王丽莎 王昕亮 郝智泽 张家瑞 宋佳烨]
+errors << 'Team layout unexpectedly changed' unless team.at_css('.faculty-card') && team.css('.member-grid').length == 3
 
 # Every publication needs an actual illustration and must remain searchable.
 citations = YAML.safe_load_file('_data/citations.yaml')
 research = Nokogiri::HTML(File.read(root.join('research/index.html')))
 rendered = research.css('#paper-results .citation')
 errors << 'Search results missing or duplicating publications' unless rendered.length == citations.length
-errors << 'Expected conference and journal search groups' unless research.css('[data-search-group]').map { |e| e['data-search-group'] } == %w[conference journal]
+years = research.css('[data-year-group]').map { |e| e['aria-labelledby'].to_s.delete_prefix('pub-year-') }
+expected_years = citations.map { |citation| citation['date'].to_s[0, 4] }.uniq.sort.reverse
+errors << 'Publications must stay grouped by year' unless years == expected_years
 citations.each do |citation|
   errors << "Publication missing its image: #{citation['title']}" if citation['image'].to_s.empty? || citation.key?('iamge')
 end
 rendered.each do |citation|
+  errors << 'Publication must expose its venue category to search' if citation['data-search-category'].to_s.strip.empty?
   begin
     aliases = JSON.parse(citation['data-search-aliases'].to_s)
     errors << 'Search aliases must be a name map' unless aliases.is_a?(Hash) && aliases.values.all? { |name| name.is_a?(String) }
