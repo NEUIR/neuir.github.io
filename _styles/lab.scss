@@ -60,7 +60,7 @@ header[data-big] {
 header[data-big]:before {
   inset: -16px;
   opacity: var(--image-opacity, 0.34);
-  filter: blur(3px) saturate(1.06) contrast(1.02);
+  filter: blur(1.6px) saturate(1.15) contrast(1.03) brightness(0.9);
 }
 
 header[data-big]:after {
@@ -69,14 +69,15 @@ header[data-big]:after {
   inset: -12%;
   z-index: -1;
   background-image:
+    radial-gradient(56% 60% at 50% 54%, #04101fb0, #04101f00 80%),
     radial-gradient(closest-side at 22% 18%, #38bdf880, transparent 72%),
     radial-gradient(closest-side at 80% 30%, #2563eb73, transparent 70%),
     radial-gradient(closest-side at 52% 96%, #0d948859, transparent 74%),
     linear-gradient(to right, #ffffff12 1px, transparent 1px),
     linear-gradient(to bottom, #ffffff12 1px, transparent 1px),
     linear-gradient(180deg, #04101fc4 0%, #04101f85 42%, #04101fe6 100%);
-  background-size: auto, auto, auto, 72px 72px, 72px 72px, auto;
-  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat;
+  background-size: auto, auto, auto, auto, 72px 72px, 72px 72px, auto;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat;
   animation: lab-drift 22s ease-in-out infinite alternate;
 }
 
