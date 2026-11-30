@@ -1903,3 +1903,8 @@ footer > div {
     row-gap: 28px;
   }
 }
+
+/* inner pages: drop the long English lab name from the top bar, keep the hero one on the home page */
+header:not([data-big]) .subtitle {
+  display: none;
+}
