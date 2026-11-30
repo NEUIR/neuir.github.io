@@ -1132,3 +1132,82 @@ footer > div {
     display: none;
   }
 }
+
+/* ---------- press cards ---------- */
+
+.press-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 26px 0 44px;
+}
+
+.press-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 22px;
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  background: var(--background);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.press-card:hover {
+  color: var(--text);
+  transform: translateY(-3px);
+  border-color: rgba(11, 92, 213, 0.25);
+  box-shadow: var(--shadow-hover);
+}
+
+.press-tag {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: #07794b;
+  background: #07c1601f;
+}
+
+.press-card h3 {
+  margin: 2px 0 0;
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+}
+
+.press-card p {
+  margin: 0;
+  color: var(--gray);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.press-more {
+  margin-top: auto;
+  padding-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--primary);
+  font-size: 0.84rem;
+}
+
+.press-card:hover .press-more {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+[data-dark="true"] .press-tag {
+  color: #7ce7b0;
+}
+
+@media (max-width: 640px) {
+  .press-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 20px 0 32px;
+  }
+}
