@@ -782,7 +782,7 @@ section:has(> .paper-page) {
 }
 
 .news-row-summary {
-  max-width: 92ch;
+  max-width: none;
   margin: 6px 0 0;
   color: var(--dark-gray);
   font-size: 0.9rem;
@@ -1862,21 +1862,6 @@ footer > div {
   main > section > ul,
   main > section > ol {
     max-width: none;
-  }
-}
-
-/* long-form article body on wide screens: two reading columns so text fills the canvas */
-@media (min-width: 1500px) {
-  .post-body {
-    column-count: 2;
-    column-gap: 4.5rem;
-    -webkit-column-count: 2;
-    -webkit-column-gap: 4.5rem;
-  }
-
-  .post-body > :not(p):not(ul):not(ol) {
-    column-span: all;
-    -webkit-column-span: all;
   }
 }
 
