@@ -29,28 +29,28 @@ NEU-ModelBest 数据智能联合实验室依托东北大学计算机科学与工
 
 ## 联合实验室与产学研合作
 
-NEU-ModelBest 数据智能联合实验室由东北大学与面壁智能于 2026 年 7 月正式签约共建，是实验室打通"论文—系统—产品"闭环的主要载体：实验室负责检索增强与知识增强的核心算法，企业侧提供真实的模型训练、端侧部署与业务场景，成果以开源框架、模型组件和企业系统三种形态交付。
+NEU-ModelBest 数据智能联合实验室由东北大学与面壁智能于 2026 年 7 月正式签约共建，清华大学 NLP 实验室共同参与建设，是实验室打通"论文—系统—产品"闭环的主要载体：实验室负责检索增强与知识增强的核心算法，合作方提供模型训练、端侧部署与真实业务场景，成果以开源框架、模型组件和企业系统三种形态交付。
 
 <div class="lab-partners">
   <div class="lab-partner">
-    <span class="lab-partner-tag">共建单位</span>
+    <span class="lab-partner-tag is-joint">共建单位</span>
     <h3>面壁智能</h3>
     <p>联合共建数据智能联合实验室。合作产出包括 MiniCPM 端侧大模型的检索增强生成组件、基于 MCP 的 RAG 开源框架 UltraRAG，以及面向企业场景的数字员工系统 StaffDeck。</p>
   </div>
   <div class="lab-partner">
-    <span class="lab-partner-tag">长期合作</span>
+    <span class="lab-partner-tag is-joint">共建单位</span>
+    <h3>清华大学 NLP 实验室</h3>
+    <p>与孙茂松、刘洋、刘知远三位教授的课题组共同建设实验室研究团队，在检索增强、预训练语言模型与端侧模型方向联合发表论文、共建开源项目；刘正皓为清华大学自然语言处理实验室客座研究员。</p>
+  </div>
+  <div class="lab-partner">
+    <span class="lab-partner-tag is-strategic">战略合作</span>
+    <h3>启元实验室</h3>
+    <p>已承担启元实验室的合作项目，并围绕知识增强与评测方向提供长期技术服务与战略支撑，是实验室承接国家任务、推动技术落地的重要合作方。</p>
+  </div>
+  <div class="lab-partner">
+    <span class="lab-partner-tag is-transfer">产学研转化</span>
     <h3>阿里巴巴</h3>
     <p>用户视图流建模方法已应用于阿里巴巴技术协会（ATA）在线平台，检索准确性提升 2.4%；相关研究支持 Qwen 系列模型的训练与评测，并通过阿里巴巴创新研究计划（AIR）、企业联合基金持续开展长文档版面分析与表格智能体方向合作。</p>
-  </div>
-  <div class="lab-partner">
-    <span class="lab-partner-tag">长期合作</span>
-    <h3>清华大学 NLP 实验室</h3>
-    <p>与孙茂松、刘洋、刘知远三位教授的课题组保持长期合作，在检索增强、预训练语言模型与端侧模型方向联合发表论文、共建开源项目；刘正皓为清华大学自然语言处理实验室客座研究员。</p>
-  </div>
-  <div class="lab-partner">
-    <span class="lab-partner-tag">长期合作</span>
-    <h3>启元实验室 · 微软</h3>
-    <p>与启元实验室在知识增强与评测方向开展合作研究；TREC-COVID 检索技术经微软团队验证后应用于其线上生物医学检索系统，KDD 2021 论文被引为该系统的方法基础。</p>
   </div>
 </div>
 

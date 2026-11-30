@@ -954,6 +954,24 @@ section:has(> .paper-page) {
   background: linear-gradient(135deg, #0b5cd51a, #14b8a61a);
 }
 
+.lab-partner-tag.is-strategic {
+  color: #0f766e;
+  background: #14b8a61f;
+}
+
+.lab-partner-tag.is-transfer {
+  color: #a43b08;
+  background: #ea580c14;
+}
+
+[data-dark="true"] .lab-partner-tag.is-strategic {
+  color: #5eead4;
+}
+
+[data-dark="true"] .lab-partner-tag.is-transfer {
+  color: #ffb37a;
+}
+
 .lab-partner h3 {
   margin: 12px 0 8px;
   font-size: 1.05rem;
