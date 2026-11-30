@@ -248,8 +248,8 @@
     "height": 750
   },
   "images/projects/attention_switch.webp": {
-    "width": 620,
-    "height": 538
+    "width": 1200,
+    "height": 750
   },
   "images/projects/bert_ranking.webp": {
     "width": 1200,
@@ -264,8 +264,8 @@
     "height": 750
   },
   "images/projects/chameleon.webp": {
-    "width": 889,
-    "height": 566
+    "width": 1200,
+    "height": 750
   },
   "images/projects/checkrlm.webp": {
     "width": 1200,
@@ -524,8 +524,8 @@
     "height": 750
   },
   "images/projects/rag_survey.webp": {
-    "width": 2446,
-    "height": 1220
+    "width": 1200,
+    "height": 750
   },
   "images/projects/ragddr.webp": {
     "width": 1200,
@@ -572,8 +572,8 @@
     "height": 750
   },
   "images/projects/single.webp": {
-    "width": 1561,
-    "height": 686
+    "width": 1200,
+    "height": 750
   },
   "images/projects/staffdeck.webp": {
     "width": 1600,
@@ -861,11 +861,19 @@
   },
   "images/thumbnails/projects/attention_switch-320.webp": {
     "width": 320,
-    "height": 278
+    "height": 200
   },
   "images/thumbnails/projects/attention_switch-480.webp": {
     "width": 480,
-    "height": 417
+    "height": 300
+  },
+  "images/thumbnails/projects/attention_switch-640.webp": {
+    "width": 640,
+    "height": 400
+  },
+  "images/thumbnails/projects/attention_switch-960.webp": {
+    "width": 960,
+    "height": 600
   },
   "images/thumbnails/projects/bert_ranking-320.webp": {
     "width": 320,
@@ -917,15 +925,19 @@
   },
   "images/thumbnails/projects/chameleon-320.webp": {
     "width": 320,
-    "height": 204
+    "height": 200
   },
   "images/thumbnails/projects/chameleon-480.webp": {
     "width": 480,
-    "height": 306
+    "height": 300
   },
   "images/thumbnails/projects/chameleon-640.webp": {
     "width": 640,
-    "height": 407
+    "height": 400
+  },
+  "images/thumbnails/projects/chameleon-960.webp": {
+    "width": 960,
+    "height": 600
   },
   "images/thumbnails/projects/checkrlm-320.webp": {
     "width": 320,
@@ -1937,19 +1949,19 @@
   },
   "images/thumbnails/projects/rag_survey-320.webp": {
     "width": 320,
-    "height": 160
+    "height": 200
   },
   "images/thumbnails/projects/rag_survey-480.webp": {
     "width": 480,
-    "height": 239
+    "height": 300
   },
   "images/thumbnails/projects/rag_survey-640.webp": {
     "width": 640,
-    "height": 319
+    "height": 400
   },
   "images/thumbnails/projects/rag_survey-960.webp": {
     "width": 960,
-    "height": 479
+    "height": 600
   },
   "images/thumbnails/projects/ragddr-320.webp": {
     "width": 320,
@@ -2129,19 +2141,19 @@
   },
   "images/thumbnails/projects/single-320.webp": {
     "width": 320,
-    "height": 141
+    "height": 200
   },
   "images/thumbnails/projects/single-480.webp": {
     "width": 480,
-    "height": 211
+    "height": 300
   },
   "images/thumbnails/projects/single-640.webp": {
     "width": 640,
-    "height": 281
+    "height": 400
   },
   "images/thumbnails/projects/single-960.webp": {
     "width": 960,
-    "height": 422
+    "height": 600
   },
   "images/thumbnails/projects/staffdeck-320.webp": {
     "width": 320,
