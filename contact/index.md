@@ -6,7 +6,7 @@ nav:
 
 # {% include icon.html icon="fa-regular fa-envelope" %}加入我们
 
-NEU-ModelBest 数据智能联合实验室是一支由师生共同组成、充满热情、兼容并蓄且富有创造力的团队。实验室致力于信息检索与大语言模型相关研究，与清华大学、面壁智能、阿里巴巴等保持长期紧密合作，已在 ACL、EMNLP、NeurIPS、ICML、ICLR、AAAI、SIGIR、KDD、WebConf、ICASSP 等顶级会议及期刊发表 101 篇论文，其中 57 篇为 CCF-A 类。
+NEU-ModelBest 数据智能联合实验室是一支由师生共同组成、充满热情、兼容并蓄且富有创造力的团队。实验室致力于信息检索与大语言模型相关研究，与清华大学、面壁智能、阿里巴巴等保持长期紧密合作，已在 ACL、EMNLP、NeurIPS、ICML、ICLR、AAAI、SIGIR、KDD、WebConf、ICASSP 等顶级会议及期刊发表 {{ site.data.paper_stats.total }} 篇论文，其中 {{ site.data.paper_stats.ccf_a }} 篇为 CCF-A 类。
 
 实验室曾在由美国国家标准与技术研究院（NIST）等机构联合组织的 TREC-COVID 文档级检索比赛第二轮无人工干预组中排名第一（共 25 支参赛队伍），相关技术成果被微软应用于其线上生物医学检索系统；联合清华大学和面壁智能研发端侧大语言模型 MiniCPM 的检索增强生成组件，发布时在 MTEB 榜单中文检索效果排名第一，相关模型在 Hugging Face 平台累计下载超过 38 万次；2025 年 1 月开源的 UltraRAG 与数字员工系统 StaffDeck 合计获得 7,800 余个 GitHub 星标；与阿里巴巴合作构建的用户视图流建模方法已应用于 ATA 在线平台。实验室长期与清华大学、面壁智能、启元实验室和阿里巴巴保持紧密合作，形成产学研深度融合的科研团队；面向国家战略需求，持续推动信息检索与大语言模型知识工程领域的创新成果产出与工程化落地。
 

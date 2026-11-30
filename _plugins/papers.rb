@@ -42,6 +42,8 @@ module Jekyll
         ccf["expanded_publishers"] || [],
       ]
 
+      stats = { "total" => citations.size, "ccf_a" => 0, "journal" => 0, "year_from" => nil, "year_to" => nil }
+
       used = {}
       citations.each_with_index do |citation, index|
         base = PaperSlugs.call(citation["title"])
@@ -63,11 +65,25 @@ module Jekyll
         # ascending key: stronger CCF rank first, then newest first
         citation["sort_key"] = format("%d %010d %05d", rank, 9_999_999_999 - stamp, 99_999 - index)
 
+        stats["ccf_a"] += 1 if rank.zero?
+        stats["journal"] += 1 if citation["publisher"].to_s.strip.start_with?("Journal")
+        year = begin
+          Time.parse(citation["date"].to_s).year
+        rescue StandardError
+          nil
+        end
+        if year
+          stats["year_from"] = year if stats["year_from"].nil? || year < stats["year_from"]
+          stats["year_to"] = year if stats["year_to"].nil? || year > stats["year_to"]
+        end
+
         citation["slug"] = slug
         citation["url"] = "/papers/#{slug}/"
         citation["note"] = notes[slug] || {}
         site.pages << PaperPage.new(site, citation)
       end
+
+      site.data["paper_stats"] = stats
     end
   end
 end
