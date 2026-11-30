@@ -96,7 +96,7 @@
 <link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
 
-  <link href="/assets/css/site.css?v=1796024580" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796027082" rel="stylesheet">
 
   
 <script>
@@ -110,7 +110,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796024580" defer></script>
+<script src="/assets/js/site.js?v=1796027082" defer></script>
 
 
 
@@ -270,10 +270,19 @@
 
 <p>实验室共有 2 篇论文被第 49 届国际信息检索研究与发展大会（SIGIR 2026）录用。</p>
 
-<p>会议将于 2026 年 7 月 20 日至 24 日在澳大利亚墨尔本举行。</p>
+<p>SIGIR 由 ACM 信息检索专业委员会主办，是信息检索领域最具权威性的学术会议（CCF-A 类），本届于 2026 年 7 月 20 日至 24 日在澳大利亚墨尔本举行。加上这两篇，实验室在 SIGIR 主会累计发表论文 7 篇，是实验室输出最集中的会议之一。</p>
+
+<p>两篇论文都面向”多模态文档检索”，但一个改检索器、一个改知识组织方式：</p>
+
+<ul>
+  <li>
+<strong>ReAlign</strong>：用推理引导的细粒度对齐优化视觉文档检索器。先让模型判断页面中哪一块区域能回答查询，再在该区域粒度上做对齐训练，缓解整页表示”过粗”导致的相关性判断失真。</li>
+  <li>
+<strong>Mixture-of-Retrieval Experts</strong>：面向推理引导的多模态知识挖掘，构建检索专家混合框架，让不同类型的查询路由到擅长它的检索器，再聚合证据。</li>
+</ul>
 
 <div class="citation-container">
-  <div class="citation">
+  <div class="citation" data-search-category="会议 会议论文 conference">
     
     
     <div class="citation-image" data-lightbox="/images/projects/more.webp" role="button" tabindex="0" aria-label="点击放大图片">
@@ -325,7 +334,7 @@
 </div>
 
 <div class="citation-container">
-  <div class="citation">
+  <div class="citation" data-search-category="会议 会议论文 conference">
     
     
     <div class="citation-image" data-lightbox="/images/projects/realign.webp" role="button" tabindex="0" aria-label="点击放大图片">
