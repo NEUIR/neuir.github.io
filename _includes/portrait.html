@@ -50,16 +50,25 @@
       </span>
     {% endif %}
 
-    {% if member.description or type %}
-      <span class="portrait-description">
-        {{ member.description | default: type.description }}
-      </span>
+    {% comment %}students show only their name; role label and email stay off their card{% endcomment %}
+    {% assign student_roles = "phd,ms,bs,ex" | split: "," %}
+    {% assign show_meta = true %}
+    {% if student_roles contains member.role %}
+      {% assign show_meta = false %}
     {% endif %}
 
-    {% if member.affiliation %}
-      <span class="portrait-affiliation" style="font-size: x-small;">
-        {{ member.affiliation }}
-      </span>
+    {% if show_meta %}
+      {% if member.description or type %}
+        <span class="portrait-description">
+          {{ member.description | default: type.description }}
+        </span>
+      {% endif %}
+
+      {% if member.affiliation %}
+        <span class="portrait-affiliation" style="font-size: x-small;">
+          {{ member.affiliation }}
+        </span>
+      {% endif %}
     {% endif %}
 
   {% if homepage != "" and homepage != "#" and homepage != "/team/#" and homepage != "/team/#/" %}
