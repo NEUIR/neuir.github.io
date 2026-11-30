@@ -6,7 +6,7 @@ nav:
 
 # {% include icon.html icon="fa-solid fa-users" %}团队成员
 
-实验室由刘正皓副教授牵头，于戈教授、谷峪教授共同指导，与清华大学 NLP 实验室、面壁智能的研究团队保持常态化合作。目前在读博士研究生 8 人、硕士研究生 24 人，已毕业的硕士与本科成员 12 人。
+实验室由刘正皓副教授牵头，于戈教授、谷峪教授共同指导，与清华大学 NLP 实验室、面壁智能的研究团队保持常态化合作。目前在读博士研究生 {{ site.data.team_stats.phd }} 人、硕士研究生 {{ site.data.team_stats.ms }} 人，已毕业的硕士与本科成员 {{ site.data.team_stats.alumni }} 人。
 
 ## 指导教师
 
@@ -45,18 +45,4 @@ nav:
 
 以下为已毕业的硕士与本科成员，按入学年份排序。
 
-| 姓名 | 学位 | 入学 | 毕业去向 |
-|:----|:----|:----|:----|
-| [徐志鹏](https://scholar.google.com/citations?user=PGS_UbsAAAAJ) | 硕士 | 2023 | 阿里巴巴集团 |
-| 杨伟庆 | 硕士 | 2023 | 中国科学院工业人工智能研究所 |
-| [王颢岚](https://scholar.google.com/citations?user=waEv6VIAAAAJ) | 硕士 | 2023 | 成都飞机工业集团 |
-| [梅　森](https://mssssss123.github.io/) | 硕士 | 2022 | 启元实验室 |
-| [周天硕](https://whale-z.github.io/) | 硕士 | 2022 | 科大讯飞 AI 研究院 |
-| [姚思佳](https://scholar.google.com/citations?user=oRxryGgAAAAJ) | 硕士 | 2022 | 北京中国移动在线营销服务中心 |
-| [张　涵](https://zhanghan9797.github.io/) | 硕士 | 2020 | 中国银行沈阳分行金融科技部 |
-| [刘艺彬](https://10-oasis-01.github.io/) | 本科 | 2022 | 新加坡国立大学，攻读博士学位 |
-| [徐步强](https://xubqpanda.github.io/) | 本科 | 2022 | 浙江大学，攻读硕士学位 |
-| 张馨艺 | 本科 | 2021 | 上海交通大学，攻读博士学位 |
-| [王汉彬](https://wanghanbinpanda.github.io/) | 本科 | 2020 | 北京大学，攻读硕士学位 |
-| [吕原汇一](https://qc-ly.github.io/) | 本科 | 2019 | 香港科技大学，攻读博士学位 |
-{: .alumni-table}
+{% include alumni-table.html %}

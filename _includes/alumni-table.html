@@ -1,0 +1,20 @@
+<table class="alumni-table">
+  <thead>
+    <tr>
+      <th>姓名</th>
+      <th>学位</th>
+      <th>入学</th>
+      <th>毕业去向</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for alumnus in site.data.alumni %}
+    <tr>
+      <td>{% if alumnus.url %}<a href="{{ alumnus.url }}">{{ alumnus.name }}</a>{% else %}{{ alumnus.name }}{% endif %}</td>
+      <td>{{ alumnus.degree }}</td>
+      <td>{{ alumnus.year }}</td>
+      <td>{{ alumnus.destination }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
