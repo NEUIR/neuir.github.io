@@ -29,10 +29,11 @@ nav:
 <div id="paper-results">
 
 {% for year in paper_years %}
+{% assign year_papers = year.items | sort: "sort_key" %}
 <section class="pub-year" data-year-group aria-labelledby="pub-year-{{ year.name }}">
   <h2 class="pub-year-title" id="pub-year-{{ year.name }}">{{ year.name }}<span>{{ year.items.size }} 篇</span></h2>
   <div class="pub-list">
-    {% for paper in year.items %}{% include citation.html item=paper style="rich" %}{% endfor %}
+    {% for paper in year_papers %}{% include citation.html item=paper style="rich" %}{% endfor %}
   </div>
 </section>
 {% endfor %}

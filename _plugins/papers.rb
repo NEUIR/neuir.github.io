@@ -34,6 +34,14 @@ module Jekyll
       citations = site.data["citations"]
       return unless citations.is_a?(Array)
 
+      ccf = site.data["ccf"] || {}
+      ranks = [
+        ccf["a_publishers"] || [],
+        ccf["b_publishers"] || [],
+        ccf["c_publishers"] || [],
+        ccf["expanded_publishers"] || [],
+      ]
+
       used = {}
       citations.each do |citation|
         base = PaperSlugs.call(citation["title"])
@@ -44,6 +52,16 @@ module Jekyll
           suffix += 1
         end
         used[slug] = true
+
+        rank = ranks.index { |list| list.include?(citation["publisher"].to_s.strip) } || ranks.size
+        citation["ccf_rank"] = rank
+        begin
+          stamp = Time.parse(citation["date"].to_s).to_i
+        rescue StandardError
+          stamp = 0
+        end
+        # ascending key: stronger CCF rank first, then newest first
+        citation["sort_key"] = format("%d %010d", rank, 9_999_999_999 - stamp)
 
         citation["slug"] = slug
         citation["url"] = "/papers/#{slug}/"
