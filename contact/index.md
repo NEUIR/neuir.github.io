@@ -1,7 +1,7 @@
 ---
 title: 加入我们
 nav:
-  order: 6
+  order: 7
 ---
 
 # {% include icon.html icon="fa-regular fa-envelope" %}加入我们

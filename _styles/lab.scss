@@ -1911,8 +1911,31 @@ header:not([data-big]) .subtitle {
 
 /* project table on phones: label the funding column, the header row is hidden there */
 @media (max-width: 640px) {
-  .lab-projects td:nth-child(4)::before {
+  .lab-funding td:nth-child(4)::before {
     content: "经费 ";
+    color: var(--light-gray);
+  }
+}
+
+/* patent table on phones: label every column, the header row is hidden there */
+@media (max-width: 640px) {
+  .lab-patents td:nth-child(3)::before {
+    content: "专利权人 ";
+    color: var(--light-gray);
+  }
+
+  .lab-patents td:nth-child(4)::before {
+    content: "发明人 ";
+    color: var(--light-gray);
+  }
+
+  .lab-patents td:nth-child(5)::before {
+    content: "专利号 ";
+    color: var(--light-gray);
+  }
+
+  .lab-copyright td:nth-child(3)::before {
+    content: "著作权人 ";
     color: var(--light-gray);
   }
 }

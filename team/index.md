@@ -1,7 +1,7 @@
 ---
 title: 团队成员
 nav:
-  order: 3
+  order: 4
 ---
 
 # {% include icon.html icon="fa-solid fa-users" %}团队成员

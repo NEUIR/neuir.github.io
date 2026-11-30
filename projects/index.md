@@ -1,7 +1,7 @@
 ---
 title: 开源项目
 nav:
-  order: 4
+  order: 5
 ---
 
 # {% include icon.html icon="fa-solid fa-wrench" %}开源项目
