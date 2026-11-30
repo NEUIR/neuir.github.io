@@ -1977,3 +1977,21 @@ header:not([data-big]) .subtitle {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* thesis awards table on phones: label the columns, the header row is hidden there */
+@media (max-width: 640px) {
+  .lab-awards td:nth-child(3)::before {
+    content: "作者 ";
+    color: var(--light-gray);
+  }
+
+  .lab-awards td:nth-child(4)::before {
+    content: "层次 ";
+    color: var(--light-gray);
+  }
+
+  .lab-awards td:nth-child(5)::before {
+    content: "荣誉 ";
+    color: var(--light-gray);
+  }
+}
