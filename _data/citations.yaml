@@ -572,6 +572,20 @@
   abstract: >-
     This paper explores entity embedding effectiveness in ad-hoc entity retrieval, which introduces distributed representation of entities into entity retrieval. The knowledge graph contains lots of knowledge and models entity semantic relations with the well-formed...
 - authors:
+  - Yifan Qiao
+  - Chenyan Xiong
+  - Zhenghao Liu
+  - Zhiyuan Liu
+  date: '2019-01-01'
+  image: images/projects/bert_ranking.webp
+  link: 'https://arxiv.org/abs/1904.07531'
+  publisher: arXiv (preprint)
+  title: Understanding the Behaviors of BERT in Ranking
+  description: >-
+    系统考察 BERT 在段落重排与文档排序上的表现与行为，指出它在问答式段落排序上的优势，也暴露了迁移到长文档排序时的局限。
+  abstract: >-
+    This paper studies the performances and behaviors of BERT in ranking tasks. We explore several ways to leverage the pre-trained BERT and fine-tune it on MS MARCO passage reranking and TREC Web Track document ranking, and analyze when the pretrained model helps and when it does not.
+- authors:
   - Deming Ye
   - Yankai Lin
   - Jiaju Du
@@ -949,6 +963,26 @@
   abstract: >-
     Text style transfer pursues altering the style of a sentence while remaining its main content unchanged. Due to the lack of parallel corpora, most recent work focuses on unsupervised methods and has achieved noticeable progress. Nonetheless, the intractability of completely disentangling content from style for text leads to a contradiction of content preservation and style transfer accuracy. To address this problem, we propose a style instance supported method, StyIns. Instead of representing styles with embeddings or latent variables learned from single sentences, our model leverages the generative flow technique to extract underlying stylistic properties from multiple instances of each style, which form a more discriminative and expressive latent style space. By combining such a space with the attention-based structure, our model can better maintain the content and simultaneously achieve high transfer accuracy. Furthermore, the proposed method can be flexibly extended to semi-supervised learning so as to utilize available limited paired data. Experiments on three transfer tasks, sentiment modification, formality rephrasing, and poeticness generation, show that StyIns obtains a better balance between content and style, outperforming several recent baselines.
 - authors:
+  - Chenyan Xiong
+  - Zhenghao Liu
+  - Si Sun
+  - Zhuyun Dai
+  - Kaitao Zhang
+  - Shi Yu
+  - Zhiyuan Liu
+  - Hoifung Poon
+  - Jianfeng Gao
+  - Paul Bennett
+  date: '2020-01-01'
+  image: images/projects/cmt_trec_covid.webp
+  link: 'https://arxiv.org/abs/2011.01580'
+  publisher: TREC 2020 (TREC-COVID)
+  title: 'CMT in TREC-COVID Round 2: Mitigating the Generalization Gaps from Web to Special Domain Search'
+  description: >-
+    把网页检索上的预训练与弱监督经验迁移到生物医学专业域，缓解预训练域与目标域之间的鸿沟，相关方案在 TREC-COVID 第二轮无人工干预组排名第一。
+  abstract: >-
+    Neural rankers based on deep pretrained language models improve many information retrieval benchmarks, but are affected by the correlation between pretraining domain and target domain. We study how to mitigate the generalization gap from web search to special domain search for the TREC-COVID challenge.
+- authors:
   - Si Sun
   - Zhenghao Liu
   - Chenyan Xiong
@@ -1318,6 +1352,27 @@
   abstract: >-
     This paper proposes Text mAtching based SequenTial rEcommenda-tion model (TASTE), which maps items and users in an embedding space and recommends items by matching their text representations. TASTE verbalizes items and user-item interactions using identifiers and attributes of items. To better characterize user behaviors, TASTE additionally proposes an attention sparsity method, which enables TASTE to model longer user-item interactions by reducing the self-attention computations during encoding. Our experiments show that TASTE outperforms the state-of-the-art methods on widely used sequential recommendation datasets. TASTE alleviates the cold start problem by representing long-tail items using full-text modeling and bringing the benefits of pretrained language models to recommendation systems. Our further analyses illustrate that TASTE significantly improves the recommendation accuracy by reducing the popularity bias of previous item id based recommendation models and returning more appropriate and text-relevant items to satisfy users. All codes are available at https://github.com/OpenMatch/TASTE.
 - authors:
+  - Hongxiang Chang
+  - Yang Liu
+  - Meng Xu
+  - Yingying Wang
+  - Cunliang Kong
+  - Liner Yang
+  - Erhong Yang
+  - Maosong Sun
+  - Gaoqi Rao
+  - Renfen Hu
+  - Zhenghao Liu
+  date: '2023-01-01'
+  image: images/projects/ccl23_cltc.webp
+  link: 'https://aclanthology.org/2023.ccl-3.27/'
+  publisher: Proceedings of CCL
+  title: 'CCL23-Eval 任务7总结报告: 汉语学习者文本纠错 (Overview of CCL23-Eval Task: Chinese Learner Text Correction)'
+  description: >-
+    汉语学习者文本纠错评测的技术报告：设置多维纠错与语法错误诊断两个赛道，基于 YACLC 语料构建基准与多参考答案评价标准，并汇总 38 支队伍的情况。
+  abstract: >-
+    Chinese Learner Text Correction (CLTC) is the seventh shared task attached to the 22nd China National Conference on Computational Linguistics. The task sets up two tracks and builds a benchmark dataset based on the YACLC corpus with a multi-reference evaluation standard; 38 teams registered and 5 submitted system reports.
+- authors:
   - Shi Yu
   - Chenghao Fan
   - Chenyan Xiong
@@ -1461,6 +1516,23 @@
   abstract: >-
     Dense retrievers utilize pretrained language models to encode queries and documents as high-dimensional embeddings for retrieval. Nevertheless, these high-dimensional embeddings usually result in more expensive index storage and higher retrieval latency. In this...
 - authors:
+  - Yibin Liu
+  - Zhenghao Liu
+  - Yukun Yan
+  - Shi Yu
+  - Shuo Wang
+  - Liner Yang
+  - Huimin Chen
+  - Yu Gu
+  - Ge Yu
+  date: '2024-01-01'
+  image: images/projects/selfguide.webp
+  link: 'https://aclanthology.org/2024.ccl-1.67/'
+  publisher: Proceedings of CCL
+  title: 'Self-Guide: 一种基于自我规划的大语言模型推理增强方法 (Self-Guide: Enhancing LLM Reasoning Ability via Self-Plan)'
+  description: >-
+    让模型先自我规划解题步骤、再逐步作答，在不额外训练的前提下提升中文大模型的推理表现。
+- authors:
   - Pengcheng Huang
   - Zhenghao Liu
   - Yukun Yan
@@ -1503,6 +1575,80 @@
     提出 A*-Thought，用双向压缩策略实现低资源场景下的高效推理。
   abstract: >-
     Large Reasoning Models (LRMs) achieve superior performance by extending the thought length. However, a lengthy thinking trajectory leads to reduced efficiency. Most of the existing methods are stuck in the assumption of overthinking and attempt to reason efficiently by compressing the Chain-of-Thought, but this often leads to performance degradation. To address this problem, we introduce A*-Thought, an efficient tree search-based unified framework designed to identify and isolate the most essential thoughts from the extensive reasoning chains produced by these models. It formulates the reasoning process of LRMs as a search tree, where each node represents a reasoning span in the giant reasoning space. By combining the A* search algorithm with a cost function specific to the reasoning path, it can efficiently compress the chain of thought and determine a reasoning path with high information density and low cost. In addition, we also propose a bidirectional importance estimation mechanism, which further refines this search process and enhances its efficiency beyond uniform sampling. Extensive experiments on several advanced math tasks show that A*-Thought effectively balances performance and efficiency over a huge search space. Specifically, A*-Thought can improve the performance of QwQ-32B by 2.39× with low-budget and reduce the length of the output token by nearly 50% with high-budget. The proposed method is also compatible with several other LRMs, demonstrating its generalization capability. The code can be accessed at: https://github.com/AI9Stars/AStar-Thought.
+- authors:
+  - Mingxing Shao
+  - Tiancheng Zhang
+  - Minghe Yu
+  - Zhenghao Liu
+  - Yifang Yin
+  - Hengyu Liu
+  - Ge Yu
+  date: '2025-01-01'
+  image: images/projects/student_profile_mamba.webp
+  link: 'https://link.springer.com/chapter/10.1007/978-3-032-06109-6_12'
+  publisher: Proceedings of ECML-PKDD
+  title: Leveraging Student Profiles and the Mamba Framework to Enhance Knowledge Tracing
+  description: >-
+    引入学生画像并用 Mamba 建模长交互序列，突破传统知识追踪把学生当作独立同分布个体的假设，提升掌握程度的预测精度。
+  abstract: >-
+    Knowledge tracing predicts students knowledge mastery based on their interaction history. Current methods can only make sequence-level inference, assuming that students are independent and homogeneous, and struggle with long student sequences. We introduce student profiles and a Mamba-based backbone to model long interaction sequences.
+- authors:
+  - Yifan Ji
+  - Zhipeng Xu
+  - Zhenghao Liu
+  - Yukun Yan
+  - Shi Yu
+  - Yishan Li
+  - Zhiyuan Liu
+  - Yu Gu
+  - Ge Yu
+  - Maosong Sun
+  date: '2025-01-01'
+  image: images/projects/debater.webp
+  link: 'https://arxiv.org/abs/2502.12974'
+  publisher: Proceedings of SIGIR-AP
+  title: Learning Refined Document Representations for Dense Retrieval via Deliberate Thinking
+  description: >-
+    让检索模型在编码文档前先“深思”多步，再把思考得到的线索蒸馏回文档表示，提升稠密检索的召回与排序效果。
+- authors:
+  - Buqiang Xu
+  - Xin Dai
+  - Zhenghao Liu
+  - Huiyuan Xie
+  - Xiaoyuan Yi
+  - Shuo Wang
+  - Yukun Yan
+  - Liner Yang
+  - Yu Gu
+  - Ge Yu
+  date: '2025-01-01'
+  image: images/projects/legalduet.webp
+  link: 'https://link.springer.com/chapter/10.1007/978-981-95-3453-1_23'
+  publisher: Proceedings of ADMA
+  title: 'LegalDuet: Learning Fine-Grained Representations for Legal Judgment Prediction via a Dual-View Contrastive Learning'
+  description: >-
+    从事实与法条两个视角做对比学习，学到更细粒度的案件表示，缓解法律判决预测中相似案件难以区分的问题。
+- authors:
+  - Jiyuan An
+  - Xiang Fu
+  - Bo Liu
+  - Xuquan Zong
+  - Cunliang Kong
+  - Shuliang Liu
+  - Shuo Wang
+  - Zhenghao Liu
+  - Liner Yang
+  - Hanghang Fan
+  - Erhong Yang
+  date: '2025-01-01'
+  image: images/projects/blcu_icall_bea2025.webp
+  link: 'https://aclanthology.org/2025.bea-1.84/'
+  publisher: Proceedings of BEA
+  title: 'BLCU-ICALL at BEA 2025 Shared Task: Multi-Strategy Evaluation of AI Tutors'
+  description: >-
+    在同一评测上系统比较上下文学习、监督微调与 RLHF 三种范式，考察 AI 导师的教学能力评估与导师身份归因表现。
+  abstract: >-
+    This paper describes our approaches for the BEA-2025 Shared Task on assessing pedagogical ability and attributing tutor identities in AI-powered tutoring systems. We explored three methodological paradigms: in-context learning, supervised fine-tuning, and reinforcement learning from human feedback.
 - authors:
   - Zhenghao Liu
   - Pengcheng Huang
@@ -1560,3 +1706,141 @@
   publisher: Proceedings of ICASSP
   description: >-
     提出 LegalΔ，用思维链引导的信息增益强化学习提升大模型的法律推理能力。
+- authors:
+  - Fan Li
+  - Yu Gu
+  - Zhigang Wang
+  - Zhenghao Liu
+  - Fangling Leng
+  - Xiaohua Li
+  - Fangfang Li
+  - Ge Yu
+  - Yangzhao Xiang
+  date: '2026-01-01'
+  image: images/projects/attention_switch.webp
+  link: 'https://dl.acm.org/doi/10.1145/3767308.3836530'
+  publisher: Proceedings of ACM MM
+  title: 'Attention Switch is All You Need: Collaborative Token and KV Compression for Long Video Inference in Hybrid MLLMs'
+  description: >-
+    面向混合多模态大模型的长视频推理，提出“注意力切换”式的 token 与 KV 缓存协同压缩，在保留关键帧信息的同时压低显存占用与延迟。
+- authors:
+  - Hao Chen
+  - Ye He
+  - Yuchun Fan
+  - Yukun Yan
+  - Zhenghao Liu
+  - Qingfu Zhu
+  - Maosong Sun
+  - Wanxiang Che
+  date: '2026-01-01'
+  image: images/projects/know_more_know_clearer.webp
+  link: 'https://openreview.net/forum?id=ENuMNYCiV6'
+  publisher: Proceedings of ICML
+  title: 'Know More, Know Clearer: A Meta-Cognitive Framework for Knowledge Augmentation in Large Language Models'
+  description: >-
+    用元认知框架让大模型先判断自己对外部知识知道多少、知道得多清楚，再决定是否补充知识以及如何组织证据。
+- authors:
+  - Heng Rao
+  - Jason Zipeng Zhang
+  - Yu Gu
+  - Zhenghao Liu
+  - Ge Yu
+  - Jeffrey Su
+  - Yang Cao
+  - Fan Yang
+  - Minghan Chen
+  date: '2026-01-01'
+  image: images/projects/regime_aware_trajectory.webp
+  link: 'https://openreview.net/forum?id=sI3UUkXJxs'
+  publisher: Proceedings of ICML
+  title: A Regime-Aware Trajectory Prediction Framework for 1000+ Systems Biology Models
+  description: >-
+    面向 1000 余个系统生物学模型，按系统所处的动力学区制分别建模并预测状态轨迹，提升跨模型的泛化能力。
+- authors:
+  - Huiyuan Xie
+  - Chenyang Li
+  - Huining Zhu
+  - Chubin Zhang
+  - Yuxiao Ye
+  - Zhenghao Liu
+  - Zhiyuan Liu
+  date: '2026-01-01'
+  image: images/projects/lexchain.webp
+  link: 'https://ojs.aaai.org/index.php/AAAI/article/view/40906'
+  publisher: Proceedings of AAAI
+  title: 'LexChain: Modeling Legal Reasoning Chains for Chinese Tort Case Analysis'
+  description: >-
+    把中文侵权案件的裁判推理拆成事实认定、法条适用与结论的链条结构并显式建模，用于类案分析与判决推理。
+- authors:
+  - Boyu Chen
+  - Zirui Guo
+  - Zidan Yang
+  - Yuluo Chen
+  - Junze Chen
+  - Zhenghao Liu
+  - Chuan Shi
+  - Cheng Yang
+  date: '2026-01-01'
+  image: images/projects/pathrag.webp
+  link: 'https://arxiv.org/abs/2502.14902'
+  publisher: Proceedings of AAAI
+  title: 'PathRAG: Pruning Graph-based Retrieval Augmented Generation with Relational Paths'
+  description: >-
+    从图索引中抽取查询相关的关键关系路径并转成文本提示，同时按路径流量剪枝冗余子图，在降低 token 开销的同时提升回答的逻辑性。
+  abstract: >-
+    Retrieval-augmented generation (RAG) improves the response quality of large language models (LLMs) by retrieving knowledge from external databases. Typical RAG approaches split the text database into chunks, organizing them in a flat structure, which leads to redundant information in the prompts. We propose PathRAG, which retrieves key relational paths from the indexing graph and converts these paths into textual form for prompting LLMs, pruning redundant information with flow-based pruning.
+- authors:
+  - Qing Yang
+  - Zhenghao Liu
+  - Junxin Wang
+  - Yangfan Du
+  - Pengcheng Huang
+  - Tong Xiao
+  date: '2026-01-01'
+  image: images/projects/rlaif_spa.webp
+  link: 'https://arxiv.org/abs/2510.14628'
+  publisher: Proceedings of IJCNN
+  title: 'RLAIF-SPA: Optimizing LLM-based Emotional Speech Synthesis via RLAIF'
+  description: >-
+    用 RLAIF 直接以情感表达与感知自然度为优化目标，替代昂贵的情感标注与间接代理指标，让合成语音不只是“听得清”而是“有情绪”。
+  abstract: >-
+    Text-to-speech synthesis has achieved near-human quality in neutral speech, but emotional expressiveness remains a challenge. Existing methods often rely on costly emotion annotations or optimize indirect objectives that fail to capture the emotional expressiveness and perceptual naturalness of speech. We propose RLAIF-SPA, which optimizes emotional speech synthesis with reinforcement learning from AI feedback.
+- authors:
+  - Zhipeng Xu
+  - Zhenghao Liu
+  - Yukun Yan
+  - Shuo Wang
+  - Shi Yu
+  - Zheni Zeng
+  - Chaojun Xiao
+  - Zhiyuan Liu
+  - Ge Yu
+  - Chenyan Xiong
+  date: '2026-01-01'
+  image: images/projects/thinknote.webp
+  link: 'https://aclanthology.org/2026.findings-eacl.12/'
+  publisher: Proceedings of EACL (Findings)
+  title: 'ThinkNote: Enhancing Knowledge Integration and Utilization of Large Language Models via Constructivist Cognition Modeling'
+  description: >-
+    借鉴建构主义学习理论，把外部知识整理成可迭代修改的“笔记”，在推理中不断建构、修订与复用，提升大模型对外部知识的整合与调用。
+  abstract: >-
+    Large language models often exhibit sub-optimal behaviors and inconsistencies when exposed to unfamiliar external information, underscoring their limitations in effectively leveraging such knowledge. Inspired by constructivist learning theory, we propose ThinkNote, a framework that organizes external knowledge into notes and iteratively constructs and refines them during reasoning.
+
+- authors:
+  - Haolan Wang
+  - Zhenghao Liu
+  - Xinze Li
+  - Xiaocui Yang
+  - Yu Gu
+  - Yukun Yan
+  - Qi Shi
+  - Fangfang Li
+  - Chong Chen
+  - Ge Yu
+  date: '2026-01-01'
+  image: images/projects/hippo.webp
+  link: 'https://link.springer.com/chapter/10.1007/978-981-92-0372-7_13'
+  publisher: Proceedings of DASFAA
+  title: 'HIPPO: Enhancing the Table Understanding Capability of Large Language Models through Hybrid-Modal Preference Optimization'
+  description: >-
+    用表格的图片与文本两种模态分别作答来构造偏好数据，再以混合模态偏好优化训练，提升大模型对表格的理解与推理。

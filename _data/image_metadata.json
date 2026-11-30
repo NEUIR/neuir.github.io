@@ -247,6 +247,22 @@
     "width": 2040,
     "height": 1325
   },
+  "images/projects/attention_switch.webp": {
+    "width": 620,
+    "height": 538
+  },
+  "images/projects/bert_ranking.webp": {
+    "width": 620,
+    "height": 538
+  },
+  "images/projects/blcu_icall_bea2025.webp": {
+    "width": 620,
+    "height": 538
+  },
+  "images/projects/ccl23_cltc.webp": {
+    "width": 620,
+    "height": 538
+  },
   "images/projects/chameleon.webp": {
     "width": 889,
     "height": 566
@@ -262,6 +278,10 @@
   "images/projects/clueanchor.webp": {
     "width": 2475,
     "height": 1413
+  },
+  "images/projects/cmt_trec_covid.webp": {
+    "width": 620,
+    "height": 538
   },
   "images/projects/coast.webp": {
     "width": 684,
@@ -383,6 +403,10 @@
     "width": 543,
     "height": 644
   },
+  "images/projects/know_more_know_clearer.webp": {
+    "width": 620,
+    "height": 538
+  },
   "images/projects/lang2act.webp": {
     "width": 1644,
     "height": 928
@@ -402,6 +426,10 @@
   "images/projects/leveraging_prefix_transfer_for_multi-Intent_text_revision.webp": {
     "width": 1425,
     "height": 438
+  },
+  "images/projects/lexchain.webp": {
+    "width": 620,
+    "height": 538
   },
   "images/projects/lexrel.webp": {
     "width": 1486,
@@ -479,6 +507,10 @@
     "width": 2283,
     "height": 564
   },
+  "images/projects/pathrag.webp": {
+    "width": 620,
+    "height": 538
+  },
   "images/projects/persllm.webp": {
     "width": 2882,
     "height": 1096
@@ -515,9 +547,17 @@
     "width": 2390,
     "height": 1242
   },
+  "images/projects/regime_aware_trajectory.webp": {
+    "width": 620,
+    "height": 538
+  },
   "images/projects/reinfoselect.webp": {
     "width": 1117,
     "height": 559
+  },
+  "images/projects/rlaif_spa.webp": {
+    "width": 620,
+    "height": 538
   },
   "images/projects/santa.webp": {
     "width": 1864,
@@ -539,6 +579,10 @@
     "width": 1600,
     "height": 820
   },
+  "images/projects/student_profile_mamba.webp": {
+    "width": 620,
+    "height": 538
+  },
   "images/projects/styins.webp": {
     "width": 934,
     "height": 602
@@ -546,6 +590,10 @@
   "images/projects/taste.webp": {
     "width": 2338,
     "height": 974
+  },
+  "images/projects/thinknote.webp": {
+    "width": 620,
+    "height": 538
   },
   "images/projects/tiage.webp": {
     "width": 704,
@@ -594,6 +642,10 @@
   "images/projects/writing-as-reasoning.webp": {
     "width": 1416,
     "height": 825
+  },
+  "images/school-footer.webp": {
+    "width": 1920,
+    "height": 610
   },
   "images/school.webp": {
     "width": 1920,
@@ -807,6 +859,38 @@
     "width": 960,
     "height": 624
   },
+  "images/thumbnails/projects/attention_switch-320.webp": {
+    "width": 320,
+    "height": 278
+  },
+  "images/thumbnails/projects/attention_switch-480.webp": {
+    "width": 480,
+    "height": 417
+  },
+  "images/thumbnails/projects/bert_ranking-320.webp": {
+    "width": 320,
+    "height": 278
+  },
+  "images/thumbnails/projects/bert_ranking-480.webp": {
+    "width": 480,
+    "height": 417
+  },
+  "images/thumbnails/projects/blcu_icall_bea2025-320.webp": {
+    "width": 320,
+    "height": 278
+  },
+  "images/thumbnails/projects/blcu_icall_bea2025-480.webp": {
+    "width": 480,
+    "height": 417
+  },
+  "images/thumbnails/projects/ccl23_cltc-320.webp": {
+    "width": 320,
+    "height": 278
+  },
+  "images/thumbnails/projects/ccl23_cltc-480.webp": {
+    "width": 480,
+    "height": 417
+  },
   "images/thumbnails/projects/chameleon-320.webp": {
     "width": 320,
     "height": 204
@@ -866,6 +950,14 @@
   "images/thumbnails/projects/clueanchor-960.webp": {
     "width": 960,
     "height": 548
+  },
+  "images/thumbnails/projects/cmt_trec_covid-320.webp": {
+    "width": 320,
+    "height": 278
+  },
+  "images/thumbnails/projects/cmt_trec_covid-480.webp": {
+    "width": 480,
+    "height": 417
   },
   "images/thumbnails/projects/coast-320.webp": {
     "width": 320,
@@ -1291,6 +1383,14 @@
     "width": 480,
     "height": 569
   },
+  "images/thumbnails/projects/know_more_know_clearer-320.webp": {
+    "width": 320,
+    "height": 278
+  },
+  "images/thumbnails/projects/know_more_know_clearer-480.webp": {
+    "width": 480,
+    "height": 417
+  },
   "images/thumbnails/projects/lang2act-320.webp": {
     "width": 320,
     "height": 181
@@ -1370,6 +1470,14 @@
   "images/thumbnails/projects/leveraging_prefix_transfer_for_multi-Intent_text_revision-960.webp": {
     "width": 960,
     "height": 295
+  },
+  "images/thumbnails/projects/lexchain-320.webp": {
+    "width": 320,
+    "height": 278
+  },
+  "images/thumbnails/projects/lexchain-480.webp": {
+    "width": 480,
+    "height": 417
   },
   "images/thumbnails/projects/lexrel-320.webp": {
     "width": 320,
@@ -1659,6 +1767,14 @@
     "width": 960,
     "height": 237
   },
+  "images/thumbnails/projects/pathrag-320.webp": {
+    "width": 320,
+    "height": 278
+  },
+  "images/thumbnails/projects/pathrag-480.webp": {
+    "width": 480,
+    "height": 417
+  },
   "images/thumbnails/projects/persllm-320.webp": {
     "width": 320,
     "height": 122
@@ -1799,6 +1915,14 @@
     "width": 960,
     "height": 499
   },
+  "images/thumbnails/projects/regime_aware_trajectory-320.webp": {
+    "width": 320,
+    "height": 278
+  },
+  "images/thumbnails/projects/regime_aware_trajectory-480.webp": {
+    "width": 480,
+    "height": 417
+  },
   "images/thumbnails/projects/reinfoselect-320.webp": {
     "width": 320,
     "height": 160
@@ -1814,6 +1938,14 @@
   "images/thumbnails/projects/reinfoselect-960.webp": {
     "width": 960,
     "height": 480
+  },
+  "images/thumbnails/projects/rlaif_spa-320.webp": {
+    "width": 320,
+    "height": 278
+  },
+  "images/thumbnails/projects/rlaif_spa-480.webp": {
+    "width": 480,
+    "height": 417
   },
   "images/thumbnails/projects/santa-320.webp": {
     "width": 320,
@@ -1891,6 +2023,14 @@
     "width": 960,
     "height": 492
   },
+  "images/thumbnails/projects/student_profile_mamba-320.webp": {
+    "width": 320,
+    "height": 278
+  },
+  "images/thumbnails/projects/student_profile_mamba-480.webp": {
+    "width": 480,
+    "height": 417
+  },
   "images/thumbnails/projects/styins-320.webp": {
     "width": 320,
     "height": 206
@@ -1918,6 +2058,14 @@
   "images/thumbnails/projects/taste-960.webp": {
     "width": 960,
     "height": 400
+  },
+  "images/thumbnails/projects/thinknote-320.webp": {
+    "width": 320,
+    "height": 278
+  },
+  "images/thumbnails/projects/thinknote-480.webp": {
+    "width": 480,
+    "height": 417
   },
   "images/thumbnails/projects/tiage-320.webp": {
     "width": 320,
