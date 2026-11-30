@@ -34,6 +34,13 @@ main > section:nth-of-type(even) {
   background: var(--background-alt);
 }
 
+/* keep long Chinese paragraphs readable inside the wide container */
+main > section > p,
+main > section > ul,
+main > section > ol {
+  max-width: 74em;
+}
+
 main > section + section {
   border-top: 1px solid var(--card-border);
 }
@@ -123,6 +130,45 @@ header[data-big] .subtitle {
   opacity: 0.82;
 }
 
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  padding: 7px 18px;
+  border: 1px solid #ffffff2e;
+  border-radius: 999px;
+  background: #ffffff10;
+  color: #ffffffd6;
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+}
+
+.hero-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4fa3ff;
+  box-shadow: 0 0 0 4px #4fa3ff2b;
+}
+
+.hero-motto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 18px 0 0;
+  color: #ffffffa8;
+  font-size: 0.82rem;
+  letter-spacing: 0.34em;
+}
+
+.hero-motto-line {
+  width: 46px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffffff66, transparent);
+}
+
 .hero-tagline {
   max-width: 44em;
   margin: 6px auto 0;
@@ -140,29 +186,6 @@ header[data-big] .subtitle {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   opacity: 0.62;
-}
-
-.hero-cta {
-  display: inline-flex;
-  align-items: center;
-  margin-top: 4px;
-  padding: 10px 20px;
-  border-radius: 999px;
-  border: 1px solid #ffffff59;
-  background: #ffffff1f;
-  color: #ffffff !important;
-  font-size: 0.9rem;
-  letter-spacing: 0.06em;
-  text-decoration: none;
-  transition: background var(--transition), transform var(--transition),
-    border-color var(--transition);
-}
-
-.hero-cta:hover {
-  background: #ffffff33;
-  border-color: #ffffffa6;
-  transform: translateY(-2px);
-  text-decoration: none;
 }
 
 header[data-big] nav {
@@ -416,3 +439,126 @@ footer a:hover .icon {
   color: var(--primary);
 }
 
+
+/* ---------- paper abstracts ---------- */
+
+.citation-description {
+  margin-top: 6px;
+  color: var(--dark-gray);
+  font-size: 0.9em;
+  line-height: 1.75;
+}
+
+.citation-abstract {
+  margin-top: 8px;
+  color: var(--gray);
+  font-size: 0.86em;
+}
+
+.citation-abstract summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  color: var(--primary);
+  font-size: 0.9em;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.citation-abstract summary::-webkit-details-marker {
+  display: none;
+}
+
+.citation-abstract summary:before {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: #0b5cd51a;
+  font-size: 0.8em;
+  line-height: 1;
+}
+
+.citation-abstract[open] summary:before {
+  content: "–";
+}
+
+.citation-abstract p {
+  margin: 8px 0 0;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.highlight-grid .citation-abstract {
+  display: none;
+}
+
+/* ---------- collapsible older news ---------- */
+
+.lab-more {
+  margin: 4px 0 12px;
+  border: 1px dashed var(--card-border);
+  border-radius: 14px;
+  background: #0b5cd508;
+}
+
+.lab-more summary {
+  padding: 14px 20px;
+  color: var(--primary);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.lab-more[open] summary {
+  border-bottom: 1px dashed var(--card-border);
+}
+
+.lab-more .post-excerpt {
+  margin: 16px;
+}
+
+/* ---------- citation layout on wide screens ---------- */
+
+.citation .citation-image {
+  align-self: stretch;
+}
+
+.citation .citation-image img {
+  max-height: 100%;
+}
+
+/* two-column paper list on wide screens keeps the page from feeling empty */
+@media (min-width: 1200px) {
+  [data-search-group] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 18px 20px;
+  }
+
+  [data-search-group] > h2,
+  [data-search-group] > .search-box,
+  [data-search-group] > .search-info {
+    grid-column: 1 / -1;
+  }
+
+  [data-search-group] .citation-container {
+    display: flex;
+  }
+
+  [data-search-group] .citation {
+    flex: 1;
+  }
+
+}
+
+/* member galleries should start at the same left edge as their headings */
+main section:has(.portrait-wrapper) {
+  text-align: left;
+}

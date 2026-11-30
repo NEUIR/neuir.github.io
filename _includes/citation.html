@@ -89,6 +89,13 @@
       </div>
       {% endif %}
 
+      {% if citation.abstract %}
+      <details class="citation-abstract">
+        <summary>论文摘要</summary>
+        <p>{{ citation.abstract }}</p>
+      </details>
+      {% endif %}
+
       {% if citation.buttons.size > 0 %}
       <div class="citation-buttons">
         {% for button in citation.buttons %}

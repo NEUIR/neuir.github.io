@@ -25,9 +25,16 @@ NEU-ModelBest数据智能联合实验室隶属东北大学计算机科学与工�
 
 ## 最新动态
 
-{% include list.html data="posts" component="post-excerpt" filters="pinned: true" limit=1 %}
+{% assign news_pinned = site.posts | where: "pinned", true | sort: "date" | reverse %}
+{% assign news_rest = site.posts | where_exp: "p", "p.pinned != true" | sort: "date" | reverse %}
 
-{% include list.html data="posts" component="post-excerpt" filters="pinned" limit=2 %}
+{% for post in news_pinned limit:1 %}{% include post-excerpt.html lookup=post.slug %}{% endfor %}
+{% for post in news_rest limit:2 %}{% include post-excerpt.html lookup=post.slug %}{% endfor %}
+
+<details class="lab-more">
+<summary>展开更早的动态</summary>
+{% for post in news_rest offset:2 limit:6 %}{% include post-excerpt.html lookup=post.slug %}{% endfor %}
+</details>
 
 {% include button.html text="查看全部动态 →" link="news" style="link" %}
 
