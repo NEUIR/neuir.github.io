@@ -96,7 +96,7 @@
 <link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
 
-  <link href="/assets/css/site.css?v=1796020374" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796021501" rel="stylesheet">
 
   
 <script>
@@ -110,7 +110,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796020374" defer></script>
+<script src="/assets/js/site.js?v=1796021501" defer></script>
 
 
 
@@ -283,7 +283,7 @@
       
 
       
-        <a href="https://aclanthology.org/2025.emnlp-main.963/" class="citation-title">
+        <a href="/papers/expandr-teaching-dense-retrievers-beyond-queries-with-llm-guidan/" class="citation-title">
           ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance
         </a>
       
@@ -308,10 +308,9 @@
       
 
       
-      <details class="citation-abstract">
-        <summary>论文摘要</summary>
-        <p>Large language models (LLMs) have demonstrated significant potential in enhancing dense retrieval through query augmentation. However, most existing methods treat the LLM and the retriever as separate modules, overlooking the alignment between generation and ranking objectives. In this work, we propose ExpandR, a unified LLM-augmented dense retrieval framework that jointly optimizes both the LLM and the retriever. ExpandR employs the LLM to generate semantically rich query expansions, which are leveraged to enhance the retriever’s training. Simultaneously, the LLM is trained using Direct Preference Optimization (DPO), guided by a carefully designed reward function that balances retrieval effectiveness and generation consistency. This joint optimization paradigm enables mutual adaptation between the LLM and the retriever, resulting in query expansions that are both informative and well-suited for retrieval. Experimental results on multiple benchmarks show that ExpandR consistently outperforms strong baselines, achieving more than a 5% improvement in retrieval performance. All codes are available at https://github.com/NEUIR/ExpandR.</p>
-      </details>
+      <a class="citation-more" href="/papers/expandr-teaching-dense-retrievers-beyond-queries-with-llm-guidan/">
+        查看导读<span aria-hidden="true">→</span>
+      </a>
       
 
       
@@ -338,7 +337,7 @@
       
 
       
-        <a href="https://aclanthology.org/2025.findings-emnlp.1073/" class="citation-title">
+        <a href="/papers/deepnote-note-centric-deep-retrieval-augmented-generation/" class="citation-title">
           DeepNote: Note-Centric Deep Retrieval-Augmented Generation
         </a>
       
@@ -363,10 +362,9 @@
       
 
       
-      <details class="citation-abstract">
-        <summary>论文摘要</summary>
-        <p>Retrieval-Augmented Generation (RAG) mitigates factual errors and hallucinations in Large Language Models (LLMs) for question-answering (QA) by incorporating external knowledge. However, existing adaptive RAG methods rely on LLMs to predict retrieval timing and directly use retrieved information for generation, often failing to reflect real information needs and fully leverage retrieved knowledge. We develop DeepNote, an adaptive RAG framework that achieves in-depth and robust exploration of knowledge sources through note-centric adaptive retrieval. DeepNote employs notes as carriers for refining and accumulating knowledge. During in-depth exploration, it uses these notes to determine retrieval timing, formulate retrieval queries, and iteratively assess knowledge growth, ultimately leveraging the best note for answer generation. Extensive experiments and analyses demonstrate that DeepNote significantly outperforms all baselines (+10.2% to +20.1%) and exhibits the ability to gather knowledge with both high density and quality. Additionally, DPO further improves the performance of DeepNote. The code and data are available at https://github.com/thunlp/DeepNote.</p>
-      </details>
+      <a class="citation-more" href="/papers/deepnote-note-centric-deep-retrieval-augmented-generation/">
+        查看导读<span aria-hidden="true">→</span>
+      </a>
       
 
       
@@ -391,7 +389,7 @@
       
 
       
-        <a href="https://aclanthology.org/2025.findings-emnlp.728/" class="citation-title">
+        <a href="/papers/kbalign-efficient-self-adaptation-on-specific-knowledge-bases/" class="citation-title">
           KBAlign: Efficient Self Adaptation on Specific Knowledge Bases
         </a>
       
@@ -416,10 +414,9 @@
       
 
       
-      <details class="citation-abstract">
-        <summary>论文摘要</summary>
-        <p>Although retrieval-augmented generation (RAG) remains essential for knowledge-based question answering (KBQA), current paradigms face critical challenges under specific domains. Existing methods struggle with targeted adaptation on small-scale KBs: vanilla unsupervised training exhibits poor effectiveness, while fine-tuning incurs prohibitive costs of external signals. We present KBAlign, a self-supervised framework that enhances RAG systems through efficient model adaptation. Our key insight is to leverage the model's intrinsic capabilities for knowledge alignment through two innovative mechanisms: multi-grained self-annotation that captures global knowledge for data construction, and iterative tuning that accelerates convergence through self verification. This framework enables cost-effective model adaptation to specific textual KBs, without human supervision or external model assistance. Experiments demonstrate that KBAlign can achieve 90\% of the performance gain obtained through GPT-4-supervised adaptation, while relying entirely on self-annotation of much smaller models. KBAlign significantly improves downstream QA accuracy across multiple domains with tiny costs, particularly benefiting scenarios requiring deep knowledge integration from specialized corpora. We release our experimental data, models, and process analyses to the community for further exploration (https://github.com/thunlp/KBAlign).</p>
-      </details>
+      <a class="citation-more" href="/papers/kbalign-efficient-self-adaptation-on-specific-knowledge-bases/">
+        查看导读<span aria-hidden="true">→</span>
+      </a>
       
 
       
@@ -444,7 +441,7 @@
       
 
       
-        <a href="https://aclanthology.org/2025.findings-emnlp.457/" class="citation-title">
+        <a href="/papers/persllm-a-personified-training-approach-for-large-language-model/" class="citation-title">
           PersLLM: A Personified Training Approach for Large Language Models
         </a>
       
@@ -469,10 +466,9 @@
       
 
       
-      <details class="citation-abstract">
-        <summary>论文摘要</summary>
-        <p>Large language models (LLMs) exhibit human-like intelligence, enabling them to simulate human behavior and support various applications that require both humanized communication and extensive knowledge reserves. Efforts are made to personify LLMs with special training data or hand-crafted prompts, while correspondingly faced with challenges such as insufficient data usage or rigid behavior patterns. Consequently, personified LLMs fail to capture personified knowledge or express persistent opinion. To fully unlock the potential of LLM personification, we propose PersLLM, a framework for better data construction and model tuning. For insufficient data usage, we incorporate strategies such as Chain-of-Thought prompting and anti-induction, improving the quality of data construction and capturing the personality experiences, knowledge, and thoughts more comprehensively. For rigid behavior patterns, we design the tuning process and introduce automated DPO to enhance the specificity and dynamism of the models’ personalities, which leads to a more natural opinion communication. Both automated metrics and expert human evaluations demonstrate the effectiveness of our approach. Case studies in human-machine interactions and multi-agent systems further suggest potential application scenarios and future directions for LLM personification.</p>
-      </details>
+      <a class="citation-more" href="/papers/persllm-a-personified-training-approach-for-large-language-model/">
+        查看导读<span aria-hidden="true">→</span>
+      </a>
       
 
       
@@ -497,7 +493,7 @@
       
 
       
-        <a href="https://aclanthology.org/2025.findings-emnlp.1049/" class="citation-title">
+        <a href="/papers/clueanchor-clue-anchored-knowledge-reasoning-exploration-and-opt/" class="citation-title">
           ClueAnchor: Clue-Anchored Knowledge Reasoning Exploration and Optimization for Retrieval-Augmented Generation
         </a>
       
@@ -522,10 +518,9 @@
       
 
       
-      <details class="citation-abstract">
-        <summary>论文摘要</summary>
-        <p>Retrieval-Augmented Generation (RAG) augments Large Language Models (LLMs) with external knowledge to improve factuality. However, existing RAG systems frequently underutilize the retrieved documents, failing to extract and integrate the key clues needed to support faithful and interpretable reasoning, especially in cases where relevant evidence is implicit, scattered, or obscured by noise. To address this issue, we propose ClueAnchor, a novel framework for enhancing RAG via clue-anchored reasoning exploration and optimization. ClueAnchor extracts key clues from retrieved content and generates multiple reasoning paths based on different knowledge configurations, optimizing the model by selecting the most appropriate reasoning path for the given context through reward-based preference optimization. Experiments show that ClueAnchor significantly outperforms prior RAG baselines in the completeness and robustness of reasoning. Further analysis confirms its strong resilience to noisy or partially relevant retrieved content, as well as its capability to identify supporting evidence even in the absence of explicit clue supervision during inference. All codes are available at https://github.com/thunlp/ClueAnchor.</p>
-      </details>
+      <a class="citation-more" href="/papers/clueanchor-clue-anchored-knowledge-reasoning-exploration-and-opt/">
+        查看导读<span aria-hidden="true">→</span>
+      </a>
       
 
       
@@ -550,7 +545,7 @@
       
 
       
-        <a href="https://aclanthology.org/2025.findings-emnlp.770/" class="citation-title">
+        <a href="/papers/recut-balancing-reasoning-length-and-accuracy-in-llms-via-stepwi/" class="citation-title">
           ReCUT: Balancing Reasoning Length and Accuracy in LLMs via Stepwise Trails and Preference Optimization
         </a>
       
@@ -575,10 +570,9 @@
       
 
       
-      <details class="citation-abstract">
-        <summary>论文摘要</summary>
-        <p>Recent advances in Chain-of-Thought (CoT) prompting have substantially improved the reasoning capabilities of Large Language Models (LLMs). However, these methods often suffer from overthinking, leading to unnecessarily lengthy or redundant reasoning traces. Existing approaches attempt to mitigate this issue through curating multiple reasoning chains for training LLMs, but their effectiveness is often constrained by the quality of the generated data and prone to overfitting. To address the challenge, we propose Reasoning Compression Through Stepwise Trials (ReCUT), a novel method aimed at balancing the accuracy and length of reasoning trajectory. Specifically, ReCUT employs a stepwise exploration mechanism and a long-short switched sampling strategy, enabling LLMs to incrementally generate diverse reasoning paths. These paths are evaluated and used to construct preference pairs to train two specialized models (Gemini LLMs)—one optimized for reasoning accuracy, the other for shorter reasoning. A final integrated model is obtained by interpolating the parameters of these two models. Experimental results across multiple math reasoning datasets and backbone models demonstrate that ReCUT significantly reduces reasoning lengths by approximately 30-50%, while maintaining or improving reasoning accuracy compared to various baselines. All codes and data will be released via https://github.com/NEUIR/ReCUT.</p>
-      </details>
+      <a class="citation-more" href="/papers/recut-balancing-reasoning-length-and-accuracy-in-llms-via-stepwi/">
+        查看导读<span aria-hidden="true">→</span>
+      </a>
       
 
       
@@ -635,70 +629,6 @@
       Extra details like contact info or address
     </div>
   -->
-
-  <div>
-    
-    
-    
-    
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="mailto:liuzhenghao@mail.neu.edu.cn" data-tooltip="Email" data-style="bare" aria-label="Email">
-      <i class="icon fa-solid fa-envelope" aria-hidden="true"></i>
-      
-    </a>
-  </div>
-
-
-    
-    
-    
-    
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://scholar.google.com/citations?user=4vrZRk0AAAAJ" data-tooltip="Google Scholar" data-style="bare" aria-label="Google Scholar">
-      <i class="icon fa-brands fa-google-scholar" aria-hidden="true"></i>
-      
-    </a>
-  </div>
-
-
-    
-    
-    
-    
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://github.com/NEUIR" data-tooltip="GitHub" data-style="bare" aria-label="GitHub">
-      <i class="icon fa-brands fa-github" aria-hidden="true"></i>
-      
-    </a>
-  </div>
-
-
-    
-    
-    
-    
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://orcid.org/0000-0003-0083-3224" data-tooltip="ORCID" data-style="bare" aria-label="ORCID">
-      <i class="icon fa-brands fa-orcid" aria-hidden="true"></i>
-      
-    </a>
-  </div>
-
-
-    
-  </div>
 
   <div>
     © 2026

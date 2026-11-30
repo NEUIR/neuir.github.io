@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark="false">
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  
+<script id="site-analytics-config" type="application/json">
+{"measurementId":"G-MSPTXQ8JYC","hosts":["neuir.github.io"],"production":true,"vitalsPath":"/assets/vendor/web-vitals.js"}
+</script>
+
+
+  <!--
+  put your search engine verification (e.g. Google Search Console) tag here
+-->
+
+<meta name="msvalidate.01" content="72800B99BA25F3B0009154F1A5B5BC7B">
+<meta name="google-site-verification" content="3QwvtSnijNkBxDkHtEfZIU_4Pgm9e7gRnk3vpVym7uY">
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance | NEU-ModelBest数据智能联合实验室</title>
+
+<link rel="icon" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="canonical" href="https://neuir.github.io/papers/expandr-teaching-dense-retrievers-beyond-queries-with-llm-guidan/">
+
+<meta name="title" content="ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance | NEU-ModelBest数据智能联合实验室">
+<meta name="description" content="NEU-ModelBest Data Intelligence Joint Lab. 提出 ExpandR，让稠密检索器在 LLM 指导下超越原始查询做语义扩展，实现检索器与大模型联合优化。">
+
+<meta property="og:title" content="ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance | NEU-ModelBest数据智能联合实验室">
+<meta property="og:site_name" content="NEU-ModelBest数据智能联合实验室">
+<meta property="og:description" content="NEU-ModelBest Data Intelligence Joint Lab. 提出 ExpandR，让稠密检索器在 LLM 指导下超越原始查询做语义扩展，实现检索器与大模型联合优化。">
+<meta property="og:url" content="https://neuir.github.io/papers/expandr-teaching-dense-retrievers-beyond-queries-with-llm-guidan/">
+<meta property="og:image" content="https://neuir.github.io/images/school.webp">
+<meta property="og:locale" content="zh_CN">
+
+<meta name="twitter:title" content="ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance | NEU-ModelBest数据智能联合实验室">
+<meta name="twitter:description" content="NEU-ModelBest Data Intelligence Joint Lab. 提出 ExpandR，让稠密检索器在 LLM 指导下超越原始查询做语义扩展，实现检索器与大模型联合优化。">
+<meta name="twitter:url" content="https://neuir.github.io/papers/expandr-teaching-dense-retrievers-beyond-queries-with-llm-guidan/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://neuir.github.io/images/school.webp">
+
+
+  <meta property="og:type" content="website">
+
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    
+      "@type": "WebSite",
+    
+    "name": "ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance | NEU-ModelBest数据智能联合实验室",
+    "description": "NEU-ModelBest Data Intelligence Joint Lab. 提出 ExpandR，让稠密检索器在 LLM 指导下超越原始查询做语义扩展，实现检索器与大模型联合优化。",
+    "headline": "ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance | NEU-ModelBest数据智能联合实验室",
+    "publisher": {
+      "@type": "Organization",
+      "logo": { "@type": "ImageObject", "url": "https://neuir.github.io/images/favicon-32.png" }
+    },
+    "url": "https://neuir.github.io/papers/expandr-teaching-dense-retrievers-beyond-queries-with-llm-guidan/"
+  }
+</script>
+
+<link rel="alternate" type="application/rss+xml" href="https://neuir.github.io/feed.xml">
+
+  <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2?v=b0a8ad37ac45" as="font" type="font/woff2" crossorigin>
+
+
+<link rel="preload" href="/images/thumbnails/backgrounds/school-960.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
+
+
+  <link href="/assets/css/site.css?v=1796021501" rel="stylesheet">
+
+  
+<script>
+  // Restore the theme before painting without a blocking network request.
+  try {
+    document.documentElement.dataset.dark = window.localStorage.getItem("dark-mode") === "true" ? "true" : "false";
+  } catch {
+    document.documentElement.dataset.dark = "false";
+  }
+</script>
+<script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
+<script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
+
+<script src="/assets/js/site.js?v=1796021501" defer></script>
+
+
+
+</head>
+
+  <body>
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    
+
+
+
+
+
+
+
+
+<header class="background" style="--image: url('/images/thumbnails/backgrounds/school-1920.webp'); --image-small: url('/images/thumbnails/backgrounds/school-960.webp')" data-dark="true">
+  
+  <a href="/" class="home">
+    
+      <span class="logo">
+        
+          <img src="/images/logo-160.webp" alt="NEU-ModelBest数据智能联合实验室标志" width="500" height="500" decoding="async" loading="lazy" srcset="/images/logo-160.webp 160w, /images/logo-320.webp 320w" sizes="40px">
+        
+      </span>
+    
+    
+      <span class="title-text" data-tooltip="首页">
+        
+          <span class="title">NEU-ModelBest数据智能联合实验室</span>
+        
+        
+          <span class="subtitle">NEU-ModelBest Data Intelligence Joint Lab</span>
+        
+      </span>
+    
+  </a>
+
+  
+
+  <button class="nav-toggle" type="button" aria-label="显示或隐藏导航" aria-expanded="false" aria-controls="primary-navigation"></button>
+
+  <nav id="primary-navigation" aria-label="主导航">
+    
+    
+    
+      
+        <a href="/research/" data-tooltip="">
+          论文发表
+        </a>
+      
+    
+      
+        <a href="/team/" data-tooltip="">
+          团队成员
+        </a>
+      
+    
+      
+        <a href="/projects/" data-tooltip="">
+          开源项目
+        </a>
+      
+    
+      
+        <a href="/news/" data-tooltip="">
+          最新动态
+        </a>
+      
+    
+      
+        <a href="/contact/" data-tooltip="">
+          加入我们
+        </a>
+      
+    
+  </nav>
+  <noscript><style>.nav-toggle{display:none!important}#primary-navigation{display:flex!important}</style></noscript>
+</header>
+
+    <main id="main-content" tabindex="-1">
+      <!--
+  modify main content of page:
+  - add section breaks
+  - attach section properties
+  - filter out blank sections
+-->
+
+
+
+
+
+
+  
+  
+  
+
+  <section class="background" data-size="page">
+    <nav class="post-breadcrumb" aria-label="面包屑导航">
+  <a href="/">首页</a>
+  <i class="icon fa-solid fa-angle-right" aria-hidden="true"></i>
+  
+    <a href="/research/">论文发表</a>
+    <i class="icon fa-solid fa-angle-right" aria-hidden="true"></i>
+  
+  <span aria-current="page">ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance</span>
+</nav>
+
+
+<article class="paper-page">
+  <h1 class="paper-title">ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance</h1>
+
+  <p class="paper-authors">
+    Sijia Yao, Pengcheng Huang, Zhenghao Liu, Yu Gu, Yukun Yan, Shi Yu, Ge Yu
+  </p>
+
+  <p class="paper-meta">
+    <span>Proceedings of EMNLP</span>
+    <span>2025</span>
+    
+    
+    <span class="ccf-badge ccf-b">CCF-B</span>
+    
+    
+  </p>
+
+  
+  <p class="paper-summary">提出 ExpandR，让稠密检索器在 LLM 指导下超越原始查询做语义扩展，实现检索器与大模型联合优化。</p>
+  
+
+  
+  <div class="paper-note">
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">01</span>研究背景</h2>
+      <p>用大模型做查询扩展能提升稠密检索，但生成模型与检索器通常各自为战，生成目标与排序目标并不对齐。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">02</span>研究内容</h2>
+      <p>ExpandR 把两者放进一个框架联合优化：LLM 生成语义丰富的扩展，检索器用扩展训练，LLM 则按「检索效果 + 生成一致性」的奖励做 DPO。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">03</span>实验结果</h2>
+      <p>在多个检索基准上稳定超过强基线，检索性能提升 5% 以上。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">04</span>亮点</h2>
+      <p>生成与排序互相适配，而不是单向喂数据；扩展后的查询既包含充足信息、又真正利于召回。</p>
+    </div>
+    
+  </div>
+  
+
+  <div class="paper-actions">
+    
+    <a class="paper-action paper-action-primary" href="https://aclanthology.org/2025.emnlp-main.963/" target="_blank" rel="noopener">
+      论文原文 →
+    </a>
+    
+    
+    <a class="paper-action paper-action-ghost" href="/research/">← 返回论文列表</a>
+  </div>
+</article>
+  </section>
+
+
+    </main>
+    
+
+
+
+
+<footer class="background" style="--image: url('/images/thumbnails/backgrounds/school-1920.webp'); --image-small: url('/images/thumbnails/backgrounds/school-960.webp')" data-dark="true" data-size="wide">
+  <!--
+    <div>
+      Extra details like contact info or address
+    </div>
+  -->
+
+  <div>
+    © 2026
+    NEU-ModelBest数据智能联合实验室
+      |   辽宁省沈阳市浑南区创新路 195 号   |   邮编：110169
+  </div>
+
+  <input type="checkbox" class="dark-toggle" data-tooltip="深色模式" aria-label="切换深色模式" oninput="onDarkToggleChange(event)">
+</footer>
+
+  </body>
+</html>

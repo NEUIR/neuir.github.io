@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark="false">
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  
+<script id="site-analytics-config" type="application/json">
+{"measurementId":"G-MSPTXQ8JYC","hosts":["neuir.github.io"],"production":true,"vitalsPath":"/assets/vendor/web-vitals.js"}
+</script>
+
+
+  <!--
+  put your search engine verification (e.g. Google Search Console) tag here
+-->
+
+<meta name="msvalidate.01" content="72800B99BA25F3B0009154F1A5B5BC7B">
+<meta name="google-site-verification" content="3QwvtSnijNkBxDkHtEfZIU_4Pgm9e7gRnk3vpVym7uY">
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>More robust dense retrieval with contrastive dual learning | NEU-ModelBest数据智能联合实验室</title>
+
+<link rel="icon" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="canonical" href="https://neuir.github.io/papers/more-robust-dense-retrieval-with-contrastive-dual-learning/">
+
+<meta name="title" content="More robust dense retrieval with contrastive dual learning | NEU-ModelBest数据智能联合实验室">
+<meta name="description" content="NEU-ModelBest Data Intelligence Joint Lab. 提出对比式双重学习，增强稠密检索表示的鲁棒性。">
+
+<meta property="og:title" content="More robust dense retrieval with contrastive dual learning | NEU-ModelBest数据智能联合实验室">
+<meta property="og:site_name" content="NEU-ModelBest数据智能联合实验室">
+<meta property="og:description" content="NEU-ModelBest Data Intelligence Joint Lab. 提出对比式双重学习，增强稠密检索表示的鲁棒性。">
+<meta property="og:url" content="https://neuir.github.io/papers/more-robust-dense-retrieval-with-contrastive-dual-learning/">
+<meta property="og:image" content="https://neuir.github.io/images/school.webp">
+<meta property="og:locale" content="zh_CN">
+
+<meta name="twitter:title" content="More robust dense retrieval with contrastive dual learning | NEU-ModelBest数据智能联合实验室">
+<meta name="twitter:description" content="NEU-ModelBest Data Intelligence Joint Lab. 提出对比式双重学习，增强稠密检索表示的鲁棒性。">
+<meta name="twitter:url" content="https://neuir.github.io/papers/more-robust-dense-retrieval-with-contrastive-dual-learning/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://neuir.github.io/images/school.webp">
+
+
+  <meta property="og:type" content="website">
+
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    
+      "@type": "WebSite",
+    
+    "name": "More robust dense retrieval with contrastive dual learning | NEU-ModelBest数据智能联合实验室",
+    "description": "NEU-ModelBest Data Intelligence Joint Lab. 提出对比式双重学习，增强稠密检索表示的鲁棒性。",
+    "headline": "More robust dense retrieval with contrastive dual learning | NEU-ModelBest数据智能联合实验室",
+    "publisher": {
+      "@type": "Organization",
+      "logo": { "@type": "ImageObject", "url": "https://neuir.github.io/images/favicon-32.png" }
+    },
+    "url": "https://neuir.github.io/papers/more-robust-dense-retrieval-with-contrastive-dual-learning/"
+  }
+</script>
+
+<link rel="alternate" type="application/rss+xml" href="https://neuir.github.io/feed.xml">
+
+  <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2?v=b0a8ad37ac45" as="font" type="font/woff2" crossorigin>
+
+
+<link rel="preload" href="/images/thumbnails/backgrounds/school-960.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
+
+
+  <link href="/assets/css/site.css?v=1796021501" rel="stylesheet">
+
+  
+<script>
+  // Restore the theme before painting without a blocking network request.
+  try {
+    document.documentElement.dataset.dark = window.localStorage.getItem("dark-mode") === "true" ? "true" : "false";
+  } catch {
+    document.documentElement.dataset.dark = "false";
+  }
+</script>
+<script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
+<script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
+
+<script src="/assets/js/site.js?v=1796021501" defer></script>
+
+
+
+</head>
+
+  <body>
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    
+
+
+
+
+
+
+
+
+<header class="background" style="--image: url('/images/thumbnails/backgrounds/school-1920.webp'); --image-small: url('/images/thumbnails/backgrounds/school-960.webp')" data-dark="true">
+  
+  <a href="/" class="home">
+    
+      <span class="logo">
+        
+          <img src="/images/logo-160.webp" alt="NEU-ModelBest数据智能联合实验室标志" width="500" height="500" decoding="async" loading="lazy" srcset="/images/logo-160.webp 160w, /images/logo-320.webp 320w" sizes="40px">
+        
+      </span>
+    
+    
+      <span class="title-text" data-tooltip="首页">
+        
+          <span class="title">NEU-ModelBest数据智能联合实验室</span>
+        
+        
+          <span class="subtitle">NEU-ModelBest Data Intelligence Joint Lab</span>
+        
+      </span>
+    
+  </a>
+
+  
+
+  <button class="nav-toggle" type="button" aria-label="显示或隐藏导航" aria-expanded="false" aria-controls="primary-navigation"></button>
+
+  <nav id="primary-navigation" aria-label="主导航">
+    
+    
+    
+      
+        <a href="/research/" data-tooltip="">
+          论文发表
+        </a>
+      
+    
+      
+        <a href="/team/" data-tooltip="">
+          团队成员
+        </a>
+      
+    
+      
+        <a href="/projects/" data-tooltip="">
+          开源项目
+        </a>
+      
+    
+      
+        <a href="/news/" data-tooltip="">
+          最新动态
+        </a>
+      
+    
+      
+        <a href="/contact/" data-tooltip="">
+          加入我们
+        </a>
+      
+    
+  </nav>
+  <noscript><style>.nav-toggle{display:none!important}#primary-navigation{display:flex!important}</style></noscript>
+</header>
+
+    <main id="main-content" tabindex="-1">
+      <!--
+  modify main content of page:
+  - add section breaks
+  - attach section properties
+  - filter out blank sections
+-->
+
+
+
+
+
+
+  
+  
+  
+
+  <section class="background" data-size="page">
+    <nav class="post-breadcrumb" aria-label="面包屑导航">
+  <a href="/">首页</a>
+  <i class="icon fa-solid fa-angle-right" aria-hidden="true"></i>
+  
+    <a href="/research/">论文发表</a>
+    <i class="icon fa-solid fa-angle-right" aria-hidden="true"></i>
+  
+  <span aria-current="page">More robust dense retrieval with contrastive dual learning</span>
+</nav>
+
+
+<article class="paper-page">
+  <h1 class="paper-title">More robust dense retrieval with contrastive dual learning</h1>
+
+  <p class="paper-authors">
+    Yizhi Li, Zhenghao Liu, Chenyan Xiong, Zhiyuan Liu
+  </p>
+
+  <p class="paper-meta">
+    <span>Proceedings of ICTIR</span>
+    <span>2021</span>
+    
+    
+    
+    
+    
+  </p>
+
+  
+  <p class="paper-summary">提出对比式双重学习，增强稠密检索表示的鲁棒性。</p>
+  
+
+  
+  <div class="paper-note">
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">01</span>研究背景</h2>
+      <p>稠密检索只用「查询对齐文档」训练，查询向量因此分布粗放、空间各向异性，负采样与排序都受影响。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">02</span>研究内容</h2>
+      <p>DANCE 借鉴查询似然的经典直觉，加入「文档反查查询」的对偶训练目标，用对比学习同时优化两侧表示。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">03</span>实验结果</h2>
+      <p>在 MS MARCO 文档检索上排序效果提升，查询分布更集中、文档分布更具判别力。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">04</span>亮点</h2>
+      <p>双向训练让嵌入空间更平滑均匀；思路来自经典 IR 理论，却对现代稠密检索有效。</p>
+    </div>
+    
+  </div>
+  
+
+  <div class="paper-actions">
+    
+    <a class="paper-action paper-action-primary" href="https://dl.acm.org/doi/abs/10.1145/3471158.3472245" target="_blank" rel="noopener">
+      论文原文 →
+    </a>
+    
+    
+    <a class="paper-action paper-action-ghost" href="/research/">← 返回论文列表</a>
+  </div>
+</article>
+  </section>
+
+
+    </main>
+    
+
+
+
+
+<footer class="background" style="--image: url('/images/thumbnails/backgrounds/school-1920.webp'); --image-small: url('/images/thumbnails/backgrounds/school-960.webp')" data-dark="true" data-size="wide">
+  <!--
+    <div>
+      Extra details like contact info or address
+    </div>
+  -->
+
+  <div>
+    © 2026
+    NEU-ModelBest数据智能联合实验室
+      |   辽宁省沈阳市浑南区创新路 195 号   |   邮编：110169
+  </div>
+
+  <input type="checkbox" class="dark-toggle" data-tooltip="深色模式" aria-label="切换深色模式" oninput="onDarkToggleChange(event)">
+</footer>
+
+  </body>
+</html>
