@@ -1908,3 +1908,15 @@ footer > div {
 header:not([data-big]) .subtitle {
   display: none;
 }
+
+/* project table on phones: show funding only where it is disclosed, with a label */
+@media (max-width: 640px) {
+  .lab-projects td:nth-child(4):has(.fund-none) {
+    display: none;
+  }
+
+  .lab-projects td:nth-child(4):not(:has(.fund-none))::before {
+    content: "经费 ";
+    color: var(--light-gray);
+  }
+}
