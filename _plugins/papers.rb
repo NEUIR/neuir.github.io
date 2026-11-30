@@ -43,7 +43,7 @@ module Jekyll
       ]
 
       used = {}
-      citations.each do |citation|
+      citations.each_with_index do |citation, index|
         base = PaperSlugs.call(citation["title"])
         slug = base
         suffix = 2
@@ -61,7 +61,7 @@ module Jekyll
           stamp = 0
         end
         # ascending key: stronger CCF rank first, then newest first
-        citation["sort_key"] = format("%d %010d", rank, 9_999_999_999 - stamp)
+        citation["sort_key"] = format("%d %010d %05d", rank, 9_999_999_999 - stamp, 99_999 - index)
 
         citation["slug"] = slug
         citation["url"] = "/papers/#{slug}/"
