@@ -8,8 +8,11 @@
 {% assign citation = include.item | default: include %}
 {% endif %}
 
+{% assign search_category = "会议 会议论文 conference" %}
+{% if citation.publisher contains "Journal" %}{% assign search_category = "期刊 期刊论文 journal" %}{% endif %}
+
 <div class="citation-container">
-  <div class="citation"{% if page.url == "/research/" %}
+  <div class="citation" data-search-category="{{ search_category }}"{% if page.url == "/research/" %}
     data-search-aliases="{{ citation.authors | search_author_aliases | jsonify | escape }}"
     data-search-keywords="{{ citation.keywords | join: ' ' | escape }}"{% endif %}>
     {% if include.style == "rich" %}

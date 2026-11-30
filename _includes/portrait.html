@@ -26,10 +26,6 @@
       data-style="{{ include.style }}"
     >
   {% endif %}
-    {% if type %}
-      {% include icon.html icon=type.icon %}
-    {% endif %}
-
     <img
       src="{{ portrait_image | relative_url }}"
       class="portrait-image"

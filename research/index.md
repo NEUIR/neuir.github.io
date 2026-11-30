@@ -6,26 +6,35 @@ nav:
 
 # {% include icon.html icon="fa-solid fa-microscope" %}论文发表
 
-## 全部论文
+实验室围绕语义相关性建模、视觉语义增强的文档理解、内外源知识协同的检索增强生成三个方向持续产出研究成果。2017 年以来累计发表论文 83 篇，其中 CCF-A 类 50 篇，覆盖 ACL、EMNLP、NAACL、NeurIPS、ICLR、SIGIR、KDD、WWW、ACM MM 等自然语言处理、信息检索与机器学习领域的重要会议。每篇论文都配有中文导读，点击「查看导读」可以看到研究背景、方法与实验结果。
+
+<div class="pub-stats">
+  <div><b>83</b><span>篇论文</span></div>
+  <div><b>50</b><span>篇 CCF-A</span></div>
+  <div><b>6</b><span>篇期刊论文</span></div>
+  <div><b>2017–2026</b><span>覆盖年份</span></div>
+</div>
 
 {% include search-box.html %}
 
 {% include search-info.html %}
 
-<div id="paper-results" markdown="1">
+{% assign papers = site.data.citations | sort: "date" | reverse %}
+{% assign paper_years = papers | group_by_exp: "paper", "paper.date | date: '%Y'" %}
 
-<div data-search-group="conference" markdown="1">
-
-## 会议论文
-{% include list.html data="citations" component="citation" filters="publisher: .*Proceedings.*" style="rich" %}
-
+<div class="pub-jump" role="navigation" aria-label="按年份跳转">
+  {% for year in paper_years %}<a href="#pub-year-{{ year.name }}">{{ year.name }}<span>{{ year.items.size }}</span></a>{% endfor %}
 </div>
 
-<div data-search-group="journal" markdown="1">
+<div id="paper-results">
 
-## 期刊论文
-{% include list.html data="citations" component="citation" filters="publisher: .*Journal.*" style="rich" %}
-
-</div>
+{% for year in paper_years %}
+<section class="pub-year" data-year-group aria-labelledby="pub-year-{{ year.name }}">
+  <h2 class="pub-year-title" id="pub-year-{{ year.name }}">{{ year.name }}<span>{{ year.items.size }} 篇</span></h2>
+  <div class="pub-list">
+    {% for paper in year.items %}{% include citation.html item=paper style="rich" %}{% endfor %}
+  </div>
+</section>
+{% endfor %}
 
 </div>

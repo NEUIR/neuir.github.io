@@ -16,7 +16,8 @@
         let aliases = {};
         try { aliases = JSON.parse(element.dataset.searchAliases || "{}"); } catch {}
         const group = element.closest("[data-search-group]");
-        const category = group?.dataset.searchGroup === "journal" ? "期刊 期刊论文 journal" : "会议 会议论文 conference";
+        const category = element.dataset.searchCategory
+          || (group?.dataset.searchGroup === "journal" ? "期刊 期刊论文 journal" : "会议 会议论文 conference");
         const text = [...element.querySelectorAll(".citation-title,.citation-authors,.citation-details,.citation-description")]
           .map(part => part.textContent).join(" ");
         const authors = element.querySelector(".citation-authors")?.textContent || "";
@@ -103,13 +104,21 @@
       const groupCounts = new Map(groups.map(group => [group, 0]));
       for (const item of items) {
         const matched = core.matches(item.record, query);
-        item.element.style.display = matched ? "" : "none";
+        const holder = item.element.closest(".citation-container") || item.element;
+        holder.style.display = matched ? "" : "none";
         if (matched) {
           visible.push(item);
           groupCounts.set(item.group, (groupCounts.get(item.group) || 0) + 1);
         }
       }
       groups.forEach(group => { group.hidden = !groupCounts.get(group); });
+      root.querySelectorAll("[data-year-group]").forEach(yearGroup => {
+        const shown = [...yearGroup.querySelectorAll(".citation")]
+          .filter(citation => citation.offsetParent !== null);
+        yearGroup.hidden = !shown.length;
+        const label = yearGroup.querySelector(".pub-year-title span");
+        if (label) label.textContent = shown.length + " 篇";
+      });
       root.hidden = !visible.length;
       updateInfo(query, visible.length);
       root.querySelectorAll(".tag").forEach(tag => {

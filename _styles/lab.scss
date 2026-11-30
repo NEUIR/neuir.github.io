@@ -1211,3 +1211,468 @@ footer > div {
     margin: 20px 0 32px;
   }
 }
+
+/* ---------- publications page: stats, year jump, compact list ---------- */
+
+.pub-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 8px;
+}
+
+.pub-stats > div {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: linear-gradient(150deg, #0b5cd510, #14b8a60d);
+}
+
+.pub-stats b {
+  color: var(--primary);
+  font-size: 1.05rem;
+  font-weight: var(--bold);
+}
+
+.pub-stats span {
+  color: var(--gray);
+  font-size: 0.84rem;
+}
+
+.pub-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 6px;
+  padding: 0;
+}
+
+.pub-jump a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 5px 13px;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: var(--background);
+  color: var(--text);
+  font-size: 0.84rem;
+  text-decoration: none;
+  transition: border-color var(--transition), color var(--transition), background var(--transition);
+}
+
+.pub-jump a span {
+  color: var(--light-gray);
+  font-size: 0.72rem;
+}
+
+.pub-jump a:hover {
+  border-color: #0b5cd540;
+  background: #0b5cd50d;
+  color: var(--primary);
+}
+
+.pub-year {
+  margin: 0 0 8px;
+  padding: 0;
+  scroll-margin-top: 96px;
+}
+
+.pub-year[hidden] {
+  display: none;
+}
+
+.pub-year-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 40px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--card-border);
+  color: var(--text);
+  font-size: 1.5rem;
+  font-weight: var(--bold);
+  letter-spacing: 0.02em;
+  text-align: left;
+}
+
+.pub-year-title::before {
+  content: "";
+  align-self: center;
+  width: 4px;
+  height: 22px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--primary), #14b8a6);
+}
+
+.pub-year-title span {
+  color: var(--light-gray);
+  font-size: 0.8rem;
+  font-weight: var(--regular);
+  letter-spacing: 0.06em;
+}
+
+.pub-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.pub-list .citation-container {
+  display: flex;
+}
+
+.pub-list .citation {
+  flex: 1;
+  flex-direction: row;
+  margin: 0;
+  border-radius: 14px;
+}
+
+.pub-list .citation-image {
+  width: 168px;
+  height: auto;
+  padding: 10px;
+  align-self: stretch;
+  background: linear-gradient(160deg, var(--background-alt), #eef4ff);
+}
+
+.pub-list .citation-image img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 8px;
+}
+
+.pub-list .citation-text {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 18px 14px 12px;
+  gap: 5px;
+}
+
+.pub-list .citation-text > .icon {
+  display: none;
+}
+
+.pub-list .citation-title {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.pub-list .citation-authors {
+  color: var(--gray);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.pub-list .citation-details {
+  font-size: 0.78rem;
+}
+
+.pub-list .citation-details .ccf-badge {
+  font-size: 0.72em;
+  padding: 1px 7px;
+}
+
+.pub-list .citation-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 2px;
+  color: var(--dark-gray);
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.pub-list .citation-more {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 2px 10px 2px 12px;
+  font-size: 0.76rem;
+}
+
+@media (min-width: 1180px) {
+  .pub-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pub-list .citation {
+    flex-direction: column;
+  }
+
+  .pub-list .citation-image {
+    width: 100%;
+    height: 150px;
+    padding: 10px;
+  }
+
+  .pub-list .citation-text {
+    padding: 12px 16px 16px;
+  }
+
+  .pub-stats > div {
+    padding: 6px 12px;
+  }
+
+  .pub-year-title {
+    margin-top: 32px;
+    font-size: 1.3rem;
+  }
+}
+
+.pub-jump a {
+  min-height: 0;
+  text-transform: none;
+}
+
+/* ---------- team page ---------- */
+
+.faculty-card {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  margin: 22px 0 10px;
+  padding: 26px 30px;
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+  background: linear-gradient(140deg, #0b5cd50a, #14b8a608);
+  text-align: left;
+}
+
+.faculty-photo {
+  width: 168px;
+  height: 168px;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 10px 26px #0b1e3a1f;
+}
+
+.faculty-body h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 1.32rem;
+  letter-spacing: 0.02em;
+}
+
+.faculty-body h3 span {
+  color: var(--gray);
+  font-size: 0.82rem;
+  font-weight: var(--regular);
+  letter-spacing: 0.04em;
+}
+
+.faculty-body p {
+  max-width: none;
+  margin: 0 0 10px;
+  color: var(--dark-gray);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  text-align: left;
+}
+
+.faculty-body .faculty-focus {
+  color: var(--primary);
+  font-size: 0.86rem;
+}
+
+.faculty-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.faculty-links a {
+  font-size: 0.86rem;
+}
+
+/* member galleries */
+
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 26px 16px;
+  margin: 24px 0 8px;
+  text-align: center;
+}
+
+.member-grid-faculty {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.member-grid .portrait-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.member-grid .portrait {
+  margin: 0;
+  width: 100%;
+  max-width: 180px;
+}
+
+.member-grid .portrait-image {
+  width: 100%;
+  margin-bottom: 12px;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 6px 18px #0b1e3a14;
+}
+
+.member-grid .portrait-name {
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+.member-grid .portrait-description,
+.member-grid .portrait-affiliation {
+  font-size: 0.74rem !important;
+  line-height: 1.5;
+  color: var(--gray);
+  word-break: break-all;
+}
+
+@media (max-width: 1100px) {
+  .member-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .member-grid-faculty {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .faculty-card {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .faculty-body h3 {
+    justify-content: center;
+  }
+
+  .faculty-body p {
+    text-align: center;
+  }
+
+  .faculty-links {
+    justify-content: center;
+  }
+
+  .member-grid,
+  .member-grid-faculty {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 10px;
+  }
+
+  .member-grid .portrait-name {
+    font-size: 0.82rem;
+  }
+}
+
+.member-grid .portrait-name {
+  color: var(--text);
+  transition: color var(--transition);
+}
+
+.member-grid a.portrait:hover .portrait-name {
+  color: var(--primary);
+}
+
+.portrait-description,
+.portrait-affiliation {
+  display: block;
+}
+
+/* alumni table */
+
+.alumni-table {
+  width: 100%;
+  margin: 24px 0 8px;
+  border-collapse: collapse;
+  background: transparent;
+}
+
+.alumni-table th,
+.alumni-table td {
+  padding: 11px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--card-border);
+  text-align: left;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.alumni-table th {
+  color: var(--gray);
+  font-size: 0.78rem;
+  font-weight: var(--semi-bold);
+  letter-spacing: 0.08em;
+  background: transparent;
+}
+
+.alumni-table td:nth-child(1),
+.alumni-table th:nth-child(1) {
+  width: 16%;
+  white-space: nowrap;
+}
+
+.alumni-table td:nth-child(2),
+.alumni-table th:nth-child(2) {
+  width: 12%;
+  white-space: nowrap;
+}
+
+.alumni-table td:nth-child(3),
+.alumni-table th:nth-child(3) {
+  width: 12%;
+  white-space: nowrap;
+}
+
+.alumni-table tbody tr:hover {
+  background: #0b5cd508;
+}
+
+.alumni-table td a {
+  color: var(--text);
+}
+
+.alumni-table td a:hover {
+  color: var(--primary);
+}
+
+@media (max-width: 760px) {
+  .member-grid .portrait-affiliation {
+    display: none;
+  }
+
+  .faculty-photo {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+  }
+}
