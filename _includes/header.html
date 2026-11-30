@@ -45,6 +45,14 @@
     {% endif %}
   </a>
 
+  {% if page.url == "/" %}
+    <p class="hero-tagline">
+      面向知识密集场景的检索增强与大模型智能
+      <span>Retrieval-Augmented Intelligence for Knowledge-Intensive LLMs</span>
+    </p>
+    <a class="hero-cta" href="{{ "/projects" | relative_url }}">查看研究方向 →</a>
+  {% endif %}
+
   <button class="nav-toggle" type="button" aria-label="显示或隐藏导航" aria-expanded="false" aria-controls="primary-navigation"></button>
 
   <nav id="primary-navigation" aria-label="主导航">

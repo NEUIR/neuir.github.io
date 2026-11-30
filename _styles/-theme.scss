@@ -1,38 +1,48 @@
 // colors
 [data-dark="false"] {
-  --primary: #087baa;
-  --secondary: #7dd3fc;
-  --text: #000000;
+  --primary: #0b5cd5;
+  --primary-deep: #073b8f;
+  --secondary: #14b8a6;
+  --accent: #38bdf8;
+  --text: #0f172a;
   --background: #ffffff;
-  --background-alt: #fafafa;
-  --light-gray: #e0e0e0;
-  --gray: #707070;
-  --dark-gray: #404040;
-  --overlay: #00000020;
+  --background-alt: #f4f8ff;
+  --light-gray: #e2e8f0;
+  --gray: #64748b;
+  --dark-gray: #334155;
+  --overlay: #0f172a14;
+  --card-border: #e6edf8;
+  --nav-bg: #fffffff7;
+  --hero-tint: #04101f;
 }
 [data-dark="true"] {
-  --primary: #0795d9;
-  --secondary: #075985;
-  --text: #ffffff;
-  --background: #181818;
-  --background-alt: #1c1c1c;
-  --light-gray: #404040;
-  --gray: #aaaaaa;
-  --dark-gray: #b0b0b0;
-  --overlay: #ffffff10;
+  --primary: #4ea4ff;
+  --primary-deep: #0b5cd5;
+  --secondary: #2dd4bf;
+  --accent: #7dd3fc;
+  --text: #f8fafc;
+  --background: #0b1120;
+  --background-alt: #0f172a;
+  --light-gray: #334155;
+  --gray: #94a3b8;
+  --dark-gray: #cbd5e1;
+  --overlay: #ffffff14;
+  --card-border: #1e293b;
+  --nav-bg: #0b1120f2;
+  --hero-tint: #020814;
 }
 
 :root {
   // font families
-  --title: "Barlow", sans-serif;
-  --heading: "Barlow", sans-serif;
-  --body: "Barlow", sans-serif;
+  --title: "Barlow", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --heading: "Barlow", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --body: "Barlow", "PingFang SC", "Microsoft YaHei", sans-serif;
   --code: "Roboto Mono", monospace;
 
   // font sizes
   --large: 1.2rem;
-  --xl: 1.4rem;
-  --xxl: 1.6rem;
+  --xl: 1.45rem;
+  --xxl: 1.8rem;
 
   // font weights
   --thin: 200;
@@ -42,10 +52,12 @@
 
   // text line spacing
   --spacing: 2;
-  --compact: 1.5;
+  --compact: 1.6;
 
   // effects
-  --rounded: 5px;
-  --shadow: 0 2px 12px 0 var(--overlay);
-  --transition: 0.2s ease;
+  --rounded: 12px;
+  --shadow: 0 2px 10px 0 var(--overlay);
+  --shadow-hover: 0 14px 34px -12px #0b5cd540;
+  --transition: 0.22s ease;
+  --lab-max: 1180px;
 }
