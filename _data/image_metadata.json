@@ -259,6 +259,10 @@
     "width": 1200,
     "height": 750
   },
+  "images/projects/cc-ocr-v2-fine-grained-attribution-of-lmm-failures-in-real-world.webp": {
+    "width": 1200,
+    "height": 750
+  },
   "images/projects/ccl23_cltc.webp": {
     "width": 1200,
     "height": 750
@@ -368,6 +372,10 @@
     "height": 750
   },
   "images/projects/genii.webp": {
+    "width": 1200,
+    "height": 750
+  },
+  "images/projects/hievidr-bench-a-benchmark-for-hierarchical-evidence-aggregation.webp": {
     "width": 1200,
     "height": 750
   },
@@ -907,6 +915,22 @@
     "width": 960,
     "height": 600
   },
+  "images/thumbnails/projects/cc-ocr-v2-fine-grained-attribution-of-lmm-failures-in-real-world-320.webp": {
+    "width": 320,
+    "height": 200
+  },
+  "images/thumbnails/projects/cc-ocr-v2-fine-grained-attribution-of-lmm-failures-in-real-world-480.webp": {
+    "width": 480,
+    "height": 300
+  },
+  "images/thumbnails/projects/cc-ocr-v2-fine-grained-attribution-of-lmm-failures-in-real-world-640.webp": {
+    "width": 640,
+    "height": 400
+  },
+  "images/thumbnails/projects/cc-ocr-v2-fine-grained-attribution-of-lmm-failures-in-real-world-960.webp": {
+    "width": 960,
+    "height": 600
+  },
   "images/thumbnails/projects/ccl23_cltc-320.webp": {
     "width": 320,
     "height": 200
@@ -1340,6 +1364,22 @@
     "height": 400
   },
   "images/thumbnails/projects/genii-960.webp": {
+    "width": 960,
+    "height": 600
+  },
+  "images/thumbnails/projects/hievidr-bench-a-benchmark-for-hierarchical-evidence-aggregation-320.webp": {
+    "width": 320,
+    "height": 200
+  },
+  "images/thumbnails/projects/hievidr-bench-a-benchmark-for-hierarchical-evidence-aggregation-480.webp": {
+    "width": 480,
+    "height": 300
+  },
+  "images/thumbnails/projects/hievidr-bench-a-benchmark-for-hierarchical-evidence-aggregation-640.webp": {
+    "width": 640,
+    "height": 400
+  },
+  "images/thumbnails/projects/hievidr-bench-a-benchmark-for-hierarchical-evidence-aggregation-960.webp": {
     "width": 960,
     "height": 600
   },

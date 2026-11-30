@@ -19,7 +19,7 @@ NEU-ModelBest 数据智能联合实验室依托东北大学计算机科学与工
 实验室现主持国家自然科学基金面上项目、青年项目等国家级项目 4 项，承担阿里巴巴、面壁智能等校企合作项目 10 余项，并获批中组部专项研究生招生计划；培养的研究生多次获得辽宁省优秀硕士论文等荣誉。实验室长期与清华大学孙茂松、刘洋、刘知远三位教授的课题组，以及启元实验室保持紧密合作，形成产学研深度融合的科研团队。
 
 <div class="lab-stats">
-  <div><b>99</b><span>顶级会议与期刊论文，含 55 篇 CCF-A</span></div>
+  <div><b>101</b><span>顶级会议与期刊论文，含 57 篇 CCF-A</span></div>
   <div><b>7,800+</b><span>UltraRAG 等开源项目 GitHub Stars</span></div>
   <div><b>38 万+</b><span>MiniCPM-RAG 模型下载</span></div>
   <div><b>#1</b><span>TREC-COVID 文档检索评测</span></div>

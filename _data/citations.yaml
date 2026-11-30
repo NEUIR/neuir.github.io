@@ -1844,3 +1844,51 @@
   title: 'HIPPO: Enhancing the Table Understanding Capability of Large Language Models through Hybrid-Modal Preference Optimization'
   description: >-
     用表格的图片与文本两种模态分别作答来构造偏好数据，再以混合模态偏好优化训练，提升大模型对表格的理解与推理。
+
+- authors:
+  - Chunyi Peng
+  - Zhipeng Xu
+  - Yuqi Xiong
+  - Zulong Chen
+  - Junhao Ji
+  - Qing Liu
+  - Zhenghao Liu
+  - Zubao Qin
+  - Bing Zhao
+  - Jianqiang Wan
+  - Jun Tang
+  - Zhibo Yang
+  - Shuai Bai
+  - Dayiheng Liu
+  - Maosong Sun
+  date: '2027-01-01'
+  image: images/projects/cc-ocr-v2-fine-grained-attribution-of-lmm-failures-in-real-world.webp
+  link: 'https://arxiv.org/abs/2605.03903'
+  publisher: Proceedings of KDD (Datasets and Benchmarks Track)
+  title: 'CC-OCR v2: Fine-Grained Attribution of LMM Failures in Real-World Visual Document Understanding'
+  mark: kdd2027
+  description: >-
+    在真实拍摄条件下评测文档理解，并用十个细粒度文档因素把多模态模型的失败归因到具体文档类型与采集条件，而不只是一个总分。
+  abstract: >-
+    Recent Large Multimodal Models (LMMs) have achieved remarkable progress on OCR-centric document understanding and processing tasks. Existing benchmarks primarily evaluate LMMs across diverse tasks to reflect practical document-processing workflows or analyze how document characteristics influence model performance. However, they provide limited insight into the reliability of LMMs under real-world document acquisition conditions, where factors such as lighting, screen displays, imaging quality, and capture methods can substantially affect performance. To bridge this gap, we present CC-OCR v2, a comprehensive benchmark for attributing LMM failures in real-world document processing. CC-OCR v2 provides a unified evaluation framework covering five core document-processing capabilities through 16 subtasks, 74 application scenarios, and 7,093 samples. The benchmark spans five evaluation tracks, ten document categories, and 32 languages in the recognition suite. Beyond task-level evaluation, each sample is annotated with ten fine-grained document factors, enabling systematic attribution of model failures across document types and acquisition conditions. Extensive experiments on 17 representative LMMs reveal substantial performance variation across tasks, document categories, and real-world conditions. Moreover, models with comparable overall accuracy often exhibit fundamentally different failure patterns under specific document factors, highlighting a significant gap between benchmark-level performance and reliable deployment in practical applications.
+
+- authors:
+  - Yubo Sun
+  - Chunyi Peng
+  - Yukun Yan
+  - Zhenghao Liu
+  - Sen Mei
+  - Bangrui Xu
+  - Xuanhe Zhou
+  - Chi Chen
+  - Maosong Sun
+  date: '2027-01-01'
+  image: images/projects/hievidr-bench-a-benchmark-for-hierarchical-evidence-aggregation.webp
+  link: 'https://arxiv.org/abs/2607.25151'
+  publisher: Proceedings of KDD (Datasets and Benchmarks Track)
+  title: 'HiEviDR-Bench: A Benchmark for Hierarchical Evidence Aggregation in Deep Research'
+  mark: kdd2027
+  description: >-
+    用显式证据图监督深度研究中的分层证据聚合，从报告质量、证据可溯源、引用准确、论断核验与答案正确五个维度定位失败环节。
+  abstract: >-
+    Deep research requires models to retrieve, connect, and synthesize evidence from large-scale heterogeneous sources to answer complex queries and produce analytical reports. Existing benchmarks mainly evaluate final outcomes, such as answer correctness, report quality, or citation alignment, while providing limited visibility into whether evidence is correctly selected, linked, and aggregated into supported claims and conclusions. To address this gap, we introduce HiEviDR-Bench, a benchmark for evaluating Hierarchical Evidence Aggregation in Deep Research. HiEviDR-Bench covers open-domain and academic-domain settings under both text-only and multimodal conditions, and represents each instance with an explicit evidence graph that captures evidence selection, cross-source linking, and aggregation from evidence to intermediate claims and final conclusions. Based on this formulation, we develop a traceability-oriented evaluation framework with five dimensions: report quality, evidence traceability, citation accuracy, claim verification, and answer correctness, together with a progressive gating mechanism for fine-grained error localization. HiEviDR-Bench contains 2,000 human-validated questions with evidence graphs across multiple difficulty levels. Experiments on 16 representative multimodal large language models show that, although many systems achieve strong report quality, their performance drops markedly on citation accuracy, claim construction, and answer correctness. Further analysis shows that the main bottlenecks lie in evidence identification and intermediate claim construction, revealing that strong surface-level report quality does not necessarily imply grounded multi-stage reasoning on our benchmark.
