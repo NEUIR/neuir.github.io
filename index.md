@@ -85,6 +85,23 @@ NEU-ModelBest 数据智能联合实验室由东北大学与面壁智能于 2026 
 
 ## 亮点工作
 
+<div class="highlight-videos">
+  <figure class="highlight-video">
+    <video controls playsinline preload="none" poster="{{ '/images/videos/ultrarag.jpg' | relative_url }}">
+      <source src="{{ '/assets/videos/ultrarag.mp4' | relative_url }}" type="video/mp4">
+      您的浏览器不支持视频播放。
+    </video>
+    <figcaption><span class="highlight-video-title">UltraRAG</span><span class="highlight-video-desc">基于 MCP 的 RAG 开源框架：可视化拖拽搭建检索增强流水线</span></figcaption>
+  </figure>
+  <figure class="highlight-video">
+    <video controls playsinline preload="none" poster="{{ '/images/videos/staffdeck.jpg' | relative_url }}">
+      <source src="{{ '/assets/videos/staffdeck.mp4' | relative_url }}" type="video/mp4">
+      您的浏览器不支持视频播放。
+    </video>
+    <figcaption><span class="highlight-video-title">StaffDeck</span><span class="highlight-video-desc">企业数字员工系统：岗位能力、知识库与定时任务一体执行</span></figcaption>
+  </figure>
+</div>
+
 <div class="highlight-grid">
 {% include list.html data="citations" component="citation" filters="featured: ^true$" style="rich" %}
 </div>
