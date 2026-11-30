@@ -96,7 +96,7 @@
 <link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
 
-  <link href="/assets/css/site.css?v=1796032903" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796036633" rel="stylesheet">
 
   
 <script>
@@ -110,7 +110,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796032903" defer></script>
+<script src="/assets/js/site.js?v=1796036633" defer></script>
 
 
 
@@ -246,6 +246,40 @@
   <p class="paper-summary">让检索模型在编码文档前先“深思”多步，再把思考得到的线索蒸馏回文档表示，提升稠密检索的召回与排序效果。</p>
   
 
+  
+  <div class="paper-note">
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">01</span>研究背景</h2>
+      <p>稠密检索的文档向量往往一次前向就定稿，文档里哪句话是证据、哪句话是噪声并没有被显式区分。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">02</span>研究内容</h2>
+      <p>让模型在编码文档之前先做多步「深思」，把思考中识别出的关键线索蒸馏回文档表示，再用它去做检索。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">03</span>实验结果</h2>
+      <p>在检索基准上优于直接编码的稠密检索基线。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">04</span>亮点</h2>
+      <p>把测试时的推理过程压缩进索引侧的表示里，检索阶段不需要额外推理开销，是一次性成本换长期收益。</p>
+    </div>
+    
+  </div>
   
 
   <div class="paper-actions">

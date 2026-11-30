@@ -96,7 +96,7 @@
 <link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
 
-  <link href="/assets/css/site.css?v=1796032903" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796036633" rel="stylesheet">
 
   
 <script>
@@ -110,7 +110,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796032903" defer></script>
+<script src="/assets/js/site.js?v=1796036633" defer></script>
 
 
 
@@ -246,6 +246,40 @@
   <p class="paper-summary">面向混合多模态大模型的长视频推理，提出“注意力切换”式的 token 与 KV 缓存协同压缩，在保留关键帧信息的同时压低显存占用与延迟。</p>
   
 
+  
+  <div class="paper-note">
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">01</span>研究背景</h2>
+      <p>混合多模态大模型处理长视频时，视觉 token 与 KV 缓存一起膨胀，显存和延迟同时吃紧。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">02</span>研究内容</h2>
+      <p>提出注意力切换机制，把 token 压缩与 KV 缓存压缩放在同一个注意力视角下协同决策，按重要性动态保留关键帧与关键历史。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">03</span>实验结果</h2>
+      <p>在长视频基准上大幅降低显存占用与推理延迟，同时保持甚至略优于原模型的问答精度。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">04</span>亮点</h2>
+      <p>不再把 token 与 KV 两处压缩分开做，而是用注意力统一调度，是长视频推理落地的实用手段。</p>
+    </div>
+    
+  </div>
   
 
   <div class="paper-actions">

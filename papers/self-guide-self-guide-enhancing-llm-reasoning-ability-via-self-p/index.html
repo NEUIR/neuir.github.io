@@ -96,7 +96,7 @@
 <link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
 
-  <link href="/assets/css/site.css?v=1796032903" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796036633" rel="stylesheet">
 
   
 <script>
@@ -110,7 +110,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796032903" defer></script>
+<script src="/assets/js/site.js?v=1796036633" defer></script>
 
 
 
@@ -246,6 +246,40 @@
   <p class="paper-summary">让模型先自我规划解题步骤、再逐步作答，在不额外训练的前提下提升中文大模型的推理表现。</p>
   
 
+  
+  <div class="paper-note">
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">01</span>研究背景</h2>
+      <p>思维链提示依赖模型自身的推理习惯，小模型或中文场景下常常「想偏」，而重新训练或构造大规模推理数据的代价又很高。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">02</span>研究内容</h2>
+      <p>分三步走：先让模型按思维链给出初稿答案，再让它扮演导师角色针对问题生成自我规划，最后依据规划重写整个推理过程，全程不需要训练。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">03</span>实验结果</h2>
+      <p>在中文推理任务上相比直接思维链有明显提升，且可以即插即用地套在多个开源与闭源模型上。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">04</span>亮点</h2>
+      <p>把「规划」与「作答」解耦，用模型自己生成的规划减少推理中的无关认知负荷；零训练成本，工程上很容易落地。</p>
+    </div>
+    
+  </div>
   
 
   <div class="paper-actions">

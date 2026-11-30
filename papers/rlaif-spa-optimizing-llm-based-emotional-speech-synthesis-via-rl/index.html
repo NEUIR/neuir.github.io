@@ -96,7 +96,7 @@
 <link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
 
-  <link href="/assets/css/site.css?v=1796032903" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796036633" rel="stylesheet">
 
   
 <script>
@@ -110,7 +110,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796032903" defer></script>
+<script src="/assets/js/site.js?v=1796036633" defer></script>
 
 
 
@@ -248,11 +248,37 @@
 
   
   <div class="paper-note">
+    
     <div class="paper-note-block">
       <h2>
-<span class="paper-note-index">01</span>论文摘要</h2>
-      <p>Text-to-speech synthesis has achieved near-human quality in neutral speech, but emotional expressiveness remains a challenge. Existing methods often rely on costly emotion annotations or optimize indirect objectives that fail to capture the emotional expressiveness and perceptual naturalness of speech. We propose RLAIF-SPA, which optimizes emotional speech synthesis with reinforcement learning from AI feedback.</p>
+<span class="paper-note-index">01</span>研究背景</h2>
+      <p>情感语音合成要么依赖昂贵的情感标注，要么只优化间接指标，结果常常是「听得清但没有情绪」。</p>
     </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">02</span>研究内容</h2>
+      <p>直接用 AI 反馈强化学习，把情感表达力与感知自然度作为奖励信号来优化基于大模型的语音合成系统。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">03</span>实验结果</h2>
+      <p>在 LibriSpeech 上相比 Chat-TTS，词错率降低 26.1%，SIM-O 提升 9.1%，主观评测提升超过 10%。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">04</span>亮点</h2>
+      <p>绕开情感标注，把「听起来有没有情绪」直接变成可优化的目标函数。</p>
+    </div>
+    
   </div>
   
 

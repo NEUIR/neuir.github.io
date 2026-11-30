@@ -96,7 +96,7 @@
 <link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
 
-  <link href="/assets/css/site.css?v=1796032903" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796036633" rel="stylesheet">
 
   
 <script>
@@ -110,7 +110,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796032903" defer></script>
+<script src="/assets/js/site.js?v=1796036633" defer></script>
 
 
 
@@ -246,6 +246,40 @@
   <p class="paper-summary">用元认知框架让大模型先判断自己对外部知识知道多少、知道得多清楚，再决定是否补充知识以及如何组织证据。</p>
   
 
+  
+  <div class="paper-note">
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">01</span>研究背景</h2>
+      <p>给大模型补外部知识时，它常常分不清自己「知道」与「不知道」，也不知道掌握得是否清楚，盲目补知识反而放大幻觉。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">02</span>研究内容</h2>
+      <p>用元认知框架把知识增强拆成「知道更多」与「知道更清楚」两条路径：先做多样本行为画像并划分认知区域，再用认知驱动的知识校准对齐置信度。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">03</span>实验结果</h2>
+      <p>在多个问答任务上稳定超过强基线，模型对已知与未知的区分更清晰。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">04</span>亮点</h2>
+      <p>把「自知」当作知识增强的前置条件；用监督微调加 GRPO 两阶段训练，让元认知行为真正学得会。</p>
+    </div>
+    
+  </div>
   
 
   <div class="paper-actions">

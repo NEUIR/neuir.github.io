@@ -96,7 +96,7 @@
 <link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
 
-  <link href="/assets/css/site.css?v=1796032903" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796036633" rel="stylesheet">
 
   
 <script>
@@ -110,7 +110,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796032903" defer></script>
+<script src="/assets/js/site.js?v=1796036633" defer></script>
 
 
 
@@ -246,6 +246,40 @@
   <p class="paper-summary">用表格的图片与文本两种模态分别作答来构造偏好数据，再以混合模态偏好优化训练，提升大模型对表格的理解与推理。</p>
   
 
+  
+  <div class="paper-note">
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">01</span>研究背景</h2>
+      <p>大模型读表格时，纯文本线性化会丢结构，纯图片又难看清细节，两种模态各有盲区。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">02</span>研究内容</h2>
+      <p>让同一模型分别以图片和文本两种模态对表格作答，用两者的一致性构造偏好数据，再做混合模态偏好优化。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">03</span>实验结果</h2>
+      <p>在表格问答与表格事实验证上相比各类表格推理模型提升约 4%。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">04</span>亮点</h2>
+      <p>不需要额外人工标注，靠「看图 vs 读文」的自我对比造偏好数据；两种模态是互补而非二选一。</p>
+    </div>
+    
+  </div>
   
 
   <div class="paper-actions">

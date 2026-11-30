@@ -96,7 +96,7 @@
 <link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
 
-  <link href="/assets/css/site.css?v=1796032903" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796036633" rel="stylesheet">
 
   
 <script>
@@ -110,7 +110,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796032903" defer></script>
+<script src="/assets/js/site.js?v=1796036633" defer></script>
 
 
 
@@ -248,11 +248,37 @@
 
   
   <div class="paper-note">
+    
     <div class="paper-note-block">
       <h2>
-<span class="paper-note-index">01</span>论文摘要</h2>
-      <p>Retrieval-augmented generation (RAG) improves the response quality of large language models (LLMs) by retrieving knowledge from external databases. Typical RAG approaches split the text database into chunks, organizing them in a flat structure, which leads to redundant information in the prompts. We propose PathRAG, which retrieves key relational paths from the indexing graph and converts these paths into textual form for prompting LLMs, pruning redundant information with flow-based pruning.</p>
+<span class="paper-note-index">01</span>研究背景</h2>
+      <p>图式 RAG 把文本块连成图后检索，召回的子图往往冗余，提示里大量 token 浪费在无关关系上。</p>
     </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">02</span>研究内容</h2>
+      <p>从索引图中抽取与查询相关的关键关系路径并转成文本提示，再用基于流量的剪枝去掉冗余子图。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">03</span>实验结果</h2>
+      <p>在六个数据集、五个评价维度上全面超过 GraphRAG、LightRAG 等强基线，相对两者的平均胜率分别为 59.93% 与 57.09%。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">04</span>亮点</h2>
+      <p>用「路径」而不是「节点集合」作为检索单元，回答的逻辑更连贯，token 开销也更省。</p>
+    </div>
+    
   </div>
   
 

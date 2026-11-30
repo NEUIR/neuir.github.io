@@ -96,7 +96,7 @@
 <link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
 
-  <link href="/assets/css/site.css?v=1796032903" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796036633" rel="stylesheet">
 
   
 <script>
@@ -110,7 +110,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796032903" defer></script>
+<script src="/assets/js/site.js?v=1796036633" defer></script>
 
 
 
@@ -248,11 +248,37 @@
 
   
   <div class="paper-note">
+    
     <div class="paper-note-block">
       <h2>
-<span class="paper-note-index">01</span>论文摘要</h2>
-      <p>This paper studies the performances and behaviors of BERT in ranking tasks. We explore several ways to leverage the pre-trained BERT and fine-tune it on MS MARCO passage reranking and TREC Web Track document ranking, and analyze when the pretrained model helps and when it does not.</p>
+<span class="paper-note-index">01</span>研究背景</h2>
+      <p>预训练语言模型刚进入排序任务时，大家默认换个更强的编码器就能涨点，却很少有人弄清 BERT 在排序里究竟靠什么起作用、什么时候反而不灵。</p>
     </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">02</span>研究内容</h2>
+      <p>把 BERT 分别接到 MS MARCO 段落重排和 TREC Web Track 文档排序两个任务上，尝试不同的输入构造与微调方式，对比它在「答案式段落重排」与「整篇文档排序」两类设定下的表现。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">03</span>实验结果</h2>
+      <p>在 MS MARCO 这类段落重排任务上显著超过此前的神经排序模型；但迁移到 TREC Web Track 的长文档排序时提升有限，甚至不如针对性设计的排序模型。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">04</span>亮点</h2>
+      <p>较早系统剖析 BERT 排序行为的实证工作，指出预训练带来的语义匹配能力与文档级相关性判定并不是一回事，为后续「预训练 + 排序」的落地方式划出了经验边界。</p>
+    </div>
+    
   </div>
   
 

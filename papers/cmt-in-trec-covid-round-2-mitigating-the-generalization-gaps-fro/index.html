@@ -96,7 +96,7 @@
 <link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
 
-  <link href="/assets/css/site.css?v=1796032903" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796036633" rel="stylesheet">
 
   
 <script>
@@ -110,7 +110,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796032903" defer></script>
+<script src="/assets/js/site.js?v=1796036633" defer></script>
 
 
 
@@ -248,11 +248,37 @@
 
   
   <div class="paper-note">
+    
     <div class="paper-note-block">
       <h2>
-<span class="paper-note-index">01</span>论文摘要</h2>
-      <p>Neural rankers based on deep pretrained language models improve many information retrieval benchmarks, but are affected by the correlation between pretraining domain and target domain. We study how to mitigate the generalization gap from web search to special domain search for the TREC-COVID challenge.</p>
+<span class="paper-note-index">01</span>研究背景</h2>
+      <p>TREC-COVID 要求把网页检索上练出来的模型搬到生物医学文献检索，预训练语料与目标域的错位让排名明显掉点。</p>
     </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">02</span>研究内容</h2>
+      <p>沿用网页搜索上的预训练与弱监督经验，针对专业域做继续预训练与排序器适配，参加 TREC-COVID 第二轮评测。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">03</span>实验结果</h2>
+      <p>在无人工干预（no-manual）组取得第一，验证了迁移策略在专业域检索上的有效性。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">04</span>亮点</h2>
+      <p>把「预训练域与目标域不一致」当作核心问题来处理，是当年 TREC-COVID 上颇具代表性的方案之一。</p>
+    </div>
+    
   </div>
   
 
