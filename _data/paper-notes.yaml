@@ -497,3 +497,100 @@ legal-enhancing-legal-reasoning-in-llms-via-reinforcement-learni:
   approach: "LegalΔ 用强化学习训练法律推理，并引入思维链引导的信息增益信号，把奖励落到「推理过程中是否真的获得了有效法律信息」上。"
   results: "在法律推理任务上相比基线明显提升推理的准确性与依据可靠性。"
   highlights: "奖励不只看得分，还看推理过程的信息增量；让法律推理更像「依法论证」而非「凭感觉答题」。"
+
+
+understanding-the-behaviors-of-bert-in-ranking:
+  background: "预训练语言模型刚进入排序任务时，大家默认换个更强的编码器就能涨点，却很少有人弄清 BERT 在排序里究竟靠什么起作用、什么时候反而不灵。"
+  approach: "把 BERT 分别接到 MS MARCO 段落重排和 TREC Web Track 文档排序两个任务上，尝试不同的输入构造与微调方式，对比它在「答案式段落重排」与「整篇文档排序」两类设定下的表现。"
+  results: "在 MS MARCO 这类段落重排任务上显著超过此前的神经排序模型；但迁移到 TREC Web Track 的长文档排序时提升有限，甚至不如针对性设计的排序模型。"
+  highlights: "较早系统剖析 BERT 排序行为的实证工作，指出预训练带来的语义匹配能力与文档级相关性判定并不是一回事，为后续「预训练 + 排序」的落地方式划出了经验边界。"
+
+cmt-in-trec-covid-round-2-mitigating-the-generalization-gaps-fro:
+  background: "TREC-COVID 要求把网页检索上练出来的模型搬到生物医学文献检索，预训练语料与目标域的错位让排名明显掉点。"
+  approach: "沿用网页搜索上的预训练与弱监督经验，针对专业域做继续预训练与排序器适配，参加 TREC-COVID 第二轮评测。"
+  results: "在无人工干预（no-manual）组取得第一，验证了迁移策略在专业域检索上的有效性。"
+  highlights: "把「预训练域与目标域不一致」当作核心问题来处理，是当年 TREC-COVID 上颇具代表性的方案之一。"
+
+ccl23-eval-7-overview-of-ccl23-eval-task-chinese-learner-text-co:
+  background: "汉语学习者文本纠错长期缺少统一评测，各家系统的能力难以横向比较，也缺少能反映「一句话有多种改法」的评价方式。"
+  approach: "设置多维汉语学习者文本纠错与中文语法错误检测两个赛道，基于 YACLC 语料构建基准，并采用多参考答案的评价标准；共 38 支队伍报名、5 支提交系统报告。"
+  results: "给出两个赛道的基线结果与参赛系统分析，形成了一套可复用的评测流程与数据规范。"
+  highlights: "国内学习者文本纠错的标志性评测；多参考答案设计更贴近真实批改场景，也让评测更公平。"
+
+self-guide-self-guide-enhancing-llm-reasoning-ability-via-self-p:
+  background: "思维链提示依赖模型自身的推理习惯，小模型或中文场景下常常「想偏」，而重新训练或构造大规模推理数据的代价又很高。"
+  approach: "分三步走：先让模型按思维链给出初稿答案，再让它扮演导师角色针对问题生成自我规划，最后依据规划重写整个推理过程，全程不需要训练。"
+  results: "在中文推理任务上相比直接思维链有明显提升，且可以即插即用地套在多个开源与闭源模型上。"
+  highlights: "把「规划」与「作答」解耦，用模型自己生成的规划减少推理中的无关认知负荷；零训练成本，工程上很容易落地。"
+
+leveraging-student-profiles-and-the-mamba-framework-to-enhance-k:
+  background: "知识追踪通常把学生当成同质、独立的个体，只用序列级信息推断掌握程度，面对很长的交互序列也力不从心。"
+  approach: "引入学生画像刻画个体差异，并用 Mamba 作为骨干网络处理长交互序列，兼顾个性化与长程依赖。"
+  results: "在知识追踪基准上优于只用序列信息的基线，长序列场景下优势更明显。"
+  highlights: "把「学生是谁」显式建模进知识追踪；用状态空间模型替代注意力，为长交互序列提供了更省算力的选择。"
+
+learning-refined-document-representations-for-dense-retrieval-vi:
+  background: "稠密检索的文档向量往往一次前向就定稿，文档里哪句话是证据、哪句话是噪声并没有被显式区分。"
+  approach: "让模型在编码文档之前先做多步「深思」，把思考中识别出的关键线索蒸馏回文档表示，再用它去做检索。"
+  results: "在检索基准上优于直接编码的稠密检索基线。"
+  highlights: "把测试时的推理过程压缩进索引侧的表示里，检索阶段不需要额外推理开销，是一次性成本换长期收益。"
+
+legalduet-learning-fine-grained-representations-for-legal-judgme:
+  background: "法律判决预测里罪名高度相似，模型常常分不清盗窃与抢劫这类近邻罪名，预测结果摇摆。"
+  approach: "从事实描述与法条适用两个视角分别编码，用双视角对比学习拉近同类案件、推开易混罪名，学到更细粒度的案件表示。"
+  results: "在刑事罪名预测上优于强基线，分析显示预测不确定度下降、罪名表示的可分性明显提升。"
+  highlights: "双视角对比加上不确定度下降，为「相似案件难区分」这一老问题给出了直接的表示层解法。"
+
+blcu-icall-at-bea-2025-shared-task-multi-strategy-evaluation-of:
+  background: "BEA 2025 共享任务要求同时评估 AI 导师的教学能力并判定其身份，单一范式很难兼顾两类目标。"
+  approach: "并行比较上下文学习、监督微调、RLHF 三条路线，并训练 LLM 分类器来完成导师身份归因。"
+  results: "监督微调路线在教学能力评估上最稳；身份归因即使只在黑盒条件下，也能取得有竞争力的效果。"
+  highlights: "一次系统性的范式横评，说明在教学类评测上，数据与微调仍比纯提示更能稳住效果。"
+
+attention-switch-is-all-you-need-collaborative-token-and-kv-comp:
+  background: "混合多模态大模型处理长视频时，视觉 token 与 KV 缓存一起膨胀，显存和延迟同时吃紧。"
+  approach: "提出注意力切换机制，把 token 压缩与 KV 缓存压缩放在同一个注意力视角下协同决策，按重要性动态保留关键帧与关键历史。"
+  results: "在长视频基准上大幅降低显存占用与推理延迟，同时保持甚至略优于原模型的问答精度。"
+  highlights: "不再把 token 与 KV 两处压缩分开做，而是用注意力统一调度，是长视频推理落地的实用手段。"
+
+know-more-know-clearer-a-meta-cognitive-framework-for-knowledge:
+  background: "给大模型补外部知识时，它常常分不清自己「知道」与「不知道」，也不知道掌握得是否清楚，盲目补知识反而放大幻觉。"
+  approach: "用元认知框架把知识增强拆成「知道更多」与「知道更清楚」两条路径：先做多样本行为画像并划分认知区域，再用认知驱动的知识校准对齐置信度。"
+  results: "在多个问答任务上稳定超过强基线，模型对已知与未知的区分更清晰。"
+  highlights: "把「自知」当作知识增强的前置条件；用监督微调加 GRPO 两阶段训练，让元认知行为真正学得会。"
+
+a-regime-aware-trajectory-prediction-framework-for-1000-systems:
+  background: "系统生物学里有上千个模型，各自的行为机制差异很大，统一的回归器或普通位置编码很难同时拟合。"
+  approach: "用 Slepian 函数构造参数空间的位置编码，兼顾高分辨率与局部集中，再据此搭建混合编码器，对上千个系统做机制感知的轨迹预测。"
+  results: "在分类、回归与图像增强预测等五类任务上超过基线，并在多种网络结构下都保持优势。"
+  highlights: "把信号处理里的 Slepian 基引进位置编码，解决了球谐全局分辨率不足、计算又不够稳定的老问题。"
+
+lexchain-modeling-legal-reasoning-chains-for-chinese-tort-case-a:
+  background: "中文侵权案件的裁判说理是有结构的：先认定事实要素，再匹配法条，最后得出责任结论；直接让模型输出判决会把这条链丢掉。"
+  approach: "把裁判过程显式拆成推理链，用链式结构组织数据与训练，并设计配套基线分别做要素识别与责任判定。"
+  results: "在侵权案件关键要素识别上稳定提升，并可迁移到其他法律分析任务。"
+  highlights: "用「推理链」而不是「答案」做监督，让法律推理过程可检查、可复用，也更贴近法官的真实工作流。"
+
+pathrag-pruning-graph-based-retrieval-augmented-generation-with:
+  background: "图式 RAG 把文本块连成图后检索，召回的子图往往冗余，提示里大量 token 浪费在无关关系上。"
+  approach: "从索引图中抽取与查询相关的关键关系路径并转成文本提示，再用基于流量的剪枝去掉冗余子图。"
+  results: "在六个数据集、五个评价维度上全面超过 GraphRAG、LightRAG 等强基线，相对两者的平均胜率分别为 59.93% 与 57.09%。"
+  highlights: "用「路径」而不是「节点集合」作为检索单元，回答的逻辑更连贯，token 开销也更省。"
+
+rlaif-spa-optimizing-llm-based-emotional-speech-synthesis-via-rl:
+  background: "情感语音合成要么依赖昂贵的情感标注，要么只优化间接指标，结果常常是「听得清但没有情绪」。"
+  approach: "直接用 AI 反馈强化学习，把情感表达力与感知自然度作为奖励信号来优化基于大模型的语音合成系统。"
+  results: "在 LibriSpeech 上相比 Chat-TTS，词错率降低 26.1%，SIM-O 提升 9.1%，主观评测提升超过 10%。"
+  highlights: "绕开情感标注，把「听起来有没有情绪」直接变成可优化的目标函数。"
+
+thinknote-enhancing-knowledge-integration-and-utilization-of-lar:
+  background: "大模型遇到不熟悉的外部知识时表现不稳定，往往只是把检索文本塞进上下文，缺少像人一样整理笔记的过程。"
+  approach: "借鉴建构主义学习理论，把外部知识组织成笔记，并在推理中不断建构、修订与复用，同时补充知识整合与推理轨迹两类训练数据。"
+  results: "在多个问答基准上相比强基线提升约 10%，分析显示模型对外部知识的整合能力与回答自洽性都更好。"
+  highlights: "用「记笔记—改笔记」替代一次性拼接上下文，把知识利用从静态输入变成可迭代的过程。"
+
+hippo-enhancing-the-table-understanding-capability-of-large-lang:
+  background: "大模型读表格时，纯文本线性化会丢结构，纯图片又难看清细节，两种模态各有盲区。"
+  approach: "让同一模型分别以图片和文本两种模态对表格作答，用两者的一致性构造偏好数据，再做混合模态偏好优化。"
+  results: "在表格问答与表格事实验证上相比各类表格推理模型提升约 4%。"
+  highlights: "不需要额外人工标注，靠「看图 vs 读文」的自我对比造偏好数据；两种模态是互补而非二选一。"
