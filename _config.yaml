@@ -55,6 +55,16 @@ plugins:
   - jekyll-feed
   - jekyll-last-modified-at
 
+# keep the site free of remote UI dependencies: the mathjax/plantuml/mermaid
+# processors inject third-party CDN scripts and styles into rendered pages
+jekyll-spaceship:
+  processors:
+    - table-processor
+    - polyfill-processor
+    - media-processor
+    - emoji-processor
+    - element-processor
+
 # code block syntax highlighting
 highlighter: rouge
 
