@@ -5,7 +5,7 @@ description: 'NEU-ModelBest数据智能联合实验室依托东北大学计算�
 url: https://neuir.github.io
 baseurl: ""
 header: images/school.webp
-footer: images/school.webp
+footer: images/school-footer.webp
 proofer: false
 future: true
 

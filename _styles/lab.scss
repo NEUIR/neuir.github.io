@@ -48,9 +48,9 @@ main > section + section {
 /* ---------- hero ---------- */
 
 header[data-big] {
-  min-height: 520px;
-  min-height: clamp(520px, 74vh, 760px);
-  padding: 120px 24px 88px;
+  min-height: 460px;
+  min-height: clamp(460px, 62vh, 620px);
+  padding: 96px 24px 64px;
   isolation: isolate;
   overflow: hidden;
   box-shadow: none;
@@ -131,28 +131,6 @@ header[data-big] .subtitle {
   opacity: 0.82;
 }
 
-.hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 22px;
-  padding: 7px 18px;
-  border: 1px solid #ffffff2e;
-  border-radius: 999px;
-  background: #ffffff10;
-  color: #ffffffd6;
-  font-size: 0.82rem;
-  letter-spacing: 0.18em;
-}
-
-.hero-eyebrow-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #4fa3ff;
-  box-shadow: 0 0 0 4px #4fa3ff2b;
-}
-
 .hero-motto {
   display: flex;
   align-items: center;
@@ -168,25 +146,6 @@ header[data-big] .subtitle {
   width: 46px;
   height: 1px;
   background: linear-gradient(90deg, transparent, #ffffff66, transparent);
-}
-
-.hero-tagline {
-  max-width: 44em;
-  margin: 6px auto 0;
-  color: #e6f1ffeb;
-  font-size: 1rem;
-  line-height: 1.8;
-  letter-spacing: 0.04em;
-  text-align: center;
-}
-
-.hero-tagline span {
-  display: block;
-  margin-top: 6px;
-  font-size: 0.82em;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.62;
 }
 
 header[data-big] nav {
@@ -961,16 +920,6 @@ section:has(> .paper-page) {
     letter-spacing: 0.04em;
   }
 
-  .hero-tagline {
-    margin-top: 14px;
-    font-size: 0.92rem;
-    line-height: 1.65;
-  }
-
-  .hero-tagline span {
-    display: none;
-  }
-
   .hero-motto {
     margin-top: 14px;
     font-size: 0.78rem;
@@ -1101,5 +1050,67 @@ section:has(> .paper-page) {
   .lab-projects td:first-child {
     width: auto;
     font-size: 0.78rem;
+  }
+}
+
+/* ---------- footer ---------- */
+
+footer.background {
+  --image-opacity: 0.9;
+}
+
+footer[data-size="wide"] {
+  padding: 34px 24px 30px;
+  gap: 12px;
+  border-top: 1px solid var(--card-border);
+}
+
+footer[data-size="wide"] .dark-toggle {
+  width: 36px;
+  height: 36px;
+}
+
+footer[data-size="wide"] .dark-toggle:before {
+  inset: 7px 0;
+}
+
+footer > div {
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+}
+
+.footer-text {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 14px;
+}
+
+.footer-text > span {
+  white-space: nowrap;
+}
+
+.footer-divider {
+  opacity: 0.35;
+}
+
+@media (max-width: 640px) {
+  footer[data-size="wide"] {
+    padding: 26px 20px 22px;
+    gap: 10px;
+  }
+
+  footer > div {
+    font-size: 0.78rem;
+    line-height: 1.7;
+  }
+
+  .footer-text {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .footer-divider {
+    display: none;
   }
 }

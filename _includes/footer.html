@@ -11,10 +11,12 @@
     </div>
   -->
 
-  <div>
-    &copy; {{ site.time | date: "%Y" }}
-    {{ site.title }}
-    &nbsp; | &nbsp; 辽宁省沈阳市浑南区创新路 195 号 &nbsp; | &nbsp; 邮编：110169
+  <div class="footer-text">
+    <span>&copy; {{ site.time | date: "%Y" }} {{ site.title }}</span>
+    <span class="footer-divider" aria-hidden="true">|</span>
+    <span>辽宁省沈阳市浑南区创新路 195 号</span>
+    <span class="footer-divider" aria-hidden="true">|</span>
+    <span>邮编：110169</span>
   </div>
 
   <input type="checkbox" class="dark-toggle" data-tooltip="深色模式" aria-label="切换深色模式"
