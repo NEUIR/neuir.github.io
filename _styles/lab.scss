@@ -1512,6 +1512,19 @@ footer > div {
   }
 }
 
+@media (min-width: 1700px) and (max-width: 2099px) {
+  .pub-list .citation-image {
+    width: 380px;
+  }
+}
+
+@media (min-width: 2100px) {
+  .pub-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
 @media (max-width: 640px) {
   .pub-list .citation {
     flex-direction: column;
