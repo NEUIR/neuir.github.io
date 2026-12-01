@@ -540,7 +540,7 @@ main section:has(.portrait-wrapper) {
   gap: 12px;
   margin: 0 0 18px;
   padding-bottom: 10px;
-  border-bottom: 1px solid var(--card-border);
+  border-bottom: 0;
   color: var(--text);
   font-size: 1.15rem;
   font-weight: var(--semi-bold);
@@ -732,12 +732,12 @@ section:has(> .paper-page) {
 
 /* news reads as a quiet index: date, title, one-line summary, arrow */
 .news-list {
-  border-top: 1px solid var(--card-border);
+  border-top: 0;
 }
 
 .news-row {
   display: grid;
-  grid-template-columns: 74px minmax(0, 1fr) 24px;
+  grid-template-columns: 74px minmax(0, 1fr);
   align-items: baseline;
   gap: 0 20px;
   padding: 18px 12px;
@@ -794,22 +794,9 @@ section:has(> .paper-page) {
   overflow: hidden;
 }
 
-.news-row-arrow {
-  align-self: center;
-  justify-self: end;
-  color: var(--light-gray);
-  font-size: 1rem;
-  transition: color 0.18s ease, transform 0.18s ease;
-}
-
 .news-row:hover .news-row-title,
 .news-row:hover .news-row-date {
   color: var(--primary);
-}
-
-.news-row:hover .news-row-arrow {
-  color: var(--primary);
-  transform: translateX(3px);
 }
 
 /* ---------- phone layout ---------- */
@@ -932,7 +919,7 @@ section:has(> .paper-page) {
   }
 
   .news-row {
-    grid-template-columns: minmax(0, 1fr) 18px;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0 12px;
     padding: 14px 4px;
   }
@@ -954,11 +941,6 @@ section:has(> .paper-page) {
   .news-row-summary {
     margin-top: 4px;
     font-size: 0.85rem;
-  }
-
-  .news-row-arrow {
-    grid-column: 2;
-    grid-row: 1 / span 2;
   }
 
   main section:has(.portrait-wrapper) {
