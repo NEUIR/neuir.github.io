@@ -1907,6 +1907,7 @@
   publisher: 'Proceedings of NLPCC'
   title: 'Teaching LLMs to Learn Tool Trialing and Execution through Environment Interaction'
   mark: nlpcc2026
+  keywords: [ToolMaster]
   description: >-
     让模型先在环境里动手试工具、再执行任务，用试错得来的经验替代死记硬背的调用轨迹，显著提升对陌生工具的泛化与鲁棒性。
   abstract: >-
