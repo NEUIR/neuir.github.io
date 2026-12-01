@@ -8,13 +8,16 @@
     </tr>
   </thead>
   <tbody>
-    {% for alumnus in site.data.alumni %}
+    {% assign alumni_by_year = site.data.alumni | group_by: "year" | sort: "name" | reverse %}
+    {% for cohort in alumni_by_year %}
+    {% for alumnus in cohort.items %}
     <tr>
       <td>{% if alumnus.url %}<a href="{{ alumnus.url }}">{{ alumnus.name }}</a>{% else %}{{ alumnus.name }}{% endif %}</td>
       <td>{{ alumnus.degree }}</td>
       <td>{{ alumnus.year }}</td>
       <td>{{ alumnus.destination }}</td>
     </tr>
+    {% endfor %}
     {% endfor %}
   </tbody>
 </table>

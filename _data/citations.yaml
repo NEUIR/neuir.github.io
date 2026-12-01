@@ -579,7 +579,8 @@
   date: '2019-01-01'
   image: images/projects/bert_ranking.webp
   link: 'https://arxiv.org/abs/1904.07531'
-  publisher: arXiv (preprint)
+  publisher: arXiv
+  status: preprint
   title: Understanding the Behaviors of BERT in Ranking
   description: >-
     系统考察 BERT 在段落重排与文档排序上的表现与行为，指出它在问答式段落排序上的优势，也暴露了迁移到长文档排序时的局限。
@@ -888,6 +889,7 @@
   mark: emnlp2026-findings
   publisher: Proceedings of EMNLP (Findings)
   title: 'Writing As Reasoning: Interleaving Drafting and Deepening for Open-Ended Deep Research'
+  link: 'https://aclanthology.org/2026.findings-emnlp.2336/'
   image: images/projects/writing-as-reasoning.webp
   description: >-
     把深度研究报告写作建模为“起草—深化”交替的推理过程，提升开放式深研报告的质量。
@@ -974,6 +976,7 @@
   image: images/projects/cmt_trec_covid.webp
   link: 'https://arxiv.org/abs/2011.01580'
   publisher: TREC 2020 (TREC-COVID)
+  status: report
   title: 'CMT in TREC-COVID Round 2: Mitigating the Generalization Gaps from Web to Special Domain Search'
   description: >-
     把网页检索上的预训练与弱监督经验迁移到生物医学专业域，缓解预训练域与目标域之间的鸿沟，相关方案在 TREC-COVID 第二轮无人工干预组排名第一。
@@ -1297,15 +1300,16 @@
   - Yukun Yan
   - Shi Yu
   - Zhenghao Liu
+  - Sen Mei
   - Chi Chen
-  - Zhiyuan Liu
   - Maosong Sun
   date: '2026-01-01'
   image: images/projects/visrag2.webp
-  link: 'https://arxiv.org/abs/2510.09733'
+  link: 'https://arxiv.org/abs/2510.09733v2'
   mark: acmmm2026
   publisher: Proceedings of ACM MM
-  title: 'VisRAG 2.0: Evidence-Guided Multi-Image Reasoning in Visual Retrieval-Augmented Generation'
+  title: 'VisRAG2.0: Mitigating Visual Hallucinations via Evidence-Guided Multi-Image Reasoning in Visual Retrieval-Augmented Generation'
+  slug: visrag-2-0-evidence-guided-multi-image-reasoning-in-visual-retri
   description: >-
     提出 VisRAG 2.0，用证据引导的多图推理提升视觉 RAG 的跨图证据整合与答案质量。
   abstract: >-
@@ -1379,8 +1383,9 @@
   date: '2024-01-01'
   image: images/projects/fit5.webp
   link: 'https://aclanthology.org/2024.lrec-main.667/'
-  publisher: Proceedings of COLING
-  title: 'Fusion-in-T5: Unifying Document Ranking Signals for Improved Information Retrieval'
+  publisher: Proceedings of LREC-COLING
+  title: 'Fusion-in-T5: Unifying Variant Signals for Simple and Effective Document Ranking with Attention Fusion'
+  slug: fusion-in-t5-unifying-document-ranking-signals-for-improved-info
   description: >-
     提出 Fusion-in-T5，把多种文档排序信号统一进 T5 重排序模型，提升检索效果。
   abstract: >-
@@ -1789,15 +1794,15 @@
 - authors:
   - Qing Yang
   - Zhenghao Liu
-  - Junxin Wang
   - Yangfan Du
   - Pengcheng Huang
   - Tong Xiao
   date: '2026-01-01'
   image: images/projects/rlaif_spa.webp
-  link: 'https://arxiv.org/abs/2510.14628'
+  link: 'https://arxiv.org/abs/2510.14628v2'
   publisher: Proceedings of IJCNN
-  title: 'RLAIF-SPA: Optimizing LLM-based Emotional Speech Synthesis via RLAIF'
+  title: 'RLAIF-SPA: Structured AI Feedback for Semantic-Prosodic Alignment in Speech Synthesis'
+  slug: rlaif-spa-optimizing-llm-based-emotional-speech-synthesis-via-rl
   description: >-
     用 RLAIF 直接以情感表达与感知自然度为优化目标，替代昂贵的情感标注与间接代理指标，让合成语音不只是“听得清”而是“有情绪”。
   abstract: >-
@@ -1864,6 +1869,7 @@
   publisher: Proceedings of KDD (Datasets and Benchmarks Track)
   title: 'CC-OCR v2: Fine-Grained Attribution of LMM Failures in Real-World Visual Document Understanding'
   mark: kdd2027
+  status: accepted
   description: >-
     在真实拍摄条件下评测文档理解，并用十个细粒度文档因素把多模态模型的失败归因到具体文档类型与采集条件，而不只是一个总分。
   abstract: >-
@@ -1885,6 +1891,7 @@
   publisher: Proceedings of KDD (Datasets and Benchmarks Track)
   title: 'HiEviDR-Bench: A Benchmark for Hierarchical Evidence Aggregation in Deep Research'
   mark: kdd2027
+  status: accepted
   description: >-
     用显式证据图监督深度研究中的分层证据聚合，从报告质量、证据可溯源、引用准确、论断核验与答案正确五个维度定位失败环节。
   abstract: >-

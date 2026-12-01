@@ -10,6 +10,10 @@
 
 {% assign search_category = "会议 会议论文 conference" %}
 {% if citation.publisher contains "Journal" %}{% assign search_category = "期刊 期刊论文 journal" %}{% endif %}
+{% case citation.status %}
+  {% when "preprint" %}{% assign search_category = "预印本 preprint" %}
+  {% when "report" %}{% assign search_category = "技术报告 technical report" %}
+{% endcase %}
 
 <div class="citation-container">
   <div class="citation" data-search-category="{{ search_category }}"{% if page.url == "/research/" %}
@@ -63,6 +67,9 @@
         <span class="citation-date">
           {{- citation.date | default: "" | date: "%Y" -}}
         </span>
+        {% if citation.status_label %}
+          &nbsp;·&nbsp;<span>{{ citation.status_label }}</span>
+        {% endif %}
         {%- if site.data.ccf -%}
           {%- assign current_pub = citation.publisher | strip -%}
           {%- if site.data.ccf.a_publishers contains current_pub -%}

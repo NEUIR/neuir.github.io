@@ -6,13 +6,13 @@ nav:
 
 # {% include icon.html icon="fa-solid fa-microscope" %}论文发表
 
-实验室围绕语义相关性建模、视觉语义增强的文档理解、内外源知识协同的检索增强生成三个方向持续产出研究成果。{{ site.data.paper_stats.year_from }} 年以来累计发表论文 {{ site.data.paper_stats.total }} 篇，其中 CCF-A 类 {{ site.data.paper_stats.ccf_a }} 篇，覆盖 ACL、EMNLP、NAACL、NeurIPS、ICML、ICLR、AAAI、SIGIR、KDD、WWW、ACM MM 等自然语言处理、信息检索与机器学习领域的重要会议。每篇论文都配有中文导读，点击「查看导读」可以看到研究背景、方法与实验结果。
+实验室围绕语义相关性建模、视觉语义增强的文档理解、内外源知识协同的检索增强生成三个方向持续产出研究成果。{{ site.data.paper_stats.year_from }} 年以来累计发表论文 {{ site.data.paper_stats.published }} 篇，其中 CCF-A 类 {{ site.data.paper_stats.ccf_a }} 篇，覆盖 ACL、EMNLP、NAACL、NeurIPS、ICML、ICLR、AAAI、SIGIR、KDD、WWW、ACM MM 等自然语言处理、信息检索与机器学习领域的重要会议。列表也收录已录用论文、预印本和技术报告，并标明对应状态。
 
 <div class="pub-stats">
-  <div><b>{{ site.data.paper_stats.total }}</b><span>篇论文</span></div>
-  <div><b>{{ site.data.paper_stats.ccf_a }}</b><span>篇 CCF-A</span></div>
+  <div><b>{{ site.data.paper_stats.published }}</b><span>篇已发表论文</span></div>
+  <div><b>{{ site.data.paper_stats.ccf_a }}</b><span>篇已发表 CCF-A</span></div>
   <div><b>{{ site.data.paper_stats.journal }}</b><span>篇期刊论文</span></div>
-  <div><b>{{ site.data.paper_stats.year_from }}–{{ site.data.paper_stats.year_to }}</b><span>覆盖年份</span></div>
+  <div><b>{{ site.data.paper_stats.total }}</b><span>条收录成果</span></div>
 </div>
 
 {% include search-box.html %}
