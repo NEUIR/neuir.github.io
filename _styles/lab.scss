@@ -1252,10 +1252,15 @@ footer > div {
   background: #07c1601f;
 }
 
-.press-card h3 {
+.press-card h2 {
+  padding-bottom: 0;
   margin: 2px 0 0;
   font-size: 1.02rem;
   letter-spacing: 0.01em;
+}
+
+.press-card h2::after {
+  content: none;
 }
 
 .press-card p {
@@ -1875,7 +1880,7 @@ header:not([data-big]) .subtitle {
 @media (max-width: 640px) {
   .lab-funding td:nth-child(4)::before {
     content: "经费 ";
-    color: var(--light-gray);
+    color: var(--dark-gray);
   }
 }
 
@@ -1883,22 +1888,22 @@ header:not([data-big]) .subtitle {
 @media (max-width: 640px) {
   .lab-patents td:nth-child(3)::before {
     content: "专利权人 ";
-    color: var(--light-gray);
+    color: var(--dark-gray);
   }
 
   .lab-patents td:nth-child(4)::before {
     content: "发明人 ";
-    color: var(--light-gray);
+    color: var(--dark-gray);
   }
 
   .lab-patents td:nth-child(5)::before {
     content: "专利号 ";
-    color: var(--light-gray);
+    color: var(--dark-gray);
   }
 
   .lab-copyright td:nth-child(3)::before {
     content: "著作权人 ";
-    color: var(--light-gray);
+    color: var(--dark-gray);
   }
 }
 
@@ -1954,37 +1959,37 @@ header:not([data-big]) .subtitle {
 @media (max-width: 640px) {
   .lab-awards td:nth-child(2)::before {
     content: "作者 ";
-    color: var(--light-gray);
+    color: var(--dark-gray);
   }
 
   .lab-awards td:nth-child(3)::before {
     content: "层次 ";
-    color: var(--light-gray);
+    color: var(--dark-gray);
   }
 
   .lab-awards td:nth-child(4)::before {
     content: "荣誉 ";
-    color: var(--light-gray);
+    color: var(--dark-gray);
   }
 
   .lab-rewards td:nth-child(2)::before {
     content: "奖励 ";
-    color: var(--light-gray);
+    color: var(--dark-gray);
   }
 
   .lab-rewards td:nth-child(3)::before {
     content: "成果 ";
-    color: var(--light-gray);
+    color: var(--dark-gray);
   }
 
   .lab-rewards td:nth-child(4)::before {
     content: "完成人 ";
-    color: var(--light-gray);
+    color: var(--dark-gray);
   }
 
   .lab-rewards td:nth-child(5)::before {
     content: "授予单位 ";
-    color: var(--light-gray);
+    color: var(--dark-gray);
   }
 }
 
@@ -2012,10 +2017,16 @@ header:not([data-big]) .subtitle {
     left: 10px;
     z-index: 20;
     width: auto;
+    max-height: calc(100vh - 100% - 12px);
+    max-height: calc(100dvh - 100% - 12px);
     margin-top: 6px;
     padding: 6px;
     gap: 2px;
     align-items: stretch;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: #ffffff;
     border: 1px solid #e6edf8;
     border-radius: 14px;
@@ -2023,6 +2034,7 @@ header:not([data-big]) .subtitle {
   }
 
   header:not([data-big]) nav > a {
+    flex-shrink: 0;
     justify-content: flex-start;
     min-height: 44px;
     padding: 10px 14px;

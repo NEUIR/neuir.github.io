@@ -10,7 +10,7 @@ nav:
 
 ## 发明专利
 
-<div class="lab-projects lab-patents" markdown="1">
+<div class="lab-projects lab-patents" data-table-label="发明专利" markdown="1">
 
 | 授权公告日 | 专利名称 | 专利权人 | 发明人 | 专利号 / 授权公告号 |
 | --- | --- | --- | --- | --- |
@@ -22,7 +22,7 @@ nav:
 
 ## 软件著作权
 
-<div class="lab-projects lab-copyright" markdown="1">
+<div class="lab-projects lab-copyright" data-table-label="软件著作权" markdown="1">
 
 | 登记日期 | 软件名称 | 著作权人 | 登记号 |
 | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ nav:
 
 ## 科研奖励
 
-<div class="lab-projects lab-rewards" markdown="1">
+<div class="lab-projects lab-rewards" data-table-label="科研奖励" markdown="1">
 
 | 年份 | 奖励 | 成果 | 完成人 | 授予单位 |
 | --- | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ nav:
 
 ## 优秀学位论文
 
-<div class="lab-projects lab-awards" markdown="1">
+<div class="lab-projects lab-awards" data-table-label="优秀学位论文" markdown="1">
 
 | 论文题目 | 作者 | 层次 | 荣誉 |
 | --- | --- | --- | --- |

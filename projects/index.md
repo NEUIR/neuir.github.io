@@ -11,19 +11,19 @@ nav:
 <div class="press-grid">
   <a class="press-card" href="https://mp.weixin.qq.com/s/OEQupVKvvv3WEu4hun0x4A" target="_blank" rel="noopener">
     <span class="press-tag">公众号解读</span>
-    <h3>UltraRAG</h3>
+    <h2>UltraRAG</h2>
     <p>首个基于 MCP 的轻量级 RAG 框架，把检索、生成等核心组件标准化为独立服务，用 YAML 编排复杂工作流。</p>
     <span class="press-more">阅读原文<span aria-hidden="true">→</span></span>
   </a>
   <a class="press-card" href="https://mp.weixin.qq.com/s/axYQOKjYUZKbQnO7UTkjSQ" target="_blank" rel="noopener">
     <span class="press-tag">公众号解读</span>
-    <h3>MiniCPM-RAG</h3>
+    <h2>MiniCPM-RAG</h2>
     <p>面向端侧大模型的检索增强组件，发布时在 MTEB 中文检索榜单排名第一，模型累计下载超过 38 万次。</p>
     <span class="press-more">阅读原文<span aria-hidden="true">→</span></span>
   </a>
   <a class="press-card" href="https://mp.weixin.qq.com/s/grtBRNtN5vIpaVwKl8vaeQ" target="_blank" rel="noopener">
     <span class="press-tag">公众号解读</span>
-    <h3>StaffDeck</h3>
+    <h2>StaffDeck</h2>
     <p>面向企业的数字员工平台，把专业经验、业务流程和决策标准沉淀为可持续运行、可追溯的数字员工。</p>
     <span class="press-more">阅读原文<span aria-hidden="true">→</span></span>
   </a>
