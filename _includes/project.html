@@ -30,7 +30,7 @@
     {% endif %}
 
     {% if include.badges.size > 0 or include.repo or include.resources.size > 0 %}
-      <div class="project-badges" aria-label="{{ include.title }} 项目标记">
+      <div class="project-badges" role="group" aria-label="{{ include.title }} 项目标记">
         {% for badge in include.badges %}
           <span class="project-badge">{{ badge }}</span>
         {% endfor %}
@@ -39,7 +39,7 @@
           <a
             class="project-shield"
             href="https://github.com/{{ include.repo }}"
-            aria-label="查看 {{ include.title }} 的 GitHub 仓库和 Stars"
+            aria-label="{{ include.title }} GitHub Stars"
           >
             <img
               src="https://img.shields.io/github/stars/{{ include.repo }}?style=social&label=Code+Stars"
