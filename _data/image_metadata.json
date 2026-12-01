@@ -2482,5 +2482,29 @@
   "images/thumbnails/projects/teaching-llms-to-learn-tool-trialing-and-execution-through-envir-640.webp": {
     "width": 640,
     "height": 647
+  },
+  "images/headshots/zichong-li.webp": {
+    "width": 479,
+    "height": 479
+  },
+  "images/thumbnails/headshots/zichong-li-360.webp": {
+    "width": 360,
+    "height": 360
+  },
+  "images/headshots/xinyao-zhang.webp": {
+    "width": 479,
+    "height": 479
+  },
+  "images/thumbnails/headshots/xinyao-zhang-360.webp": {
+    "width": 360,
+    "height": 360
+  },
+  "images/headshots/yuxuan-ren.webp": {
+    "width": 479,
+    "height": 479
+  },
+  "images/thumbnails/headshots/yuxuan-ren-360.webp": {
+    "width": 360,
+    "height": 360
   }
 }

@@ -6,7 +6,7 @@ nav:
 
 # {% include icon.html icon="fa-solid fa-users" %}团队成员
 
-实验室由刘正皓副教授牵头，于戈教授、谷峪教授共同指导，与清华大学 NLP 实验室、面壁智能的研究团队保持常态化合作。目前在读博士研究生 {{ site.data.team_stats.phd }} 人、硕士研究生 {{ site.data.team_stats.ms }} 人，已毕业的硕士与本科成员 {{ site.data.team_stats.alumni }} 人。
+实验室由刘正皓副教授牵头，于戈教授、谷峪教授共同指导，与清华大学 NLP 实验室、面壁智能的研究团队保持常态化合作。团队有博士研究生 {{ site.data.team_stats.phd }} 人、硕士研究生 {{ site.data.team_stats.ms }} 人（含待入学成员），已毕业的硕士与本科成员 {{ site.data.team_stats.alumni }} 人。
 
 ## 指导教师
 
