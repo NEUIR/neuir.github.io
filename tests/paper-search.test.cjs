@@ -38,11 +38,11 @@ const fixture = `<div class="search-box"><input class="search-input" type="searc
   `<div data-search-group="${group}"><h2>${group}</h2>${papers.filter(p=>p.group===group).map(p=>
     `<div class="citation-container"><div class="citation" data-search-aliases='${JSON.stringify(p.aliases)}'><div class="citation-text"><a class="citation-title">${p.title}</a><div class="citation-authors">${p.authors}</div><div class="citation-details">${p.details}</div></div></div></div>`
   ).join('')}</div>`).join('')}</div>`;
-async function setup({query='',mark=false}={}) {
+async function setup({query='',mark=false,markup=fixture}={}) {
   const errors=[];
   const virtualConsole=new VirtualConsole();
   virtualConsole.on('jsdomError',error=>errors.push(error.message));
-  const dom=new JSDOM(fixture,{url:`https://neuir.github.io/research/?analytics_debug=1&search=${encodeURIComponent(query)}#section`,runScripts:'outside-only',virtualConsole});
+  const dom=new JSDOM(markup,{url:`https://neuir.github.io/research/?analytics_debug=1&search=${encodeURIComponent(query)}#section`,runScripts:'outside-only',virtualConsole});
   const w=dom.window;
   const events=[];
   w.document.addEventListener('sitesearch',e=>events.push(e.detail));
@@ -67,6 +67,41 @@ test('Chinese aliases, categories, empty groups and visible-name highlights work
   assert.equal(s.w.document.querySelector('[data-search-group=conference]').hidden,true);
   assert.equal(s.w.document.querySelector('[data-search-group=journal]').hidden,false);
   assert.ok(!s.w.document.querySelector('mark')?.textContent.includes('Haidong'));
+});
+test('year links, counts and sections follow filtered results and reset together', async t => {
+  const markup = `
+    <div class="search-box"><input class="search-input"><button></button></div>
+    <div class="search-info"></div>
+    <nav class="pub-jump"><a href="#pub-year-2026">2026<span>2</span></a><a href="#pub-year-2025">2025<span>1</span></a></nav>
+    <div id="paper-results">
+      <section data-year-group>
+        <h2 class="pub-year-title" id="pub-year-2026">2026<span>2 篇</span></h2>
+        <div class="citation"><span class="citation-title">MetaMem</span></div>
+        <div class="citation"><span class="citation-title">ToolMaster</span></div>
+      </section>
+      <section data-year-group>
+        <h2 class="pub-year-title" id="pub-year-2025">2025<span>1 篇</span></h2>
+        <div class="citation"><span class="citation-title">Legal Memory</span></div>
+      </section>
+    </div>`;
+  const s = await setup({query:'MetaMem', markup});
+  t.after(() => s.dom.window.close());
+  const nav = s.w.document.querySelector('.pub-jump');
+  const [recent, older] = nav.querySelectorAll('a');
+  const [recentGroup, olderGroup] = s.w.document.querySelectorAll('[data-year-group]');
+  assert.equal(recent.querySelector('span').textContent, '1');
+  assert.equal(recentGroup.querySelector('span').textContent, '1 篇');
+  assert.equal(older.hidden, true);
+  assert.equal(olderGroup.hidden, true);
+  s.type('no-such-paper');
+  s.key('Enter');
+  assert.equal(nav.hidden, true);
+  s.key('Escape');
+  assert.equal(nav.hidden, false);
+  assert.equal(older.hidden, false);
+  assert.equal(olderGroup.hidden, false);
+  assert.equal(recent.querySelector('span').textContent, '2');
+  assert.equal(recentGroup.querySelector('span').textContent, '2 篇');
 });
 test('IME composition is not filtered or cleared until committed, and final events deduplicate',async t=>{
   const s=await setup({query:'memory'});t.after(()=>s.dom.window.close());

@@ -10,6 +10,13 @@
 
     window.normalizeTag = core.normalizeTag;
     const groups = [...root.querySelectorAll("[data-search-group]")];
+    const yearNav = document.querySelector(".pub-jump");
+    const yearLinks = new Map(Array.from(yearNav?.querySelectorAll("a") || [], link => [link.hash.slice(1), link]));
+    const years = [...root.querySelectorAll("[data-year-group]")].map(group => {
+      const title = group.querySelector(".pub-year-title");
+      const link = yearLinks.get(title?.id);
+      return { group, link, count: title?.querySelector("span"), linkCount: link?.querySelector("span") };
+    });
     let items = [];
     const index = () => {
       items = [...root.querySelectorAll(".citation")].map(element => {
@@ -26,7 +33,7 @@
           extra: [category, element.dataset.searchKeywords || "", ...authors.split(",").map(name => name.replace(/\s+/g, ""))].join(" "),
           tags: [...element.querySelectorAll(".tag")].map(tag => tag.textContent)
         });
-        return {element, group, record};
+        return {element, group, year: element.closest("[data-year-group]"), record};
       });
     };
     index();
@@ -102,6 +109,7 @@
       lastSignature = signature;
       const visible = [];
       const groupCounts = new Map(groups.map(group => [group, 0]));
+      const yearCounts = new Map();
       for (const item of items) {
         const matched = core.matches(item.record, query);
         item.element.style.display = matched ? "" : "none";
@@ -110,16 +118,18 @@
         if (matched) {
           visible.push(item);
           groupCounts.set(item.group, (groupCounts.get(item.group) || 0) + 1);
+          if (item.year) yearCounts.set(item.year, (yearCounts.get(item.year) || 0) + 1);
         }
       }
       groups.forEach(group => { group.hidden = !groupCounts.get(group); });
-      root.querySelectorAll("[data-year-group]").forEach(yearGroup => {
-        const shown = [...yearGroup.querySelectorAll(".citation")]
-          .filter(citation => citation.style.display !== "none");
-        yearGroup.hidden = !shown.length;
-        const label = yearGroup.querySelector(".pub-year-title span");
-        if (label) label.textContent = shown.length + " 篇";
-      });
+      for (const {group, link, count, linkCount} of years) {
+        const shown = yearCounts.get(group) || 0;
+        group.hidden = shown === 0;
+        if (count) count.textContent = `${shown} 篇`;
+        if (link) link.hidden = group.hidden;
+        if (linkCount) linkCount.textContent = shown;
+      }
+      if (yearNav) yearNav.hidden = !yearCounts.size;
       root.hidden = !visible.length;
       updateInfo(query, visible.length);
       root.querySelectorAll(".tag").forEach(tag => {

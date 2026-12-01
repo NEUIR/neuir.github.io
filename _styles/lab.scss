@@ -1345,8 +1345,13 @@ footer > div {
 }
 
 .pub-jump a span {
-  color: var(--light-gray);
+  color: var(--dark-gray);
   font-size: 0.72rem;
+}
+
+.pub-jump[hidden],
+.pub-jump a[hidden] {
+  display: none;
 }
 
 .pub-jump a:hover {
@@ -1389,7 +1394,7 @@ footer > div {
 }
 
 .pub-year-title span {
-  color: var(--light-gray);
+  color: var(--dark-gray);
   font-size: 0.8rem;
   font-weight: var(--regular);
   letter-spacing: 0.06em;
