@@ -1889,3 +1889,25 @@
     用显式证据图监督深度研究中的分层证据聚合，从报告质量、证据可溯源、引用准确、论断核验与答案正确五个维度定位失败环节。
   abstract: >-
     Deep research requires models to retrieve, connect, and synthesize evidence from large-scale heterogeneous sources to answer complex queries and produce analytical reports. Existing benchmarks mainly evaluate final outcomes, such as answer correctness, report quality, or citation alignment, while providing limited visibility into whether evidence is correctly selected, linked, and aggregated into supported claims and conclusions. To address this gap, we introduce HiEviDR-Bench, a benchmark for evaluating Hierarchical Evidence Aggregation in Deep Research. HiEviDR-Bench covers open-domain and academic-domain settings under both text-only and multimodal conditions, and represents each instance with an explicit evidence graph that captures evidence selection, cross-source linking, and aggregation from evidence to intermediate claims and final conclusions. Based on this formulation, we develop a traceability-oriented evaluation framework with five dimensions: report quality, evidence traceability, citation accuracy, claim verification, and answer correctness, together with a progressive gating mechanism for fine-grained error localization. HiEviDR-Bench contains 2,000 human-validated questions with evidence graphs across multiple difficulty levels. Experiments on 16 representative multimodal large language models show that, although many systems achieve strong report quality, their performance drops markedly on citation accuracy, claim construction, and answer correctness. Further analysis shows that the main bottlenecks lie in evidence identification and intermediate claim construction, revealing that strong surface-level report quality does not necessarily imply grounded multi-stage reasoning on our benchmark.
+
+# Proceedings of NLPCC
+- authors:
+  - Xingjie Gao
+  - Pengcheng Huang
+  - Zhenghao Liu
+  - Yukun Yan
+  - Shuo Wang
+  - Zulong Chen
+  - Chen Qian
+  - Ge Yu
+  - Yu Gu
+  date: '2026-01-01'
+  image: images/projects/teaching-llms-to-learn-tool-trialing-and-execution-through-envir.webp
+  link: 'https://arxiv.org/abs/2601.12762'
+  publisher: 'Proceedings of NLPCC'
+  title: 'Teaching LLMs to Learn Tool Trialing and Execution through Environment Interaction'
+  mark: nlpcc2026
+  description: >-
+    让模型先在环境里动手试工具、再执行任务，用试错得来的经验替代死记硬背的调用轨迹，显著提升对陌生工具的泛化与鲁棒性。
+  abstract: >-
+    Equipping Large Language Models (LLMs) with external tools enables them to solve complex real-world problems. However, the robustness of existing methods remains a critical challenge when confronting novel or evolving tools. Existing trajectory-centric paradigms primarily rely on memorizing static solution paths during training, which limits the ability of LLMs to generalize tool usage to newly introduced or previously unseen tools. In this paper, we propose ToolMaster, a framework that shifts tool use from imitating golden tool-calling trajectories to actively learning tool usage through interaction with the environment. To optimize LLMs for tool planning and invocation, ToolMaster adopts a trial-and-execution paradigm, which trains LLMs to first imitate teacher-generated trajectories containing explicit tool trials and self-correction, followed by reinforcement learning to coordinate the trial and execution phases jointly. This process enables agents to autonomously explore correct tool usage by actively interacting with environments and forming experiential knowledge that benefits tool execution. Experimental results demonstrate that ToolMaster significantly outperforms existing baselines in terms of generalization and robustness across unseen or unfamiliar tools.

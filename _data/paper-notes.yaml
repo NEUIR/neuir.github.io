@@ -606,3 +606,9 @@ hievidr-bench-a-benchmark-for-hierarchical-evidence-aggregation:
   approach: "提出 HiEviDR-Bench，用显式证据图刻画证据选择、跨源链接以及从证据到中间论断再到最终结论的聚合过程，覆盖开放域与学术域、纯文本与多模态；配套五个可溯源评测维度与渐进式门控机制，用于细粒度错误定位。"
   results: "2000 个人工校验问题、16 个多模态大模型：多数系统报告质量都不错，但在引用准确率、论断构建与答案正确率上明显掉点，瓶颈集中在证据识别与中间论断构建。"
   highlights: "把「证据聚合」这个中间过程显式监督起来，证明报告写得漂亮并不等于推理有据，为深度研究系统提供了可诊断的评测方式。"
+
+teaching-llms-to-learn-tool-trialing-and-execution-through-envir:
+  background: "把大模型接到外部工具上能解决复杂问题，但换成没见过或正在演化的新工具时，现有方法很容易失灵——它们训练时记住的是一条条固定的调用轨迹，一旦工具变了，轨迹就对不上。"
+  approach: "提出 ToolMaster：先用教师模型生成的轨迹做模仿学习，轨迹里显式包含「试工具」和「自我纠错」；再用强化学习同时协调试工具（trial）与执行（execution）两个阶段，让模型在环境反馈中积累可复用的工具经验。"
+  results: "在 ToolBench 类基准上，以 Qwen2.5-7B 与 Qwen3-8B 为骨干都全面领先零样本、SFT、ToolLLM、FTRL、ToolRL 等基线；工具相似度越低（越陌生）时优势越明显，说明提升主要来自泛化而不是记忆。"
+  highlights: "把「模仿黄金轨迹」换成「和环境交互中学」，试错经验可以迁移到新工具；代码与数据已开源（NEUIR/ToolMaster）。"
