@@ -11,18 +11,19 @@
 #     --desc "把法律判决预测拆成事实与法条两个视角做对比学习，缓解单一视角下的标签偏差。" \
 #     --notes "判决预测依赖法条与事实的对应关系，但标注数据里两者常被混在一起建模。|用事实视图与法条视图分别编码，再做跨视图对比学习对齐。|在两个中文判决数据集上优于强基线，低资源类别提升明显。|双视角对齐的思路很轻，可直接接到现有判决预测模型上。"
 #
-# 常用开关：--featured（进首页亮点）、--mark acl2026-main（供新闻页按标记拉取）、
+# 常用开关：--mark acl2026-main（供新闻页按标记拉取）、
 #           --no-check（跳过构建校验）、--dry-run（只打印将要写入的内容）
 
 require 'optparse'
 require 'yaml'
-require 'json'
 require 'date'
+require 'pathname'
+require_relative 'authoring'
+require_relative '../_plugins/paper_slugs'
 
-ROOT = File.expand_path('..', __dir__)
-CITATIONS = File.join(ROOT, '_data/citations.yaml')
-NOTES = File.join(ROOT, '_data/paper-notes.yaml')
-CCF = File.join(ROOT, '_data/ccf.yaml')
+CITATIONS = '_data/citations.yaml'
+NOTES = '_data/paper-notes.yaml'
+NOTE_FIELDS = %w[background approach results highlights].freeze
 
 ALIASES = {
   'acl' => 'Proceedings of ACL',
@@ -56,9 +57,7 @@ ALIASES = {
   'jcst' => 'Journal of Computer Science and Technology (JCST)'
 }.freeze
 
-options = {
-  authors: [], check: true, dry_run: false, featured: false
-}
+options = { check: true, dry_run: false }
 
 parser = OptionParser.new do |o|
   o.banner = '用法: ruby scripts/add_paper.rb --title "..." --authors "A, B, C" --venue ACL --year 2026 --link URL [选项]'
@@ -74,7 +73,10 @@ parser = OptionParser.new do |o|
   o.on('--abstract TEXT', '英文摘要（可选）') { |v| options[:abstract] = v }
   o.on('--notes "背景|做法|结果|亮点"', '生成导读页内容，四段用半角竖线分隔') { |v| options[:notes] = v }
   o.on('--mark MARK', '标记，如 acl2026-main，供新闻页按标记拉取论文') { |v| options[:mark] = v }
-  o.on('--featured', '同时放进首页「亮点工作」') { options[:featured] = true }
+  NOTE_FIELDS.each do |field|
+    o.on("--#{field} TEXT") { |value| options[field] = value }
+  end
+  o.on('--status STATUS', %w[published accepted preprint report], 'published / accepted / preprint / report') { |v| options[:status] = v }
   o.on('--no-check', '写完不跑构建校验') { options[:check] = false }
   o.on('--dry-run', '只打印要写入的内容，不落盘') { options[:dry_run] = true }
   o.on('-h', '--help', '显示帮助') { puts o; exit }
@@ -90,110 +92,78 @@ missing = %i[title authors venue link].reject { |key| options[key].to_s.strip !=
 missing << :year unless options[:year] || options[:date]
 abort "缺少必填项：#{missing.join(', ')}\n\n#{parser}" unless missing.empty?
 
-def slug_for(title)
-  slug = title.to_s.downcase.gsub(/[^a-z0-9]+/, '-').gsub(/\A-+|-+\z/, '')
-  slug = slug[0, 64].sub(/-+\z/, '')
-  slug.empty? ? 'paper' : slug
-end
+begin
+  title = options.fetch(:title).strip
+  authors = options.fetch(:authors).split(/[,，、]/).map(&:strip).reject(&:empty?)
+  abort '请至少填写一位作者。' if authors.empty?
+  venue_raw = options.fetch(:venue).strip
+  venue = ALIASES.fetch(venue_raw.downcase, venue_raw)
+  date_text = options[:date] || format('%04d-01-01', options[:year])
+  unless date_text.match?(/\A\d{4}-\d{2}-\d{2}\z/)
+    abort '请使用 YYYY-MM-DD 的日期。'
+  end
+  date = Date.iso8601(date_text)
+  notes = options[:notes].to_s.split('|', 4)
+  reading_note = NOTE_FIELDS.each_with_index.to_h do |field, index|
+    [field, (options[field] || notes[index]).to_s.strip]
+  end.reject { |_, value| value.empty? }
 
-def yaml_string(value)
-  "'#{value.to_s.strip.gsub("'", "''")}'"
-end
-
-title = options[:title].strip
-authors = options[:authors].split(/[,，、]/).map(&:strip).reject(&:empty?)
-venue_raw = options[:venue].strip
-venue = ALIASES[venue_raw.downcase] || venue_raw
-slug = slug_for(title)
-date = options[:date] || format('%04d-01-01', options[:year])
-
-existing = YAML.load_file(CITATIONS)
-if existing.any? { |c| c['title'].to_s.strip.downcase == title.downcase }
-  abort "这篇论文已经在 _data/citations.yaml 里了：#{title}"
-end
-
-ccf = YAML.load_file(CCF)
-known = %w[a_publishers b_publishers c_publishers expanded_publishers].flat_map { |k| Array(ccf[k]) }
-puts "会议/期刊：#{venue}#{known.include?(venue) ? '' : '（未在 _data/ccf.yaml 中，CCF 标记会按未收录处理；需要的话请先补进 ccf.yaml）'}"
-
-image_path =
-  if options[:image]
-    target = "images/projects/#{slug}.webp"
-    unless options[:dry_run]
-      ok = system('node', File.join(ROOT, 'scripts/add_image.cjs'), File.expand_path(options[:image]), 'projects', slug, chdir: ROOT)
-      abort '配图处理失败，未写入任何内容。' unless ok
+  paper_url = nil
+  SiteAuthoring.edit(check: options[:check], dry_run: options[:dry_run]) do |stage|
+    existing = YAML.safe_load(SiteAuthoring.read(CITATIONS))
+    if existing.any? { |citation| citation.fetch('title').strip.casecmp?(title) }
+      raise SiteAuthoring::Error, "这篇论文已经在论文列表中：#{title}"
     end
-    target
-  elsif options[:image_asset]
-    options[:image_asset].sub(%r{\A/}, '')
-  else
-    abort '请用 --image 指定配图，或用 --image-asset 指定仓库里已有的图片。'
+
+    existing_notes = YAML.safe_load(SiteAuthoring.read(NOTES))
+    used_slugs = PaperSlugs.for_citations(existing)
+    slug = PaperSlugs.available(PaperSlugs.from_title(title)) do |candidate|
+      used_slugs.include?(candidate) || existing_notes.key?(candidate) ||
+        File.exist?(File.join(SiteAuthoring::ROOT, 'images/projects', "#{candidate}.webp"))
+    end
+
+    image = if options[:image]
+              "images/projects/#{slug}.webp"
+            elsif options[:image_asset]
+              path = Pathname.new(options[:image_asset].delete_prefix('/')).cleanpath.to_s
+              metadata = JSON.parse(SiteAuthoring.read(SiteAuthoring::IMAGE_METADATA))
+              unless path.start_with?('images/') && metadata.key?(path) && File.file?(File.join(SiteAuthoring::ROOT, path))
+                raise SiteAuthoring::Error, '请选择仓库中已有且登记过尺寸的配图。'
+              end
+              path
+            else
+              raise SiteAuthoring::Error, '请用 --image 指定配图，或用 --image-asset 指定已有图片。'
+            end
+
+    entry = {
+      'authors' => authors,
+      'date' => date.iso8601,
+      'image' => image,
+      'link' => SiteAuthoring.web_url(options[:link], '论文地址'),
+      'publisher' => venue,
+      'title' => title,
+      'slug' => slug,
+    }
+    status = options[:status] || ('accepted' if date > Date.today)
+    entry['status'] = status if status
+    { desc: 'description', abstract: 'abstract', mark: 'mark' }.each do |option, key|
+      value = options[option].to_s.strip
+      entry[key] = value unless value.empty?
+    end
+
+    puts YAML.dump([entry])
+    puts YAML.dump(slug => reading_note) unless reading_note.empty?
+    if options[:dry_run]
+      puts '仅预览，未写入。'
+      next
+    end
+
+    SiteAuthoring.add_image(stage, options[:image], 'projects', slug) if options[:image]
+    SiteAuthoring.append_yaml(stage, CITATIONS, [entry])
+    SiteAuthoring.append_yaml(stage, NOTES, slug => reading_note) unless reading_note.empty?
+    paper_url = "/papers/#{slug}/"
   end
-
-lines = []
-lines << "# #{venue}"
-lines << '- authors:'
-authors.each { |name| lines << "  - #{name}" }
-lines << "  date: '#{date}'"
-lines << "  image: #{image_path}"
-lines << "  link: #{yaml_string(options[:link])}"
-lines << "  publisher: #{yaml_string(venue)}"
-lines << "  title: #{yaml_string(title)}"
-lines << "  mark: #{options[:mark]}" if options[:mark]
-lines << '  featured: true' if options[:featured]
-if options[:desc]
-  lines << '  description: >-'
-  lines << "    #{options[:desc].strip}"
-end
-if options[:abstract]
-  lines << '  abstract: >-'
-  lines << "    #{options[:abstract].strip}"
-end
-block = lines.join("\n") + "\n"
-
-note_block = ''
-if options[:notes]
-  parts = options[:notes].split('|', 4).map(&:strip)
-  parts.fill('', parts.length...4)
-  fields = %w[background approach results highlights]
-  note_block = "#{slug}:\n" + fields.each_with_index.map { |field, index|
-    "  #{field}: \"#{parts[index].gsub('"', '\\"')}\""
-  }.join("\n") + "\n"
-end
-
-puts
-puts "标题：#{title}"
-puts "作者：#{authors.join('、')}"
-puts "日期：#{date}   图片：#{image_path}   导读：#{options[:notes] ? '已填' : '未填（论文页会少一段中文导读）'}"
-puts
-puts '--- _data/citations.yaml 追加 ---'
-puts block
-puts '--- _data/paper-notes.yaml 追加 ---'
-puts(note_block.empty? ? "（无）\n" : note_block)
-
-if options[:dry_run]
-  puts '（dry-run，未写入）'
-  exit 0
-end
-
-File.open(CITATIONS, 'a') { |file| file.write("\n#{block}") } unless block.empty?
-unless note_block.empty?
-  File.open(NOTES, 'a') { |file| file.write("\n#{note_block}") }
-end
-
-puts
-puts "已写入。论文页地址：/papers/#{slug}/"
-puts '如果这是新会议，记得检查 _data/ccf.yaml 里有没有这个 publisher，否则 CCF 角标会缺失。'
-puts '若开启了 --featured，首页亮点会自动出现这张卡片（校验要求两者一一对应）。'
-
-if options[:check]
-  puts
-  puts '开始构建 + 校验 ...'
-  ok = system('bash', File.join(ROOT, 'scripts/validate.sh'), chdir: ROOT)
-  if ok
-    puts '校验通过。确认无误后：scripts/publish.sh "新增论文：' + title[0, 30] + '"'
-  else
-    warn '校验未通过，先按上面的报错修好再发布。'
-    exit 1
-  end
+  puts "已写入。论文页地址：#{paper_url}" if paper_url
+rescue SiteAuthoring::Error, Date::Error, Psych::SyntaxError => e
+  abort e.message
 end

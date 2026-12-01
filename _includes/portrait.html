@@ -46,7 +46,7 @@
     {% endif %}
 
     {% comment %}students show only their name; role label and email stay off their card{% endcomment %}
-    {% assign student_roles = "phd,ms,bs,ex" | split: "," %}
+    {% assign student_roles = "phd,ms,bs,ex,joint" | split: "," %}
     {% assign show_meta = true %}
     {% if student_roles contains member.role %}
       {% assign show_meta = false %}

@@ -30,8 +30,9 @@ pages.each do |file|
       errors << "#{page}: invalid JSON: #{error.message}"
     end
   end
-  document.css('a[href],img[src],script[src],link[href]').each do |element|
-    value = element[%w[a link].include?(element.name) ? 'href' : 'src'].to_s
+  document.css('a[href],img[src],script[src],link[href],video[poster],video source[src]').each do |element|
+    attribute = { 'a' => 'href', 'link' => 'href', 'video' => 'poster' }.fetch(element.name, 'src')
+    value = element[attribute].to_s
     next if value.empty? || value.match?(%r{\A(?:https?:|mailto:|tel:|data:|javascript:|//)})
     target, fragment = value.split('#', 2)
     target = URI::DEFAULT_PARSER.unescape(target.split('?', 2).first.to_s)
@@ -74,13 +75,15 @@ team = Nokogiri::HTML(File.read(root.join('team/index.html')))
 profiles = Dir['_members/*.md'].map { |file| YAML.safe_load_file(file) }
 names = team.css('.portrait-name, .faculty-name').map { |e| e.text.strip }
 errors << 'Team profiles missing or duplicated' unless names.sort == profiles.map { |m| m['name_cn'] }.sort
-masters = team.css('.member-grid:not(.member-grid-faculty) .portrait-name').map { |e| e.text.strip }
+masters = team.css('[data-member-role="ms"] .portrait-name').map { |e| e.text.strip }
 enrolled = profiles.select { |m| m['role'] == 'ms' && m['status'] != 'incoming' }.map { |m| m['name_cn'] }
 incoming = profiles.select { |m| m['role'] == 'ms' && m['status'] == 'incoming' }.map { |m| m['name_cn'] }
-masters = masters.last(enrolled.length + incoming.length)
 errors << 'Masters must all appear in the masters grid' unless masters.sort == (enrolled + incoming).sort
 errors << 'Incoming members must follow enrolled masters' unless masters.first(enrolled.length).sort == enrolled.sort && masters.last(incoming.length).sort == incoming.sort
-errors << 'Team layout unexpectedly changed' unless team.at_css('.faculty-card') && team.css('.member-grid').length == 3
+joint = profiles.select { |m| m['role'] == 'joint' }.map { |m| m['name_cn'] }
+rendered_joint = team.css('[data-member-role="joint"] .portrait-name').map { |e| e.text.strip }
+errors << 'Joint students must appear in their own group' unless rendered_joint.sort == joint.sort
+errors << 'Team layout unexpectedly changed' unless team.at_css('.faculty-card') && team.at_css('.member-grid-faculty')
 
 # Every publication needs an actual illustration and must remain searchable.
 citations = YAML.safe_load_file('_data/citations.yaml')
@@ -104,23 +107,6 @@ rendered.each do |citation|
   errors << 'Publication still uses the fallback illustration' if citation.at_css('.citation-image img')['src'].include?('fallback')
 end
 
-# Homepage highlights are selected from the same records, never maintained as copies.
-home = Nokogiri::HTML(File.read(root.join('index.html')))
-highlights = home.css('.citation')
-featured = citations.select { |citation| citation['featured'] == true }.sort_by { |citation| citation['date'] }.reverse
-title_of = ->(card) { card.at_css('.citation-title').text.strip }
-errors << 'Homepage highlights missing, duplicated, or out of order' unless highlights.map(&title_of) == featured.map { |citation| citation['title'] }
-normalize_card = lambda do |card|
-  copy = card.dup
-  %w[data-search-aliases data-search-keywords].each { |attribute| copy.remove_attribute(attribute) }
-  copy.to_html.gsub(/\s+/, ' ').strip
-end
-highlights.each do |highlight|
-  publication = rendered.find { |card| title_of.call(card) == title_of.call(highlight) }
-  unless publication && normalize_card.call(highlight) == normalize_card.call(publication)
-    errors << "Homepage highlight differs from the publication list: #{title_of.call(highlight)}"
-  end
-end
 puts "Checked #{pages.length} HTML pages, #{images} image occurrences, local links/anchors, metadata, responsive assets, UI dependencies, and #{profiles.length} team profiles."
 abort errors.join("\n") unless errors.empty?
 puts 'PASS'

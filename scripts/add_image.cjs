@@ -1,16 +1,12 @@
-// 只处理一张图片：转 webp、生成缩略图、写回 _data/image_metadata.json。
-// 由 scripts/add_paper.rb 与 scripts/add_member.rb 调用，也可以单独用：
-//   node scripts/add_image.cjs <源图> projects <slug>
-//   node scripts/add_image.cjs <源图> headshots <slug>
+// Generate images in the authoring staging directory and return their dimensions.
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const sharp = require('sharp');
 
-const root = path.resolve(__dirname, '..');
-const [src, folder, slug] = process.argv.slice(2);
+const [src, folder, slug, root] = process.argv.slice(2);
 
-if (!src || !folder || !slug) {
-  console.error('用法: node scripts/add_image.cjs <源图> <projects|headshots> <slug>');
+if (!src || !folder || !root || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug || "")) {
+  console.error('用法: node scripts/add_image.cjs <源图> <projects|headshots> <slug> <staging-directory>');
   process.exit(1);
 }
 if (!['projects', 'headshots'].includes(folder)) {
@@ -33,8 +29,7 @@ if (!['projects', 'headshots'].includes(folder)) {
 
   const meta = await sharp(target).metadata();
   const sizes = folder === 'headshots' ? [360] : [320, 480, 640, 960];
-  const metadataPath = path.join(root, '_data/image_metadata.json');
-  const metadata = JSON.parse(await fs.readFile(metadataPath, 'utf8'));
+  const metadata = {};
   metadata[`images/${folder}/${slug}.webp`] = { width: meta.width, height: meta.height };
 
   for (const width of sizes) {
@@ -47,8 +42,7 @@ if (!['projects', 'headshots'].includes(folder)) {
     metadata[`images/thumbnails/${folder}/${slug}-${width}.webp`] = { width: info.width, height: info.height };
   }
 
-  await fs.writeFile(metadataPath, `${JSON.stringify(metadata, null, 2)}\n`);
-  console.log(`images/${folder}/${slug}.webp ${meta.width}x${meta.height}`);
+  console.log(JSON.stringify(metadata));
 })().catch(error => {
   console.error(`图片处理失败: ${error.message}`);
   process.exit(1);

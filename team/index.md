@@ -31,15 +31,24 @@ nav:
 
 ## 博士研究生
 
-<div class="member-grid">
+<div class="member-grid" data-member-role="phd">
 {% include list.html data="members" component="portrait" filters="role: phd" %}
 </div>
 
 ## 硕士研究生
 
-<div class="member-grid">
+<div class="member-grid" data-member-role="ms">
 {% include list.html data="members" component="portrait" filters="role: ms" %}
 </div>
+
+{% assign joint_members = site.members | where: "role", "joint" %}
+{% if joint_members.size > 0 %}
+## 联合培养研究生
+
+<div class="member-grid" data-member-role="joint">
+{% include list.html data="members" component="portrait" filters="role: joint" %}
+</div>
+{% endif %}
 
 ## 往届成员
 

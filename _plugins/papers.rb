@@ -1,17 +1,8 @@
 # Generates one reading-note page per publication in _data/citations.yaml.
 # Each page lives at /papers/<slug>/ and is rendered with _layouts/paper.html.
+require_relative "paper_slugs"
+
 module Jekyll
-  module PaperSlugs
-    module_function
-
-    def call(title)
-      slug = title.to_s.downcase
-      slug = slug.gsub(/[^a-z0-9]+/, "-").gsub(/\A-+|-+\z/, "")
-      slug = slug[0, 64].sub(/-+\z/, "")
-      slug.empty? ? "paper" : slug
-    end
-  end
-
   class PaperPage < Jekyll::PageWithoutAFile
     def initialize(site, citation)
       super(site, site.source, File.join("papers", citation["slug"]), "index.html")
@@ -44,16 +35,9 @@ module Jekyll
 
       stats = { "total" => citations.size, "ccf_a" => 0, "journal" => 0, "year_from" => nil, "year_to" => nil }
 
-      used = {}
+      slugs = PaperSlugs.for_citations(citations)
       citations.each_with_index do |citation, index|
-        base = PaperSlugs.call(citation["title"])
-        slug = base
-        suffix = 2
-        while used[slug]
-          slug = "#{base}-#{suffix}"
-          suffix += 1
-        end
-        used[slug] = true
+        slug = slugs.fetch(index)
 
         rank = ranks.index { |list| list.include?(citation["publisher"].to_s.strip) } || ranks.size
         citation["ccf_rank"] = rank
