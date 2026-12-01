@@ -92,11 +92,8 @@
   <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2?v=b0a8ad37ac45" as="font" type="font/woff2" crossorigin>
 
 
-<link rel="preload" href="/images/thumbnails/backgrounds/school-960.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
-<link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
-
-  <link href="/assets/css/site.css?v=1796087338" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796140519" rel="stylesheet">
 
   
 <script>
@@ -110,7 +107,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796087338" defer></script>
+<script src="/assets/js/site.js?v=1796140519" defer></script>
 
 
 
@@ -199,7 +196,20 @@
       
     
   </nav>
-  <noscript><style>.nav-toggle{display:none!important}#primary-navigation{display:flex!important}</style></noscript>
+  <noscript><style>
+    .nav-toggle { display: none !important; }
+    #primary-navigation { display: flex !important; }
+    @media (max-width: 700px) {
+      header:not([data-big]) { position: relative !important; }
+      header:not([data-big]) #primary-navigation {
+        position: static;
+        flex-flow: row wrap;
+        width: 100%;
+        max-height: none;
+        box-shadow: none;
+      }
+    }
+  </style></noscript>
 </header>
 
     <main id="main-content" tabindex="-1">
@@ -223,12 +233,12 @@
     <h1 id="团队成员">
 <i class="icon fa-solid fa-users" aria-hidden="true"></i>团队成员</h1>
 
-<p>实验室由刘正皓副教授牵头，于戈教授、谷峪教授共同指导，与清华大学 NLP 实验室、面壁智能的研究团队保持常态化合作。目前在读博士研究生 8 人、硕士研究生 24 人，已毕业的硕士与本科成员 12 人。</p>
+<p>实验室由刘正皓副教授牵头，于戈教授、谷峪教授共同指导，与清华大学 NLP 实验室、面壁智能的研究团队保持常态化合作。团队有博士研究生 9 人、硕士研究生 26 人（含待入学成员），已毕业的硕士与本科成员 12 人。</p>
 
 <h2 id="指导教师">指导教师</h2>
 
 <div class="faculty-card">
-  <img class="faculty-photo" src="/images/headshots/zhenghao_liu.webp" alt="刘正皓" width="200" height="200" loading="lazy" decoding="async">
+  <img class="faculty-photo" src="/images/thumbnails/headshots/zhenghao_liu-360.webp" alt="刘正皓" width="360" height="360" loading="lazy" decoding="async">
   <div class="faculty-body">
     <h3>
 <span class="faculty-name">刘正皓</span><span class="faculty-role">副教授 · 实验室负责人</span>
@@ -266,7 +276,7 @@
 
 <div class="portrait-wrapper">
   
-    <a href="https://nlp.csai.tsinghua.edu.cn/staff/sms/" class="portrait" data-style="" aria-label="孙茂松个人主页">
+    <a href="https://nlp.csai.tsinghua.edu.cn/staff/sms/" class="portrait" data-style="">
   
     <img src="/images/headshots/maosong_sun.webp" class="portrait-image" alt="孙茂松的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="341" height="341">
 
@@ -313,7 +323,7 @@
 
 <div class="portrait-wrapper">
   
-    <a href="http://faculty.neu.edu.cn/yuge/" class="portrait" data-style="" aria-label="于戈个人主页">
+    <a href="http://faculty.neu.edu.cn/yuge/" class="portrait" data-style="">
   
     <img src="/images/headshots/ge_yu.webp" class="portrait-image" alt="于戈的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="248" height="248">
 
@@ -360,7 +370,7 @@
 
 <div class="portrait-wrapper">
   
-    <a href="https://neugy123.github.io/" class="portrait" data-style="" aria-label="谷峪个人主页">
+    <a href="https://neugy123.github.io/" class="portrait" data-style="">
   
     <img src="/images/headshots/yu_gu.webp" class="portrait-image" alt="谷峪的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="333" height="333">
 
@@ -407,7 +417,7 @@
 
 <div class="portrait-wrapper">
   
-    <a href="https://nlp.csai.tsinghua.edu.cn/~lzy/" class="portrait" data-style="" aria-label="刘知远个人主页">
+    <a href="https://nlp.csai.tsinghua.edu.cn/~lzy/" class="portrait" data-style="">
   
     <img src="/images/headshots/zhiyuan_liu.webp" class="portrait-image" alt="刘知远的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="342" height="342">
 
@@ -454,7 +464,7 @@
 
 <div class="portrait-wrapper">
   
-    <a href="https://scholar.google.com/citations?user=B88nSvIAAAAJ" class="portrait" data-style="" aria-label="闫宇坤个人主页">
+    <a href="https://scholar.google.com/citations?user=B88nSvIAAAAJ" class="portrait" data-style="">
   
     <img src="/images/thumbnails/headshots/yukun_yan-360.webp" class="portrait-image" alt="闫宇坤的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="980" height="980" srcset="/images/thumbnails/headshots/yukun_yan-360.webp 360w" sizes="180px">
 
@@ -495,7 +505,7 @@
 
 <h2 id="博士研究生">博士研究生</h2>
 
-<div class="member-grid">
+<div class="member-grid" data-member-role="phd">
 
 
 
@@ -517,7 +527,7 @@
 
 <div class="portrait-wrapper">
   
-    <a href="https://yuqinglanok.github.io/" class="portrait" data-style="" aria-label="兰宇晴个人主页">
+    <a href="https://yuqinglanok.github.io/" class="portrait" data-style="">
   
     <img src="/images/thumbnails/headshots/yuqing_lan-360.webp" class="portrait-image" alt="兰宇晴的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="1200" height="1200" srcset="/images/thumbnails/headshots/yuqing_lan-360.webp 360w" sizes="180px">
 
@@ -552,7 +562,7 @@
 
 <div class="portrait-wrapper">
   
-    <a href="https://scholar.google.com/citations?user=Feo2PhwAAAAJ" class="portrait" data-style="" aria-label="李欣泽个人主页">
+    <a href="https://scholar.google.com/citations?user=Feo2PhwAAAAJ" class="portrait" data-style="">
   
     <img src="/images/thumbnails/headshots/xinze_li-360.webp" class="portrait-image" alt="李欣泽的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="970" height="956" srcset="/images/thumbnails/headshots/xinze_li-360.webp 360w" sizes="180px">
 
@@ -622,7 +632,7 @@
 
 <div class="portrait-wrapper">
   
-    <a href="https://passionate11.github.io/" class="portrait" data-style="" aria-label="黄鹏程个人主页">
+    <a href="https://passionate11.github.io/" class="portrait" data-style="">
   
     <img src="/images/thumbnails/headshots/pengcheng_huang-360.webp" class="portrait-image" alt="黄鹏程的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="960" height="960" srcset="/images/thumbnails/headshots/pengcheng_huang-360.webp 360w" sizes="180px">
 
@@ -657,7 +667,7 @@
 
 <div class="portrait-wrapper">
   
-    <a href="https://doradai28.github.io/" class="portrait" data-style="" aria-label="戴鑫个人主页">
+    <a href="https://doradai28.github.io/" class="portrait" data-style="">
   
     <img src="/images/thumbnails/headshots/xin_dai-360.webp" class="portrait-image" alt="戴鑫的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="726" height="726" srcset="/images/thumbnails/headshots/xin_dai-360.webp 360w" sizes="180px">
 
@@ -692,7 +702,7 @@
 
 <div class="portrait-wrapper">
   
-    <a href="https://scholar.google.com/citations?user=kAOXsKYAAAAJ" class="portrait" data-style="" aria-label="杨清个人主页">
+    <a href="https://scholar.google.com/citations?user=kAOXsKYAAAAJ" class="portrait" data-style="">
   
     <img src="/images/thumbnails/headshots/qing_yang-360.webp" class="portrait-image" alt="杨清的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="2497" height="2497" srcset="/images/thumbnails/headshots/qing_yang-360.webp 360w" sizes="180px">
 
@@ -786,12 +796,47 @@
 </div>
 
 
+  
+
+  
+
+
+
+
+
+
+<div class="portrait-wrapper">
+  
+    <div class="portrait" data-style="">
+  
+    <img src="/images/thumbnails/headshots/zichong-li-360.webp" class="portrait-image" alt="李子翀的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="479" height="479" srcset="/images/thumbnails/headshots/zichong-li-360.webp 360w" sizes="180px">
+
+    
+      <span class="portrait-name">
+        <!-- Zichong Li (李子翀) -->
+        李子翀
+      </span>
+    
+
+    
+    
+    
+    
+
+    
+
+  
+    </div>
+  
+</div>
+
+
 
 </div>
 
 <h2 id="硕士研究生">硕士研究生</h2>
 
-<div class="member-grid">
+<div class="member-grid" data-member-role="ms">
 
 
 
@@ -883,7 +928,7 @@
 
 <div class="portrait-wrapper">
   
-    <a href="https://xinhaidong.top" class="portrait" data-style="" aria-label="辛海东个人主页">
+    <a href="https://xinhaidong.top" class="portrait" data-style="">
   
     <img src="/images/thumbnails/headshots/haidong_xin-360.webp" class="portrait-image" alt="辛海东的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="642" height="642" srcset="/images/thumbnails/headshots/haidong_xin-360.webp 360w" sizes="180px">
 
@@ -918,7 +963,7 @@
 
 <div class="portrait-wrapper">
   
-    <a href="https://scholar.google.com/citations?user=EMU_PfMAAAAJ" class="portrait" data-style="" aria-label="季伊凡个人主页">
+    <a href="https://scholar.google.com/citations?user=EMU_PfMAAAAJ" class="portrait" data-style="">
   
     <img src="/images/headshots/yifan_ji.webp" class="portrait-image" alt="季伊凡的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="300" height="300">
 
@@ -953,7 +998,7 @@
 
 <div class="portrait-wrapper">
   
-    <a href="https://scholar.google.com/citations?user=oqpo72EAAAAJ" class="portrait" data-style="" aria-label="武卓阳个人主页">
+    <a href="https://scholar.google.com/citations?user=oqpo72EAAAAJ" class="portrait" data-style="">
   
     <img src="/images/thumbnails/headshots/zhuoyang_wu-360.webp" class="portrait-image" alt="武卓阳的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="912" height="912" srcset="/images/thumbnails/headshots/zhuoyang_wu-360.webp 360w" sizes="180px">
 
@@ -988,7 +1033,7 @@
 
 <div class="portrait-wrapper">
   
-    <a href="https://lifelsl.github.io/" class="portrait" data-style="" aria-label="刘书良个人主页">
+    <a href="https://lifelsl.github.io/" class="portrait" data-style="">
   
     <img src="/images/thumbnails/headshots/shuliang_liu-360.webp" class="portrait-image" alt="刘书良的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="368" height="368" srcset="/images/thumbnails/headshots/shuliang_liu-360.webp 360w" sizes="180px">
 
@@ -1128,7 +1173,7 @@
 
 <div class="portrait-wrapper">
   
-    <a href="https://scholar.google.com/citations?user=dZfkLg4AAAAJ" class="portrait" data-style="" aria-label="彭淳毅个人主页">
+    <a href="https://scholar.google.com/citations?user=dZfkLg4AAAAJ" class="portrait" data-style="">
   
     <img src="/images/thumbnails/headshots/chunyi_peng-360.webp" class="portrait-image" alt="彭淳毅的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="2607" height="2607" srcset="/images/thumbnails/headshots/chunyi_peng-360.webp 360w" sizes="180px">
 
@@ -1163,7 +1208,7 @@
 
 <div class="portrait-wrapper">
   
-    <a href="https://kfkcome.github.io/about.html" class="portrait" data-style="" aria-label="高星杰个人主页">
+    <a href="https://kfkcome.github.io/about.html" class="portrait" data-style="">
   
     <img src="/images/headshots/xingjie_gao.webp" class="portrait-image" alt="高星杰的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="249" height="249">
 
@@ -1198,7 +1243,7 @@
 
 <div class="portrait-wrapper">
   
-    <a href="https://scholar.google.com/citations?user=uiC5I4AAAAAJ" class="portrait" data-style="" aria-label="熊宇奇个人主页">
+    <a href="https://scholar.google.com/citations?user=uiC5I4AAAAAJ" class="portrait" data-style="">
   
     <img src="/images/thumbnails/headshots/yuqi_xiong-360.webp" class="portrait-image" alt="熊宇奇的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="2736" height="2736" srcset="/images/thumbnails/headshots/yuqi_xiong-360.webp 360w" sizes="180px">
 
@@ -1408,7 +1453,7 @@
 
 <div class="portrait-wrapper">
   
-    <a href="https://123thu.github.io/" class="portrait" data-style="" aria-label="李若畅个人主页">
+    <a href="https://123thu.github.io/" class="portrait" data-style="">
   
     <img src="/images/thumbnails/headshots/ruochang_li-360.webp" class="portrait-image" alt="李若畅的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="1182" height="1182" srcset="/images/thumbnails/headshots/ruochang_li-360.webp 360w" sizes="180px">
 
@@ -1443,7 +1488,7 @@
 
 <div class="portrait-wrapper">
   
-    <a href="https://0zero000zero0.github.io/dwzhang.github.io/" class="portrait" data-style="" aria-label="张丁文个人主页">
+    <a href="https://0zero000zero0.github.io/dwzhang.github.io/" class="portrait" data-style="">
   
     <img src="/images/thumbnails/headshots/dingwen_zhang-360.webp" class="portrait-image" alt="张丁文的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="896" height="896" srcset="/images/thumbnails/headshots/dingwen_zhang-360.webp 360w" sizes="180px">
 
@@ -1642,6 +1687,76 @@
 </div>
 
 
+  
+
+  
+
+
+
+
+
+
+<div class="portrait-wrapper">
+  
+    <div class="portrait" data-style="">
+  
+    <img src="/images/thumbnails/headshots/xinyao-zhang-360.webp" class="portrait-image" alt="张欣瑶的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="479" height="479" srcset="/images/thumbnails/headshots/xinyao-zhang-360.webp 360w" sizes="180px">
+
+    
+      <span class="portrait-name">
+        <!-- Xinyao Zhang (张欣瑶) -->
+        张欣瑶
+      </span>
+    
+
+    
+    
+    
+    
+
+    
+
+  
+    </div>
+  
+</div>
+
+
+  
+
+  
+
+
+
+
+
+
+<div class="portrait-wrapper">
+  
+    <div class="portrait" data-style="">
+  
+    <img src="/images/thumbnails/headshots/yuxuan-ren-360.webp" class="portrait-image" alt="任宇轩的头像" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="479" height="479" srcset="/images/thumbnails/headshots/yuxuan-ren-360.webp 360w" sizes="180px">
+
+    
+      <span class="portrait-name">
+        <!-- Yuxuan Ren (任宇轩) -->
+        任宇轩
+      </span>
+    
+
+    
+    
+    
+    
+
+    
+
+  
+    </div>
+  
+</div>
+
+
 
 </div>
 
@@ -1659,6 +1774,8 @@
     </tr>
   </thead>
   <tbody>
+    
+    
     
     <tr>
       <td><a href="https://scholar.google.com/citations?user=PGS_UbsAAAAJ">徐志鹏</a></td>
@@ -1680,6 +1797,8 @@
       <td>2023</td>
       <td>成都飞机工业集团</td>
     </tr>
+    
+    
     
     <tr>
       <td><a href="https://mssssss123.github.io/">梅　森</a></td>
@@ -1703,13 +1822,6 @@
     </tr>
     
     <tr>
-      <td><a href="https://zhanghan9797.github.io/">张　涵</a></td>
-      <td>硕士</td>
-      <td>2020</td>
-      <td>中国银行沈阳分行金融科技部</td>
-    </tr>
-    
-    <tr>
       <td><a href="https://10-oasis-01.github.io/">刘艺彬</a></td>
       <td>本科</td>
       <td>2022</td>
@@ -1723,11 +1835,22 @@
       <td>浙江大学，攻读硕士学位</td>
     </tr>
     
+    
+    
     <tr>
       <td>张馨艺</td>
       <td>本科</td>
       <td>2021</td>
       <td>上海交通大学，攻读博士学位</td>
+    </tr>
+    
+    
+    
+    <tr>
+      <td><a href="https://zhanghan9797.github.io/">张　涵</a></td>
+      <td>硕士</td>
+      <td>2020</td>
+      <td>中国银行沈阳分行金融科技部</td>
     </tr>
     
     <tr>
@@ -1737,12 +1860,15 @@
       <td>北京大学，攻读硕士学位</td>
     </tr>
     
+    
+    
     <tr>
       <td><a href="https://qc-ly.github.io/">吕原汇一</a></td>
       <td>本科</td>
       <td>2019</td>
       <td>香港科技大学，攻读博士学位</td>
     </tr>
+    
     
   </tbody>
 </table>

@@ -12,7 +12,7 @@
       wrapper.style.overflowX = "auto";
       wrapper.tabIndex = 0;
       wrapper.setAttribute("role", "region");
-      wrapper.setAttribute("aria-label", "可横向滚动的表格");
+      wrapper.setAttribute("aria-label", table.closest("[data-table-label]")?.dataset.tableLabel || "可横向滚动的表格");
 
       // undo css force-text-wrap
       table.style.overflowWrap = "normal";

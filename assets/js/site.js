@@ -240,8 +240,9 @@
       );
       heading.append(link);
 
-      // if first heading in the section, move id to parent section
-      if (heading.matches("section > :first-child")) {
+      // A heading that labels its section must keep its own ID.
+      const parentLabel = heading.parentElement.getAttribute("aria-labelledby");
+      if (heading.matches("section > :first-child") && parentLabel !== heading.id) {
         heading.parentElement.id = heading.id;
         heading.removeAttribute("id");
       }
@@ -366,7 +367,7 @@
       wrapper.style.overflowX = "auto";
       wrapper.tabIndex = 0;
       wrapper.setAttribute("role", "region");
-      wrapper.setAttribute("aria-label", "可横向滚动的表格");
+      wrapper.setAttribute("aria-label", table.closest("[data-table-label]")?.dataset.tableLabel || "可横向滚动的表格");
 
       // undo css force-text-wrap
       table.style.overflowWrap = "normal";
@@ -436,6 +437,29 @@
       if (image.complete && !image.naturalWidth) fallback(image);
     });
   });
+}
+
+
+{
+  const restorePaperSearch = () => {
+    const link = document.querySelector('[data-paper-return]');
+    if (!link || !document.referrer) return;
+
+    const source = new URL(document.referrer);
+    const target = new URL(link.href);
+    if (source.origin !== target.origin || source.pathname !== target.pathname) return;
+
+    const search = source.searchParams.get('search');
+    if (!search) return;
+    target.searchParams.set('search', search);
+    link.href = target.href;
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restorePaperSearch, { once: true });
+  } else {
+    restorePaperSearch();
+  }
 }
 
 

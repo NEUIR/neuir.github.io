@@ -92,11 +92,8 @@
   <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2?v=b0a8ad37ac45" as="font" type="font/woff2" crossorigin>
 
 
-<link rel="preload" href="/images/thumbnails/backgrounds/school-960.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
-<link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
-
-  <link href="/assets/css/site.css?v=1796087338" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796140519" rel="stylesheet">
 
   
 <script>
@@ -110,7 +107,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796087338" defer></script>
+<script src="/assets/js/site.js?v=1796140519" defer></script>
 
 
 
@@ -199,7 +196,20 @@
       
     
   </nav>
-  <noscript><style>.nav-toggle{display:none!important}#primary-navigation{display:flex!important}</style></noscript>
+  <noscript><style>
+    .nav-toggle { display: none !important; }
+    #primary-navigation { display: flex !important; }
+    @media (max-width: 700px) {
+      header:not([data-big]) { position: relative !important; }
+      header:not([data-big]) #primary-navigation {
+        position: static;
+        flex-flow: row wrap;
+        width: 100%;
+        max-height: none;
+        box-shadow: none;
+      }
+    }
+  </style></noscript>
 </header>
 
     <main id="main-content" tabindex="-1">
@@ -241,6 +251,7 @@
   <p class="paper-meta">
     <span>Proceedings of EMNLP (Findings)</span>
     <span>2021</span>
+    
     
     
     <span class="ccf-badge ccf-b">CCF-B</span>
@@ -295,7 +306,7 @@
     </a>
     
     
-    <a class="paper-action paper-action-ghost" href="/research/">← 返回论文列表</a>
+    <a class="paper-action paper-action-ghost" data-paper-return href="/research/">← 返回论文列表</a>
   </div>
 </article>
   </section>

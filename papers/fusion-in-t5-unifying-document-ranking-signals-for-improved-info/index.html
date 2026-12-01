@@ -44,23 +44,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 
-<title>Fusion-in-T5: Unifying Document Ranking Signals for Improved Information Retrieval | NEU-ModelBest数据智能联合实验室</title>
+<title>Fusion-in-T5: Unifying Variant Signals for Simple and Effective Document Ranking with Attention Fusion | NEU-ModelBest数据智能联合实验室</title>
 
 <link rel="icon" href="/images/favicon-32.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="canonical" href="https://neuir.github.io/papers/fusion-in-t5-unifying-document-ranking-signals-for-improved-info/">
 
-<meta name="title" content="Fusion-in-T5: Unifying Document Ranking Signals for Improved Information Retrieval | NEU-ModelBest数据智能联合实验室">
+<meta name="title" content="Fusion-in-T5: Unifying Variant Signals for Simple and Effective Document Ranking with Attention Fusion | NEU-ModelBest数据智能联合实验室">
 <meta name="description" content="NEU-ModelBest Data Intelligence Joint Lab. 提出 Fusion-in-T5，把多种文档排序信号统一进 T5 重排序模型，提升检索效果。">
 
-<meta property="og:title" content="Fusion-in-T5: Unifying Document Ranking Signals for Improved Information Retrieval | NEU-ModelBest数据智能联合实验室">
+<meta property="og:title" content="Fusion-in-T5: Unifying Variant Signals for Simple and Effective Document Ranking with Attention Fusion | NEU-ModelBest数据智能联合实验室">
 <meta property="og:site_name" content="NEU-ModelBest数据智能联合实验室">
 <meta property="og:description" content="NEU-ModelBest Data Intelligence Joint Lab. 提出 Fusion-in-T5，把多种文档排序信号统一进 T5 重排序模型，提升检索效果。">
 <meta property="og:url" content="https://neuir.github.io/papers/fusion-in-t5-unifying-document-ranking-signals-for-improved-info/">
 <meta property="og:image" content="https://neuir.github.io/images/school.webp">
 <meta property="og:locale" content="zh_CN">
 
-<meta name="twitter:title" content="Fusion-in-T5: Unifying Document Ranking Signals for Improved Information Retrieval | NEU-ModelBest数据智能联合实验室">
+<meta name="twitter:title" content="Fusion-in-T5: Unifying Variant Signals for Simple and Effective Document Ranking with Attention Fusion | NEU-ModelBest数据智能联合实验室">
 <meta name="twitter:description" content="NEU-ModelBest Data Intelligence Joint Lab. 提出 Fusion-in-T5，把多种文档排序信号统一进 T5 重排序模型，提升检索效果。">
 <meta name="twitter:url" content="https://neuir.github.io/papers/fusion-in-t5-unifying-document-ranking-signals-for-improved-info/">
 <meta name="twitter:card" content="summary_large_image">
@@ -76,9 +76,9 @@
     
       "@type": "WebSite",
     
-    "name": "Fusion-in-T5: Unifying Document Ranking Signals for Improved Information Retrieval | NEU-ModelBest数据智能联合实验室",
+    "name": "Fusion-in-T5: Unifying Variant Signals for Simple and Effective Document Ranking with Attention Fusion | NEU-ModelBest数据智能联合实验室",
     "description": "NEU-ModelBest Data Intelligence Joint Lab. 提出 Fusion-in-T5，把多种文档排序信号统一进 T5 重排序模型，提升检索效果。",
-    "headline": "Fusion-in-T5: Unifying Document Ranking Signals for Improved Information Retrieval | NEU-ModelBest数据智能联合实验室",
+    "headline": "Fusion-in-T5: Unifying Variant Signals for Simple and Effective Document Ranking with Attention Fusion | NEU-ModelBest数据智能联合实验室",
     "publisher": {
       "@type": "Organization",
       "logo": { "@type": "ImageObject", "url": "https://neuir.github.io/images/favicon-32.png" }
@@ -92,11 +92,8 @@
   <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2?v=b0a8ad37ac45" as="font" type="font/woff2" crossorigin>
 
 
-<link rel="preload" href="/images/thumbnails/backgrounds/school-960.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
-<link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
-
-  <link href="/assets/css/site.css?v=1796087338" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796140519" rel="stylesheet">
 
   
 <script>
@@ -110,7 +107,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796087338" defer></script>
+<script src="/assets/js/site.js?v=1796140519" defer></script>
 
 
 
@@ -199,7 +196,20 @@
       
     
   </nav>
-  <noscript><style>.nav-toggle{display:none!important}#primary-navigation{display:flex!important}</style></noscript>
+  <noscript><style>
+    .nav-toggle { display: none !important; }
+    #primary-navigation { display: flex !important; }
+    @media (max-width: 700px) {
+      header:not([data-big]) { position: relative !important; }
+      header:not([data-big]) #primary-navigation {
+        position: static;
+        flex-flow: row wrap;
+        width: 100%;
+        max-height: none;
+        box-shadow: none;
+      }
+    }
+  </style></noscript>
 </header>
 
     <main id="main-content" tabindex="-1">
@@ -227,20 +237,21 @@
     <a href="/research/">论文发表</a>
     <i class="icon fa-solid fa-angle-right" aria-hidden="true"></i>
   
-  <span aria-current="page">Fusion-in-T5: Unifying Document Ranking Signals for Improved Information Retrieval</span>
+  <span aria-current="page">Fusion-in-T5: Unifying Variant Signals for Simple and Effective Document Ranking with Attention Fusion</span>
 </nav>
 
 
 <article class="paper-page">
-  <h1 class="paper-title">Fusion-in-T5: Unifying Document Ranking Signals for Improved Information Retrieval</h1>
+  <h1 class="paper-title">Fusion-in-T5: Unifying Variant Signals for Simple and Effective Document Ranking with Attention Fusion</h1>
 
   <p class="paper-authors">
     Shi Yu, Chenghao Fan, Chenyan Xiong, David Jin, Zhiyuan Liu, Zhenghao Liu
   </p>
 
   <p class="paper-meta">
-    <span>Proceedings of COLING</span>
+    <span>Proceedings of LREC-COLING</span>
     <span>2024</span>
+    
     
     
     <span class="ccf-badge ccf-b">CCF-B</span>
@@ -295,7 +306,7 @@
     </a>
     
     
-    <a class="paper-action paper-action-ghost" href="/research/">← 返回论文列表</a>
+    <a class="paper-action paper-action-ghost" data-paper-return href="/research/">← 返回论文列表</a>
   </div>
 </article>
   </section>

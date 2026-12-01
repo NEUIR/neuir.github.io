@@ -92,11 +92,8 @@
   <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2?v=b0a8ad37ac45" as="font" type="font/woff2" crossorigin>
 
 
-<link rel="preload" href="/images/thumbnails/backgrounds/school-960.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
-<link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
-
-  <link href="/assets/css/site.css?v=1796087338" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796140519" rel="stylesheet">
 
   
 <script>
@@ -110,7 +107,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796087338" defer></script>
+<script src="/assets/js/site.js?v=1796140519" defer></script>
 
 
 
@@ -199,7 +196,20 @@
       
     
   </nav>
-  <noscript><style>.nav-toggle{display:none!important}#primary-navigation{display:flex!important}</style></noscript>
+  <noscript><style>
+    .nav-toggle { display: none !important; }
+    #primary-navigation { display: flex !important; }
+    @media (max-width: 700px) {
+      header:not([data-big]) { position: relative !important; }
+      header:not([data-big]) #primary-navigation {
+        position: static;
+        flex-flow: row wrap;
+        width: 100%;
+        max-height: none;
+        box-shadow: none;
+      }
+    }
+  </style></noscript>
 </header>
 
     <main id="main-content" tabindex="-1">
@@ -223,7 +233,7 @@
     <h1 id="承研项目">
 <i class="icon fa-solid fa-box" aria-hidden="true"></i>承研项目</h1>
 
-<p>实验室现主持国家自然科学基金面上项目、青年项目以及国防重点课题、中国科协青年人才托举工程、中国博士后科学基金等国家级项目 5 项，辽宁省自然科学基金等省部级与校内项目 2 项，阿里巴巴、面壁智能、智源、沈阳自动化研究所等校企与院所合作项目 7 项，并获批中组部专项研究生招生计划。研究方向覆盖检索增强智能体、多模态文档理解、低比特模型架构与企业数字员工等。</p>
+<p>实验室历年承担国家自然科学基金面上项目、青年项目以及国防重点课题、中国科协青年人才托举工程、中国博士后科学基金等国家级项目 5 项，辽宁省自然科学基金等省部级与校内项目 2 项，阿里巴巴、面壁智能、智源、沈阳自动化研究所等校企与院所合作项目 7 项，并获批中组部专项研究生招生计划。研究方向覆盖检索增强智能体、多模态文档理解、低比特模型架构与企业数字员工等。</p>
 
 <div class="lab-projects lab-funding">
 

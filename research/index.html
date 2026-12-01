@@ -92,11 +92,8 @@
   <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2?v=b0a8ad37ac45" as="font" type="font/woff2" crossorigin>
 
 
-<link rel="preload" href="/images/thumbnails/backgrounds/school-960.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
-<link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
-
-  <link href="/assets/css/site.css?v=1796087338" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796140519" rel="stylesheet">
 
   
 <script>
@@ -112,9 +109,9 @@
 
 <script src="/assets/vendor/mark.min.js?v=21d62e1053f7" defer></script>
 
-<script src="/assets/js/site.js?v=1796087338" defer></script>
+<script src="/assets/js/site.js?v=1796140519" defer></script>
 
-<script src="/assets/js/search.js?v=1796087338" defer></script>
+<script src="/assets/js/search.js?v=1796140519" defer></script>
 
 
 
@@ -203,7 +200,20 @@
       
     
   </nav>
-  <noscript><style>.nav-toggle{display:none!important}#primary-navigation{display:flex!important}</style></noscript>
+  <noscript><style>
+    .nav-toggle { display: none !important; }
+    #primary-navigation { display: flex !important; }
+    @media (max-width: 700px) {
+      header:not([data-big]) { position: relative !important; }
+      header:not([data-big]) #primary-navigation {
+        position: static;
+        flex-flow: row wrap;
+        width: 100%;
+        max-height: none;
+        box-shadow: none;
+      }
+    }
+  </style></noscript>
 </header>
 
     <main id="main-content" tabindex="-1">
@@ -227,20 +237,20 @@
     <h1 id="论文发表">
 <i class="icon fa-solid fa-microscope" aria-hidden="true"></i>论文发表</h1>
 
-<p>实验室围绕语义相关性建模、视觉语义增强的文档理解、内外源知识协同的检索增强生成三个方向持续产出研究成果。2017 年以来累计发表论文 102 篇，其中 CCF-A 类 57 篇，覆盖 ACL、EMNLP、NAACL、NeurIPS、ICML、ICLR、AAAI、SIGIR、KDD、WWW、ACM MM 等自然语言处理、信息检索与机器学习领域的重要会议。每篇论文都配有中文导读，点击「查看导读」可以看到研究背景、方法与实验结果。</p>
+<p>实验室围绕语义相关性建模、视觉语义增强的文档理解、内外源知识协同的检索增强生成三个方向持续产出研究成果。2017 年以来累计发表论文 98 篇，其中 CCF-A 类 55 篇，覆盖 ACL、EMNLP、NAACL、NeurIPS、ICML、ICLR、AAAI、SIGIR、KDD、WWW、ACM MM 等自然语言处理、信息检索与机器学习领域的重要会议。列表也收录已录用论文、预印本和技术报告，并标明对应状态。</p>
 
 <div class="pub-stats">
   <div>
-<b>102</b><span>篇论文</span>
+<b>98</b><span>篇已发表论文</span>
 </div>
   <div>
-<b>57</b><span>篇 CCF-A</span>
+<b>55</b><span>篇已发表 CCF-A</span>
 </div>
   <div>
 <b>6</b><span>篇期刊论文</span>
 </div>
   <div>
-<b>2017–2027</b><span>覆盖年份</span>
+<b>102</b><span>条收录成果</span>
 </div>
 </div>
 
@@ -272,6 +282,7 @@
 
 
 
+
 <div class="citation-container">
   <div class="citation" data-search-category="会议 会议论文 conference" data-search-aliases='{"彭淳毅":"Chunyi Peng","熊宇奇":"Yuqi Xiong","刘正皓":"Zhenghao Liu","孙茂松":"Maosong Sun"}' data-search-keywords="">
     
@@ -299,7 +310,10 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of KDD (Datasets and Benchmarks Track)</span>
          · 
-        <span class="citation-date">2027</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2027</span>
+        
+           · <span>已录用</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -323,6 +337,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -355,7 +370,10 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of KDD (Datasets and Benchmarks Track)</span>
          · 
-        <span class="citation-date">2027</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2027</span>
+        
+           · <span>已录用</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -393,6 +411,7 @@
 
 
 
+
 <div class="citation-container">
   <div class="citation" data-search-category="会议 会议论文 conference" data-search-aliases='{"刘正皓":"Zhenghao Liu"}' data-search-keywords="">
     
@@ -420,7 +439,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of AAAI</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -444,6 +464,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -476,7 +497,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of AAAI</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -500,6 +522,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -532,7 +555,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ICML</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -556,6 +580,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -588,7 +613,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ICML</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -612,6 +638,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -644,7 +671,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACM MM</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -673,12 +701,13 @@
 
 
 
+
 <div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference" data-search-aliases='{"彭淳毅":"Chunyi Peng","闫宇坤":"Yukun Yan","刘正皓":"Zhenghao Liu","刘知远":"Zhiyuan Liu","孙茂松":"Maosong Sun"}' data-search-keywords="">
+  <div class="citation" data-search-category="会议 会议论文 conference" data-search-aliases='{"彭淳毅":"Chunyi Peng","闫宇坤":"Yukun Yan","刘正皓":"Zhenghao Liu","孙茂松":"Maosong Sun"}' data-search-keywords="">
     
     
     <div class="citation-image" data-lightbox="/images/projects/visrag2.webp" role="button" tabindex="0" aria-label="点击放大图片">
-      <img src="/images/thumbnails/projects/visrag2-320.webp" alt="VisRAG 2.0: Evidence-Guided Multi-Image Reasoning in Visual Retrieval-Augmented Generation" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="1200" height="750" srcset="/images/thumbnails/projects/visrag2-320.webp 320w, /images/thumbnails/projects/visrag2-480.webp 480w, /images/thumbnails/projects/visrag2-640.webp 640w, /images/thumbnails/projects/visrag2-960.webp 960w" sizes="(max-width: 880px) min(calc(100vw - 120px), 224.0px), 168px">
+      <img src="/images/thumbnails/projects/visrag2-320.webp" alt="VisRAG2.0: Mitigating Visual Hallucinations via Evidence-Guided Multi-Image Reasoning in Visual Retrieval-Augmented Generation" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="1200" height="750" srcset="/images/thumbnails/projects/visrag2-320.webp 320w, /images/thumbnails/projects/visrag2-480.webp 480w, /images/thumbnails/projects/visrag2-640.webp 640w, /images/thumbnails/projects/visrag2-960.webp 960w" sizes="(max-width: 880px) min(calc(100vw - 120px), 224.0px), 168px">
     </div>
     
 
@@ -688,19 +717,20 @@
 
       
         <a href="/papers/visrag-2-0-evidence-guided-multi-image-reasoning-in-visual-retri/" class="citation-title">
-          VisRAG 2.0: Evidence-Guided Multi-Image Reasoning in Visual Retrieval-Augmented Generation
+          VisRAG2.0: Mitigating Visual Hallucinations via Evidence-Guided Multi-Image Reasoning in Visual Retrieval-Augmented Generation
         </a>
       
 
       <div class="citation-authors" tabindex="0">
-        Yubo Sun, Chunyi Peng, Yukun Yan, Shi Yu, Zhenghao Liu, Chi Chen, Zhiyuan Liu, Maosong Sun
+        Yubo Sun, Chunyi Peng, Yukun Yan, Shi Yu, Zhenghao Liu, Sen Mei, Chi Chen, Maosong Sun
 
       </div>
 
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACM MM</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -724,6 +754,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -756,7 +787,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of KDD</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -780,6 +812,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -812,7 +845,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of SIGIR</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -836,6 +870,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -868,7 +903,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of SIGIR</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -892,6 +928,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -924,7 +961,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -948,6 +986,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -980,7 +1019,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -1004,6 +1044,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -1036,7 +1077,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -1060,6 +1102,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -1092,7 +1135,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL (Findings)</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -1116,6 +1160,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -1148,7 +1193,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL (Findings)</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -1172,6 +1218,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -1204,7 +1251,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL (Findings)</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -1228,6 +1276,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -1260,7 +1309,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL (Findings)</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -1284,6 +1334,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -1316,7 +1367,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -1340,6 +1392,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -1372,7 +1425,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -1396,6 +1450,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -1428,7 +1483,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL (Findings)</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -1452,6 +1508,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -1484,7 +1541,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -1508,6 +1566,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -1540,7 +1599,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL (Findings)</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -1564,6 +1624,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -1596,7 +1657,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -1620,6 +1682,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -1652,7 +1715,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of DASFAA</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -1676,6 +1740,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -1708,7 +1773,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ICASSP</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -1732,6 +1798,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -1764,7 +1831,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ICASSP</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -1788,6 +1856,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -1820,7 +1889,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of EMNLP (Findings)</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -1844,6 +1914,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -1876,7 +1947,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of EMNLP (Findings)</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -1900,6 +1972,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -1932,7 +2005,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of EMNLP (Findings)</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -1956,6 +2030,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -1988,7 +2063,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of EMNLP</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -2012,6 +2088,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -2044,7 +2121,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of EMNLP</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -2068,6 +2146,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -2100,7 +2179,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of EMNLP</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -2129,8 +2209,9 @@
 
 
 
+
 <div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference" data-search-aliases='{"高星杰":"Xingjie Gao","黄鹏程":"Pengcheng Huang","刘正皓":"Zhenghao Liu","闫宇坤":"Yukun Yan","于戈":"Ge Yu","谷峪":"Yu Gu"}' data-search-keywords="">
+  <div class="citation" data-search-category="会议 会议论文 conference" data-search-aliases='{"高星杰":"Xingjie Gao","黄鹏程":"Pengcheng Huang","刘正皓":"Zhenghao Liu","闫宇坤":"Yukun Yan","于戈":"Ge Yu","谷峪":"Yu Gu"}' data-search-keywords="ToolMaster">
     
     
     <div class="citation-image" data-lightbox="/images/projects/teaching-llms-to-learn-tool-trialing-and-execution-through-envir.webp" role="button" tabindex="0" aria-label="点击放大图片">
@@ -2156,7 +2237,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of NLPCC</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-c">CCF-C</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-c">CCF-C</span>
 </div>
 
       
@@ -2185,12 +2267,13 @@
 
 
 
+
 <div class="citation-container">
   <div class="citation" data-search-category="会议 会议论文 conference" data-search-aliases='{"杨清":"Qing Yang","刘正皓":"Zhenghao Liu","黄鹏程":"Pengcheng Huang"}' data-search-keywords="">
     
     
     <div class="citation-image" data-lightbox="/images/projects/rlaif_spa.webp" role="button" tabindex="0" aria-label="点击放大图片">
-      <img src="/images/thumbnails/projects/rlaif_spa-320.webp" alt="RLAIF-SPA: Optimizing LLM-based Emotional Speech Synthesis via RLAIF" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="1200" height="750" srcset="/images/thumbnails/projects/rlaif_spa-320.webp 320w, /images/thumbnails/projects/rlaif_spa-480.webp 480w, /images/thumbnails/projects/rlaif_spa-640.webp 640w, /images/thumbnails/projects/rlaif_spa-960.webp 960w" sizes="(max-width: 880px) min(calc(100vw - 120px), 224.0px), 168px">
+      <img src="/images/thumbnails/projects/rlaif_spa-320.webp" alt="RLAIF-SPA: Structured AI Feedback for Semantic-Prosodic Alignment in Speech Synthesis" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="1200" height="750" srcset="/images/thumbnails/projects/rlaif_spa-320.webp 320w, /images/thumbnails/projects/rlaif_spa-480.webp 480w, /images/thumbnails/projects/rlaif_spa-640.webp 640w, /images/thumbnails/projects/rlaif_spa-960.webp 960w" sizes="(max-width: 880px) min(calc(100vw - 120px), 224.0px), 168px">
     </div>
     
 
@@ -2200,19 +2283,20 @@
 
       
         <a href="/papers/rlaif-spa-optimizing-llm-based-emotional-speech-synthesis-via-rl/" class="citation-title">
-          RLAIF-SPA: Optimizing LLM-based Emotional Speech Synthesis via RLAIF
+          RLAIF-SPA: Structured AI Feedback for Semantic-Prosodic Alignment in Speech Synthesis
         </a>
       
 
       <div class="citation-authors" tabindex="0">
-        Qing Yang, Zhenghao Liu, Junxin Wang, Yangfan Du, Pengcheng Huang, Tong Xiao
+        Qing Yang, Zhenghao Liu, Yangfan Du, Pengcheng Huang, Tong Xiao
 
       </div>
 
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of IJCNN</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-c">CCF-C</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-c">CCF-C</span>
 </div>
 
       
@@ -2236,6 +2320,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -2269,7 +2354,7 @@
         <span class="citation-publisher">Proceedings of EACL (Findings)</span>
          · 
         <span class="citation-date">2026</span>
-</div>
+        </div>
 
       
       
@@ -2292,6 +2377,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -2325,7 +2411,7 @@
         <span class="citation-publisher">Journal of AI Open</span>
          · 
         <span class="citation-date">2026</span>
-</div>
+        </div>
 
       
       
@@ -2362,6 +2448,7 @@
 
 
 
+
 <div class="citation-container">
   <div class="citation" data-search-category="会议 会议论文 conference" data-search-aliases='{"刘正皓":"Zhenghao Liu","刘知远":"Zhiyuan Liu","孙茂松":"Maosong Sun"}' data-search-keywords="">
     
@@ -2389,7 +2476,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of NeurIPS</span>
          · 
-        <span class="citation-date">2025</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2025</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -2413,6 +2501,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -2445,7 +2534,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of NeurIPS</span>
          · 
-        <span class="citation-date">2025</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2025</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -2469,6 +2559,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -2501,7 +2592,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACM MM</span>
          · 
-        <span class="citation-date">2025</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2025</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -2525,6 +2617,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -2557,7 +2650,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ICLR</span>
          · 
-        <span class="citation-date">2025</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2025</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -2581,6 +2675,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -2613,7 +2708,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ICLR</span>
          · 
-        <span class="citation-date">2025</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2025</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -2637,6 +2733,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -2669,7 +2766,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ICLR</span>
          · 
-        <span class="citation-date">2025</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2025</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -2693,6 +2791,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -2725,7 +2824,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of SIGIR</span>
          · 
-        <span class="citation-date">2025</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2025</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -2749,6 +2849,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -2781,7 +2882,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL</span>
          · 
-        <span class="citation-date">2025</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2025</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -2805,6 +2907,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -2837,7 +2940,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL (Findings)</span>
          · 
-        <span class="citation-date">2025</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2025</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -2861,6 +2965,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -2893,7 +2998,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL</span>
          · 
-        <span class="citation-date">2025</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2025</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -2917,6 +3023,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -2949,7 +3056,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ECML-PKDD</span>
          · 
-        <span class="citation-date">2025</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2025</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -2973,6 +3081,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -3005,7 +3114,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of NAACL (Findings)</span>
          · 
-        <span class="citation-date">2025</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2025</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -3029,6 +3139,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -3061,7 +3172,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of EMNLP (Findings)</span>
          · 
-        <span class="citation-date">2025</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2025</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -3085,6 +3197,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -3117,7 +3230,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of EMNLP (Findings)</span>
          · 
-        <span class="citation-date">2025</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2025</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -3141,6 +3255,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -3173,7 +3288,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of EMNLP (Findings)</span>
          · 
-        <span class="citation-date">2025</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2025</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -3197,6 +3313,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -3229,7 +3346,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of EMNLP (Findings)</span>
          · 
-        <span class="citation-date">2025</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2025</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -3253,6 +3371,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -3285,7 +3404,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of EMNLP (Findings)</span>
          · 
-        <span class="citation-date">2025</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2025</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -3309,6 +3429,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -3341,7 +3462,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of EMNLP</span>
          · 
-        <span class="citation-date">2025</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2025</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -3365,6 +3487,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -3397,7 +3520,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ADMA</span>
          · 
-        <span class="citation-date">2025</span><span class="ccf-badge ccf-c">CCF-C</span>
+        <span class="citation-date">2025</span>
+        <span class="ccf-badge ccf-c">CCF-C</span>
 </div>
 
       
@@ -3421,6 +3545,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -3454,7 +3579,7 @@
         <span class="citation-publisher">Proceedings of BEA</span>
          · 
         <span class="citation-date">2025</span>
-</div>
+        </div>
 
       
       
@@ -3477,6 +3602,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -3510,7 +3636,7 @@
         <span class="citation-publisher">Proceedings of SIGIR-AP</span>
          · 
         <span class="citation-date">2025</span>
-</div>
+        </div>
 
       
       
@@ -3547,6 +3673,7 @@
 
 
 
+
 <div class="citation-container">
   <div class="citation" data-search-category="期刊 期刊论文 journal" data-search-aliases='{"李欣泽":"Xinze Li","刘正皓":"Zhenghao Liu","闫宇坤":"Yukun Yan","谷峪":"Yu Gu","于戈":"Ge Yu"}' data-search-keywords="">
     
@@ -3574,7 +3701,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Journal of ACM Transactions on Information Systems (TOIS)</span>
          · 
-        <span class="citation-date">2024</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2024</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -3598,6 +3726,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -3630,7 +3759,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Journal of IEEE Transactions on Knowledge and Data Engineering (TKDE)</span>
          · 
-        <span class="citation-date">2024</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2024</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -3654,6 +3784,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -3686,7 +3817,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ICDE</span>
          · 
-        <span class="citation-date">2024</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2024</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -3710,6 +3842,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -3742,7 +3875,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of WWW</span>
          · 
-        <span class="citation-date">2024</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2024</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -3766,6 +3900,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -3798,7 +3933,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL (Findings)</span>
          · 
-        <span class="citation-date">2024</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2024</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -3822,6 +3958,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -3854,7 +3991,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL (Findings)</span>
          · 
-        <span class="citation-date">2024</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2024</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -3878,6 +4016,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -3910,7 +4049,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL</span>
          · 
-        <span class="citation-date">2024</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2024</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -3934,6 +4074,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -3966,7 +4107,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL</span>
          · 
-        <span class="citation-date">2024</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2024</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -3990,6 +4132,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -4022,7 +4165,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL</span>
          · 
-        <span class="citation-date">2024</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2024</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -4046,6 +4190,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -4078,7 +4223,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of COLING</span>
          · 
-        <span class="citation-date">2024</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2024</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -4107,12 +4253,13 @@
 
 
 
+
 <div class="citation-container">
   <div class="citation" data-search-category="会议 会议论文 conference" data-search-aliases='{"刘知远":"Zhiyuan Liu","刘正皓":"Zhenghao Liu"}' data-search-keywords="">
     
     
     <div class="citation-image" data-lightbox="/images/projects/fit5.webp" role="button" tabindex="0" aria-label="点击放大图片">
-      <img src="/images/thumbnails/projects/fit5-320.webp" alt="Fusion-in-T5: Unifying Document Ranking Signals for Improved Information Retrieval" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="1200" height="750" srcset="/images/thumbnails/projects/fit5-320.webp 320w, /images/thumbnails/projects/fit5-480.webp 480w, /images/thumbnails/projects/fit5-640.webp 640w, /images/thumbnails/projects/fit5-960.webp 960w" sizes="(max-width: 880px) min(calc(100vw - 120px), 224.0px), 168px">
+      <img src="/images/thumbnails/projects/fit5-320.webp" alt="Fusion-in-T5: Unifying Variant Signals for Simple and Effective Document Ranking with Attention Fusion" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="1200" height="750" srcset="/images/thumbnails/projects/fit5-320.webp 320w, /images/thumbnails/projects/fit5-480.webp 480w, /images/thumbnails/projects/fit5-640.webp 640w, /images/thumbnails/projects/fit5-960.webp 960w" sizes="(max-width: 880px) min(calc(100vw - 120px), 224.0px), 168px">
     </div>
     
 
@@ -4122,7 +4269,7 @@
 
       
         <a href="/papers/fusion-in-t5-unifying-document-ranking-signals-for-improved-info/" class="citation-title">
-          Fusion-in-T5: Unifying Document Ranking Signals for Improved Information Retrieval
+          Fusion-in-T5: Unifying Variant Signals for Simple and Effective Document Ranking with Attention Fusion
         </a>
       
 
@@ -4132,9 +4279,10 @@
       </div>
 
       <div class="citation-details">
-        <span class="citation-publisher">Proceedings of COLING</span>
+        <span class="citation-publisher">Proceedings of LREC-COLING</span>
          · 
-        <span class="citation-date">2024</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2024</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -4158,6 +4306,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -4190,7 +4339,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of NAACL</span>
          · 
-        <span class="citation-date">2024</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2024</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -4214,6 +4364,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -4246,7 +4397,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of EMNLP</span>
          · 
-        <span class="citation-date">2024</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2024</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -4270,6 +4422,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -4302,7 +4455,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Journal of IEEE Transactions on Big Data (TBD)</span>
          · 
-        <span class="citation-date">2024</span><span class="ccf-badge ccf-c">CCF-C</span>
+        <span class="citation-date">2024</span>
+        <span class="ccf-badge ccf-c">CCF-C</span>
 </div>
 
       
@@ -4326,6 +4480,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -4358,7 +4513,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Journal of IEEE Transactions on Big Data (TBD)</span>
          · 
-        <span class="citation-date">2024</span><span class="ccf-badge ccf-c">CCF-C</span>
+        <span class="citation-date">2024</span>
+        <span class="ccf-badge ccf-c">CCF-C</span>
 </div>
 
       
@@ -4382,6 +4538,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -4415,7 +4572,7 @@
         <span class="citation-publisher">Proceedings of CCL</span>
          · 
         <span class="citation-date">2024</span>
-</div>
+        </div>
 
       
       
@@ -4438,6 +4595,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -4471,7 +4629,7 @@
         <span class="citation-publisher">Proceedings of CCIR</span>
          · 
         <span class="citation-date">2024</span>
-</div>
+        </div>
 
       
       
@@ -4508,6 +4666,7 @@
 
 
 
+
 <div class="citation-container">
   <div class="citation" data-search-category="会议 会议论文 conference" data-search-aliases='{"刘正皓":"Zhenghao Liu","刘知远":"Zhiyuan Liu","于戈":"Ge Yu"}' data-search-keywords="">
     
@@ -4535,7 +4694,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ICLR</span>
          · 
-        <span class="citation-date">2023</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2023</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -4559,6 +4719,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -4591,7 +4752,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of SIGIR</span>
          · 
-        <span class="citation-date">2023</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2023</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -4615,6 +4777,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -4647,7 +4810,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL (Findings)</span>
          · 
-        <span class="citation-date">2023</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2023</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -4671,6 +4835,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -4703,7 +4868,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL</span>
          · 
-        <span class="citation-date">2023</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2023</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -4727,6 +4893,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -4759,7 +4926,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of CIKM</span>
          · 
-        <span class="citation-date">2023</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2023</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -4783,6 +4951,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -4816,7 +4985,7 @@
         <span class="citation-publisher">Proceedings of CCL</span>
          · 
         <span class="citation-date">2023</span>
-</div>
+        </div>
 
       
       
@@ -4853,6 +5022,7 @@
 
 
 
+
 <div class="citation-container">
   <div class="citation" data-search-category="会议 会议论文 conference" data-search-aliases='{"刘正皓":"Zhenghao Liu","刘知远":"Zhiyuan Liu","于戈":"Ge Yu"}' data-search-keywords="">
     
@@ -4880,7 +5050,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of SIGIR</span>
          · 
-        <span class="citation-date">2022</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2022</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -4904,6 +5075,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -4936,7 +5108,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of EMNLP</span>
          · 
-        <span class="citation-date">2022</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2022</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -4974,6 +5147,7 @@
 
 
 
+
 <div class="citation-container">
   <div class="citation" data-search-category="会议 会议论文 conference" data-search-aliases='{"刘正皓":"Zhenghao Liu","刘知远":"Zhiyuan Liu","孙茂松":"Maosong Sun"}' data-search-keywords="">
     
@@ -5001,7 +5175,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of SIGIR</span>
          · 
-        <span class="citation-date">2021</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2021</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -5025,6 +5200,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -5057,7 +5233,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of SIGIR</span>
          · 
-        <span class="citation-date">2021</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2021</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -5081,6 +5258,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -5113,7 +5291,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL-IJCNLP</span>
          · 
-        <span class="citation-date">2021</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2021</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -5137,6 +5316,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -5169,7 +5349,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of NAACL</span>
          · 
-        <span class="citation-date">2021</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2021</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -5193,6 +5374,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -5225,7 +5407,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of EMNLP (Findings)</span>
          · 
-        <span class="citation-date">2021</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2021</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -5249,6 +5432,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -5281,7 +5465,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of NLPCC</span>
          · 
-        <span class="citation-date">2021</span><span class="ccf-badge ccf-c">CCF-C</span>
+        <span class="citation-date">2021</span>
+        <span class="ccf-badge ccf-c">CCF-C</span>
 </div>
 
       
@@ -5305,6 +5490,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -5338,7 +5524,7 @@
         <span class="citation-publisher">Proceedings of ICTIR</span>
          · 
         <span class="citation-date">2021</span>
-</div>
+        </div>
 
       
       
@@ -5375,6 +5561,7 @@
 
 
 
+
 <div class="citation-container">
   <div class="citation" data-search-category="会议 会议论文 conference" data-search-aliases='{"刘正皓":"Zhenghao Liu","孙茂松":"Maosong Sun"}' data-search-keywords="">
     
@@ -5402,7 +5589,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of IJCAI</span>
          · 
-        <span class="citation-date">2020</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2020</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -5426,6 +5614,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -5458,7 +5647,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of WWW</span>
          · 
-        <span class="citation-date">2020</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2020</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -5482,6 +5672,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -5514,7 +5705,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL</span>
          · 
-        <span class="citation-date">2020</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2020</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -5538,6 +5730,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -5570,7 +5763,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL</span>
          · 
-        <span class="citation-date">2020</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2020</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -5594,6 +5788,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -5626,7 +5821,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of EMNLP (Findings)</span>
          · 
-        <span class="citation-date">2020</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2020</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -5650,6 +5846,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -5682,7 +5879,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of EMNLP</span>
          · 
-        <span class="citation-date">2020</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2020</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       
@@ -5711,8 +5909,9 @@
 
 
 
+
 <div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference" data-search-aliases='{"刘正皓":"Zhenghao Liu","刘知远":"Zhiyuan Liu"}' data-search-keywords="">
+  <div class="citation" data-search-category="技术报告 technical report" data-search-aliases='{"刘正皓":"Zhenghao Liu","刘知远":"Zhiyuan Liu"}' data-search-keywords="">
     
     
     <div class="citation-image" data-lightbox="/images/projects/cmt_trec_covid.webp" role="button" tabindex="0" aria-label="点击放大图片">
@@ -5739,7 +5938,9 @@
         <span class="citation-publisher">TREC 2020 (TREC-COVID)</span>
          · 
         <span class="citation-date">2020</span>
-</div>
+        
+           · <span>技术报告</span>
+        </div>
 
       
       
@@ -5776,6 +5977,7 @@
 
 
 
+
 <div class="citation-container">
   <div class="citation" data-search-category="会议 会议论文 conference" data-search-aliases='{"刘正皓":"Zhenghao Liu","刘知远":"Zhiyuan Liu","孙茂松":"Maosong Sun"}' data-search-keywords="">
     
@@ -5803,7 +6005,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL</span>
          · 
-        <span class="citation-date">2019</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2019</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -5832,8 +6035,9 @@
 
 
 
+
 <div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference" data-search-aliases='{"刘正皓":"Zhenghao Liu","刘知远":"Zhiyuan Liu"}' data-search-keywords="">
+  <div class="citation" data-search-category="预印本 preprint" data-search-aliases='{"刘正皓":"Zhenghao Liu","刘知远":"Zhiyuan Liu"}' data-search-keywords="">
     
     
     <div class="citation-image" data-lightbox="/images/projects/bert_ranking.webp" role="button" tabindex="0" aria-label="点击放大图片">
@@ -5857,10 +6061,12 @@
       </div>
 
       <div class="citation-details">
-        <span class="citation-publisher">arXiv (preprint)</span>
+        <span class="citation-publisher">arXiv</span>
          · 
         <span class="citation-date">2019</span>
-</div>
+        
+           · <span>预印本</span>
+        </div>
 
       
       
@@ -5883,6 +6089,7 @@
     </div>
   </div>
 </div>
+
 
 
 
@@ -5916,7 +6123,7 @@
         <span class="citation-publisher">Proceedings of CCL</span>
          · 
         <span class="citation-date">2019</span>
-</div>
+        </div>
 
       
       
@@ -5953,6 +6160,7 @@
 
 
 
+
 <div class="citation-container">
   <div class="citation" data-search-category="会议 会议论文 conference" data-search-aliases='{"刘正皓":"Zhenghao Liu","孙茂松":"Maosong Sun","刘知远":"Zhiyuan Liu"}' data-search-keywords="">
     
@@ -5980,7 +6188,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACL</span>
          · 
-        <span class="citation-date">2018</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2018</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
@@ -6018,6 +6227,7 @@
 
 
 
+
 <div class="citation-container">
   <div class="citation" data-search-category="期刊 期刊论文 journal" data-search-aliases='{"孙茂松":"Maosong Sun","刘正皓":"Zhenghao Liu"}' data-search-keywords="">
     
@@ -6045,7 +6255,8 @@
       <div class="citation-details">
         <span class="citation-publisher">Journal of Computer Science and Technology (JCST)</span>
          · 
-        <span class="citation-date">2017</span><span class="ccf-badge ccf-b">CCF-B</span>
+        <span class="citation-date">2017</span>
+        <span class="ccf-badge ccf-b">CCF-B</span>
 </div>
 
       

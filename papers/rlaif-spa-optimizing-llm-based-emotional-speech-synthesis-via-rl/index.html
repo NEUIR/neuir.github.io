@@ -44,23 +44,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 
-<title>RLAIF-SPA: Optimizing LLM-based Emotional Speech Synthesis via RLAIF | NEU-ModelBest数据智能联合实验室</title>
+<title>RLAIF-SPA: Structured AI Feedback for Semantic-Prosodic Alignment in Speech Synthesis | NEU-ModelBest数据智能联合实验室</title>
 
 <link rel="icon" href="/images/favicon-32.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="canonical" href="https://neuir.github.io/papers/rlaif-spa-optimizing-llm-based-emotional-speech-synthesis-via-rl/">
 
-<meta name="title" content="RLAIF-SPA: Optimizing LLM-based Emotional Speech Synthesis via RLAIF | NEU-ModelBest数据智能联合实验室">
+<meta name="title" content="RLAIF-SPA: Structured AI Feedback for Semantic-Prosodic Alignment in Speech Synthesis | NEU-ModelBest数据智能联合实验室">
 <meta name="description" content="NEU-ModelBest Data Intelligence Joint Lab. 用 RLAIF 直接以情感表达与感知自然度为优化目标，替代昂贵的情感标注与间接代理指标，让合成语音不只是“听得清”而是“有情绪”。">
 
-<meta property="og:title" content="RLAIF-SPA: Optimizing LLM-based Emotional Speech Synthesis via RLAIF | NEU-ModelBest数据智能联合实验室">
+<meta property="og:title" content="RLAIF-SPA: Structured AI Feedback for Semantic-Prosodic Alignment in Speech Synthesis | NEU-ModelBest数据智能联合实验室">
 <meta property="og:site_name" content="NEU-ModelBest数据智能联合实验室">
 <meta property="og:description" content="NEU-ModelBest Data Intelligence Joint Lab. 用 RLAIF 直接以情感表达与感知自然度为优化目标，替代昂贵的情感标注与间接代理指标，让合成语音不只是“听得清”而是“有情绪”。">
 <meta property="og:url" content="https://neuir.github.io/papers/rlaif-spa-optimizing-llm-based-emotional-speech-synthesis-via-rl/">
 <meta property="og:image" content="https://neuir.github.io/images/school.webp">
 <meta property="og:locale" content="zh_CN">
 
-<meta name="twitter:title" content="RLAIF-SPA: Optimizing LLM-based Emotional Speech Synthesis via RLAIF | NEU-ModelBest数据智能联合实验室">
+<meta name="twitter:title" content="RLAIF-SPA: Structured AI Feedback for Semantic-Prosodic Alignment in Speech Synthesis | NEU-ModelBest数据智能联合实验室">
 <meta name="twitter:description" content="NEU-ModelBest Data Intelligence Joint Lab. 用 RLAIF 直接以情感表达与感知自然度为优化目标，替代昂贵的情感标注与间接代理指标，让合成语音不只是“听得清”而是“有情绪”。">
 <meta name="twitter:url" content="https://neuir.github.io/papers/rlaif-spa-optimizing-llm-based-emotional-speech-synthesis-via-rl/">
 <meta name="twitter:card" content="summary_large_image">
@@ -76,9 +76,9 @@
     
       "@type": "WebSite",
     
-    "name": "RLAIF-SPA: Optimizing LLM-based Emotional Speech Synthesis via RLAIF | NEU-ModelBest数据智能联合实验室",
+    "name": "RLAIF-SPA: Structured AI Feedback for Semantic-Prosodic Alignment in Speech Synthesis | NEU-ModelBest数据智能联合实验室",
     "description": "NEU-ModelBest Data Intelligence Joint Lab. 用 RLAIF 直接以情感表达与感知自然度为优化目标，替代昂贵的情感标注与间接代理指标，让合成语音不只是“听得清”而是“有情绪”。",
-    "headline": "RLAIF-SPA: Optimizing LLM-based Emotional Speech Synthesis via RLAIF | NEU-ModelBest数据智能联合实验室",
+    "headline": "RLAIF-SPA: Structured AI Feedback for Semantic-Prosodic Alignment in Speech Synthesis | NEU-ModelBest数据智能联合实验室",
     "publisher": {
       "@type": "Organization",
       "logo": { "@type": "ImageObject", "url": "https://neuir.github.io/images/favicon-32.png" }
@@ -92,11 +92,8 @@
   <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2?v=b0a8ad37ac45" as="font" type="font/woff2" crossorigin>
 
 
-<link rel="preload" href="/images/thumbnails/backgrounds/school-960.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
-<link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
-
-  <link href="/assets/css/site.css?v=1796087338" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796140519" rel="stylesheet">
 
   
 <script>
@@ -110,7 +107,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796087338" defer></script>
+<script src="/assets/js/site.js?v=1796140519" defer></script>
 
 
 
@@ -199,7 +196,20 @@
       
     
   </nav>
-  <noscript><style>.nav-toggle{display:none!important}#primary-navigation{display:flex!important}</style></noscript>
+  <noscript><style>
+    .nav-toggle { display: none !important; }
+    #primary-navigation { display: flex !important; }
+    @media (max-width: 700px) {
+      header:not([data-big]) { position: relative !important; }
+      header:not([data-big]) #primary-navigation {
+        position: static;
+        flex-flow: row wrap;
+        width: 100%;
+        max-height: none;
+        box-shadow: none;
+      }
+    }
+  </style></noscript>
 </header>
 
     <main id="main-content" tabindex="-1">
@@ -227,20 +237,21 @@
     <a href="/research/">论文发表</a>
     <i class="icon fa-solid fa-angle-right" aria-hidden="true"></i>
   
-  <span aria-current="page">RLAIF-SPA: Optimizing LLM-based Emotional Speech Synthesis via RLAIF</span>
+  <span aria-current="page">RLAIF-SPA: Structured AI Feedback for Semantic-Prosodic Alignment in Speech Synthesis</span>
 </nav>
 
 
 <article class="paper-page">
-  <h1 class="paper-title">RLAIF-SPA: Optimizing LLM-based Emotional Speech Synthesis via RLAIF</h1>
+  <h1 class="paper-title">RLAIF-SPA: Structured AI Feedback for Semantic-Prosodic Alignment in Speech Synthesis</h1>
 
   <p class="paper-authors">
-    Qing Yang, Zhenghao Liu, Junxin Wang, Yangfan Du, Pengcheng Huang, Tong Xiao
+    Qing Yang, Zhenghao Liu, Yangfan Du, Pengcheng Huang, Tong Xiao
   </p>
 
   <p class="paper-meta">
     <span>Proceedings of IJCNN</span>
     <span>2026</span>
+    
     
     
     
@@ -290,12 +301,12 @@
 
   <div class="paper-actions">
     
-    <a class="paper-action paper-action-primary" href="https://arxiv.org/abs/2510.14628" target="_blank" rel="noopener">
+    <a class="paper-action paper-action-primary" href="https://arxiv.org/abs/2510.14628v2" target="_blank" rel="noopener">
       论文原文 →
     </a>
     
     
-    <a class="paper-action paper-action-ghost" href="/research/">← 返回论文列表</a>
+    <a class="paper-action paper-action-ghost" data-paper-return href="/research/">← 返回论文列表</a>
   </div>
 </article>
   </section>

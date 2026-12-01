@@ -92,11 +92,8 @@
   <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2?v=b0a8ad37ac45" as="font" type="font/woff2" crossorigin>
 
 
-<link rel="preload" href="/images/thumbnails/backgrounds/school-960.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
-<link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
-
-  <link href="/assets/css/site.css?v=1796087338" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796140519" rel="stylesheet">
 
   
 <script>
@@ -110,7 +107,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796087338" defer></script>
+<script src="/assets/js/site.js?v=1796140519" defer></script>
 
 
 
@@ -199,7 +196,20 @@
       
     
   </nav>
-  <noscript><style>.nav-toggle{display:none!important}#primary-navigation{display:flex!important}</style></noscript>
+  <noscript><style>
+    .nav-toggle { display: none !important; }
+    #primary-navigation { display: flex !important; }
+    @media (max-width: 700px) {
+      header:not([data-big]) { position: relative !important; }
+      header:not([data-big]) #primary-navigation {
+        position: static;
+        flex-flow: row wrap;
+        width: 100%;
+        max-height: none;
+        box-shadow: none;
+      }
+    }
+  </style></noscript>
 </header>
 
     <main id="main-content" tabindex="-1">
@@ -228,19 +238,19 @@
 <div class="press-grid">
   <a class="press-card" href="https://mp.weixin.qq.com/s/OEQupVKvvv3WEu4hun0x4A" target="_blank" rel="noopener">
     <span class="press-tag">公众号解读</span>
-    <h3>UltraRAG</h3>
+    <h2>UltraRAG</h2>
     <p>首个基于 MCP 的轻量级 RAG 框架，把检索、生成等核心组件标准化为独立服务，用 YAML 编排复杂工作流。</p>
     <span class="press-more">阅读原文<span aria-hidden="true">→</span></span>
   </a>
   <a class="press-card" href="https://mp.weixin.qq.com/s/axYQOKjYUZKbQnO7UTkjSQ" target="_blank" rel="noopener">
     <span class="press-tag">公众号解读</span>
-    <h3>MiniCPM-RAG</h3>
+    <h2>MiniCPM-RAG</h2>
     <p>面向端侧大模型的检索增强组件，发布时在 MTEB 中文检索榜单排名第一，模型累计下载超过 38 万次。</p>
     <span class="press-more">阅读原文<span aria-hidden="true">→</span></span>
   </a>
   <a class="press-card" href="https://mp.weixin.qq.com/s/grtBRNtN5vIpaVwKl8vaeQ" target="_blank" rel="noopener">
     <span class="press-tag">公众号解读</span>
-    <h3>StaffDeck</h3>
+    <h2>StaffDeck</h2>
     <p>面向企业的数字员工平台，把专业经验、业务流程和决策标准沉淀为可持续运行、可追溯的数字员工。</p>
     <span class="press-more">阅读原文<span aria-hidden="true">→</span></span>
   </a>
@@ -280,7 +290,7 @@
     
 
     
-      <div class="project-badges" aria-label="StaffDeck 项目标记">
+      <div class="project-badges" role="group" aria-label="StaffDeck 项目标记">
         
           <span class="project-badge">数字员工</span>
         
@@ -290,7 +300,7 @@
         
 
         
-          <a class="project-shield" href="https://github.com/OpenBMB/StaffDeck" aria-label="查看 StaffDeck 的 GitHub 仓库和 Stars">
+          <a class="project-shield" href="https://github.com/OpenBMB/StaffDeck" aria-label="StaffDeck GitHub Stars">
             <img src="https://img.shields.io/github/stars/OpenBMB/StaffDeck?style=social&amp;label=Code+Stars" alt="StaffDeck GitHub Stars" width="114" height="20" loading="lazy" decoding="async">
             <span class="project-shield-fallback" aria-hidden="true">GitHub Stars</span>
           </a>
@@ -331,7 +341,7 @@
     
 
     
-      <div class="project-badges" aria-label="UltraRAG 项目标记">
+      <div class="project-badges" role="group" aria-label="UltraRAG 项目标记">
         
           <span class="project-badge">RAG</span>
         
@@ -341,7 +351,7 @@
         
 
         
-          <a class="project-shield" href="https://github.com/OpenBMB/UltraRAG" aria-label="查看 UltraRAG 的 GitHub 仓库和 Stars">
+          <a class="project-shield" href="https://github.com/OpenBMB/UltraRAG" aria-label="UltraRAG GitHub Stars">
             <img src="https://img.shields.io/github/stars/OpenBMB/UltraRAG?style=social&amp;label=Code+Stars" alt="UltraRAG GitHub Stars" width="122" height="20" loading="lazy" decoding="async">
             <span class="project-shield-fallback" aria-hidden="true">GitHub Stars</span>
           </a>
@@ -387,7 +397,7 @@
     
 
     
-      <div class="project-badges" aria-label="MemoryCard 项目标记">
+      <div class="project-badges" role="group" aria-label="MemoryCard 项目标记">
         
           <span class="project-badge">长视频问答</span>
         
@@ -397,7 +407,7 @@
         
 
         
-          <a class="project-shield" href="https://github.com/NEUIR/MemoryCard" aria-label="查看 MemoryCard 的 GitHub 仓库和 Stars">
+          <a class="project-shield" href="https://github.com/NEUIR/MemoryCard" aria-label="MemoryCard GitHub Stars">
             <img src="https://img.shields.io/github/stars/NEUIR/MemoryCard?style=social&amp;label=Code+Stars" alt="MemoryCard GitHub Stars" width="108" height="20" loading="lazy" decoding="async">
             <span class="project-shield-fallback" aria-hidden="true">GitHub Stars</span>
           </a>
@@ -423,27 +433,27 @@
   
 
   <article class="project-entry">
-  <div class="project-image" data-lightbox="/images/projects/acebench.webp" role="button" tabindex="0" aria-label="点击放大 AceBench 项目图片">
-    <img src="/images/thumbnails/projects/acebench-320.webp" alt="AceBench 项目预览图" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="1672" height="941" srcset="/images/thumbnails/projects/acebench-320.webp 320w, /images/thumbnails/projects/acebench-480.webp 480w, /images/thumbnails/projects/acebench-640.webp 640w, /images/thumbnails/projects/acebench-960.webp 960w" sizes="(max-width: 760px) calc(100vw - 108px), 262px">
+  <div class="project-image" data-lightbox="/images/projects/acebench.webp" role="button" tabindex="0" aria-label="点击放大 EC²-Bench 项目图片">
+    <img src="/images/thumbnails/projects/acebench-320.webp" alt="EC²-Bench 项目预览图" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="1672" height="941" srcset="/images/thumbnails/projects/acebench-320.webp 320w, /images/thumbnails/projects/acebench-480.webp 480w, /images/thumbnails/projects/acebench-640.webp 640w, /images/thumbnails/projects/acebench-960.webp 960w" sizes="(max-width: 760px) calc(100vw - 108px), 262px">
   </div>
 
   <div class="project-content">
     <div class="project-heading">
-      <a class="project-title" href="https://github.com/OpenBMB/AceBench">AceBench</a>
+      <a class="project-title" href="https://github.com/OpenBMB/EC2-Bench">EC²-Bench</a>
       
-        <span class="project-subtitle">A Multi-Dimensional Benchmark for Agentic Edge-Cloud Collaboration</span>
+        <span class="project-subtitle">Empowering Edge Agents — Edge-Cloud Collaboration in LLM Agent Execution</span>
       
     </div>
 
     
       <div class="project-description">
-        面向大模型智能体端云协作的多维基准，基于真实 OpenClaw 工作空间提供 128 个可执行任务，其中 100 个带有细粒度隐私标注，联合评估任务效用、资源成本与隐私暴露，并覆盖六种端侧、云侧和端云协作策略。
+        面向大模型智能体端云协作的多维基准，基于真实 OpenClaw 工作空间提供 128 个可执行任务，其中 100 个带有细粒度隐私标注，联合评估任务效用、资源成本与隐私暴露，比较端侧与云侧基线和四种端云协作策略。
 
       </div>
     
 
     
-      <div class="project-badges" aria-label="AceBench 项目标记">
+      <div class="project-badges" role="group" aria-label="EC²-Bench 项目标记">
         
           <span class="project-badge">智能体评测</span>
         
@@ -453,20 +463,20 @@
         
 
         
-          <a class="project-shield" href="https://github.com/OpenBMB/AceBench" aria-label="查看 AceBench 的 GitHub 仓库和 Stars">
-            <img src="https://img.shields.io/github/stars/OpenBMB/AceBench?style=social&amp;label=Code+Stars" alt="AceBench GitHub Stars" width="114" height="20" loading="lazy" decoding="async">
+          <a class="project-shield" href="https://github.com/OpenBMB/EC2-Bench" aria-label="EC²-Bench GitHub Stars">
+            <img src="https://img.shields.io/github/stars/OpenBMB/EC2-Bench?style=social&amp;label=Code+Stars" alt="EC²-Bench GitHub Stars" width="114" height="20" loading="lazy" decoding="async">
             <span class="project-shield-fallback" aria-hidden="true">GitHub Stars</span>
           </a>
         
 
         
-          <a class="project-shield" href="https://passionate11.github.io/ace-bench-project-page/" aria-label="访问 AceBench 的 项目主页">
-            <img src="https://img.shields.io/badge/AceBench-%E9%A1%B9%E7%9B%AE%E4%B8%BB%E9%A1%B5-0ea5e9?logo=googlechrome&amp;logoColor=white" alt="AceBench 项目主页" width="135" height="20" loading="lazy" decoding="async">
+          <a class="project-shield" href="https://passionate11.github.io/ec2-bench-project-page/" aria-label="访问 EC²-Bench 的 项目主页">
+            <img src="https://img.shields.io/badge/EC2--Bench-%E9%A1%B9%E7%9B%AE%E4%B8%BB%E9%A1%B5-0ea5e9?logo=googlechrome&amp;logoColor=white" alt="EC²-Bench 项目主页" width="135" height="20" loading="lazy" decoding="async">
             <span class="project-shield-fallback" aria-hidden="true">项目主页</span>
           </a>
         
-          <a class="project-shield" href="https://passionate11.github.io/ace-bench-project-page/paper.pdf" aria-label="访问 AceBench 的 arXiv">
-            <img src="https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv&amp;logoColor=white" alt="AceBench arXiv" width="97" height="20" loading="lazy" decoding="async">
+          <a class="project-shield" href="https://arxiv.org/abs/2610.17816" aria-label="访问 EC²-Bench 的 arXiv">
+            <img src="https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv&amp;logoColor=white" alt="EC²-Bench arXiv" width="97" height="20" loading="lazy" decoding="async">
             <span class="project-shield-fallback" aria-hidden="true">arXiv</span>
           </a>
         
@@ -499,7 +509,7 @@
     
 
     
-      <div class="project-badges" aria-label="OpenMatch 项目标记">
+      <div class="project-badges" role="group" aria-label="OpenMatch 项目标记">
         
           <span class="project-badge">信息检索</span>
         
@@ -509,7 +519,7 @@
         
 
         
-          <a class="project-shield" href="https://github.com/OpenMatch/OpenMatch" aria-label="查看 OpenMatch 的 GitHub 仓库和 Stars">
+          <a class="project-shield" href="https://github.com/OpenMatch/OpenMatch" aria-label="OpenMatch GitHub Stars">
             <img src="https://img.shields.io/github/stars/OpenMatch/OpenMatch?style=social&amp;label=Code+Stars" alt="OpenMatch GitHub Stars" width="120" height="20" loading="lazy" decoding="async">
             <span class="project-shield-fallback" aria-hidden="true">GitHub Stars</span>
           </a>

@@ -20,8 +20,9 @@
       );
       heading.append(link);
 
-      // if first heading in the section, move id to parent section
-      if (heading.matches("section > :first-child")) {
+      // A heading that labels its section must keep its own ID.
+      const parentLabel = heading.parentElement.getAttribute("aria-labelledby");
+      if (heading.matches("section > :first-child") && parentLabel !== heading.id) {
         heading.parentElement.id = heading.id;
         heading.removeAttribute("id");
       }

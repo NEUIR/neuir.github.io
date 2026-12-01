@@ -92,11 +92,8 @@
   <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2?v=b0a8ad37ac45" as="font" type="font/woff2" crossorigin>
 
 
-<link rel="preload" href="/images/thumbnails/backgrounds/school-960.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
-<link rel="preload" href="/images/thumbnails/backgrounds/school-1920.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
 
-
-  <link href="/assets/css/site.css?v=1796087338" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796140519" rel="stylesheet">
 
   
 <script>
@@ -110,7 +107,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796087338" defer></script>
+<script src="/assets/js/site.js?v=1796140519" defer></script>
 
 
 
@@ -199,7 +196,20 @@
       
     
   </nav>
-  <noscript><style>.nav-toggle{display:none!important}#primary-navigation{display:flex!important}</style></noscript>
+  <noscript><style>
+    .nav-toggle { display: none !important; }
+    #primary-navigation { display: flex !important; }
+    @media (max-width: 700px) {
+      header:not([data-big]) { position: relative !important; }
+      header:not([data-big]) #primary-navigation {
+        position: static;
+        flex-flow: row wrap;
+        width: 100%;
+        max-height: none;
+        box-shadow: none;
+      }
+    }
+  </style></noscript>
 </header>
 
     <main id="main-content" tabindex="-1">
@@ -286,7 +296,7 @@
     
     
     <div class="citation-image" data-lightbox="/images/projects/visrag2.webp" role="button" tabindex="0" aria-label="点击放大图片">
-      <img src="/images/thumbnails/projects/visrag2-320.webp" alt="VisRAG 2.0: Evidence-Guided Multi-Image Reasoning in Visual Retrieval-Augmented Generation" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="1200" height="750" srcset="/images/thumbnails/projects/visrag2-320.webp 320w, /images/thumbnails/projects/visrag2-480.webp 480w, /images/thumbnails/projects/visrag2-640.webp 640w, /images/thumbnails/projects/visrag2-960.webp 960w" sizes="(max-width: 880px) min(calc(100vw - 120px), 224.0px), 168px">
+      <img src="/images/thumbnails/projects/visrag2-320.webp" alt="VisRAG2.0: Mitigating Visual Hallucinations via Evidence-Guided Multi-Image Reasoning in Visual Retrieval-Augmented Generation" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" width="1200" height="750" srcset="/images/thumbnails/projects/visrag2-320.webp 320w, /images/thumbnails/projects/visrag2-480.webp 480w, /images/thumbnails/projects/visrag2-640.webp 640w, /images/thumbnails/projects/visrag2-960.webp 960w" sizes="(max-width: 880px) min(calc(100vw - 120px), 224.0px), 168px">
     </div>
     
 
@@ -296,19 +306,20 @@
 
       
         <a href="/papers/visrag-2-0-evidence-guided-multi-image-reasoning-in-visual-retri/" class="citation-title">
-          VisRAG 2.0: Evidence-Guided Multi-Image Reasoning in Visual Retrieval-Augmented Generation
+          VisRAG2.0: Mitigating Visual Hallucinations via Evidence-Guided Multi-Image Reasoning in Visual Retrieval-Augmented Generation
         </a>
       
 
       <div class="citation-authors" tabindex="0">
-        Yubo Sun, Chunyi Peng, Yukun Yan, Shi Yu, Zhenghao Liu, Chi Chen, Zhiyuan Liu, Maosong Sun
+        Yubo Sun, Chunyi Peng, Yukun Yan, Shi Yu, Zhenghao Liu, Sen Mei, Chi Chen, Maosong Sun
 
       </div>
 
       <div class="citation-details">
         <span class="citation-publisher">Proceedings of ACM MM</span>
          · 
-        <span class="citation-date">2026</span><span class="ccf-badge ccf-a">CCF-A</span>
+        <span class="citation-date">2026</span>
+        <span class="ccf-badge ccf-a">CCF-A</span>
 </div>
 
       
