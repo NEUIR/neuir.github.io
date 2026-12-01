@@ -1,4 +1,5 @@
 require 'fileutils'
+require 'bundler'
 require 'json'
 require 'open3'
 require 'tempfile'
@@ -30,7 +31,7 @@ module SiteAuthoring
         next if dry_run
 
         apply(stage) do
-          if check && !system('bash', 'scripts/validate.sh', chdir: ROOT)
+          if check && !Bundler.with_unbundled_env { system('bash', 'scripts/validate.sh', chdir: ROOT) }
             raise Error, '站点校验失败，已撤销本次写入。'
           end
         end
