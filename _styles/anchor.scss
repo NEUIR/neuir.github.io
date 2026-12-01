@@ -21,3 +21,10 @@
 .anchor:hover {
   color: var(--text) !important;
 }
+
+@media (max-width: 640px) {
+  .anchor {
+    position: static;
+    vertical-align: middle;
+  }
+}
