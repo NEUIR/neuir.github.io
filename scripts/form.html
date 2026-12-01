@@ -11,7 +11,7 @@
     --line: #e2e8f0;
     --bg: #f6f7f9;
     --card: #ffffff;
-    --accent: #0d9488;
+    --accent: #0f766e;
     --accent-soft: #ccfbf1;
     --danger: #dc2626;
   }
@@ -33,19 +33,25 @@
     padding: 8px 20px; cursor: pointer; font-size: 14px; color: var(--muted);
     transition: .15s;
   }
-  .tab[aria-selected="true"] {
+  .tab[aria-pressed="true"] {
     background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600;
   }
   .card {
     background: var(--card); border: 1px solid var(--line); border-radius: 14px;
     padding: 26px 28px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
   }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+  input[type="file"] { display: block; max-width: 100%; margin: 8px 0; font: inherit; }
+  @media (max-width: 560px) {
+    header { flex-wrap: wrap; gap: 4px; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .card { padding: 18px; }
+  }
   .full { grid-column: 1 / -1; }
   label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
   label em { color: var(--danger); font-style: normal; margin-left: 2px; }
   .hint { font-weight: 400; color: var(--muted); font-size: 12px; margin-left: 6px; }
-  input[type="text"], input[type="number"], input[type="url"], textarea, select {
+  input[type="text"], input[type="number"], input[type="url"], input[type="email"], textarea, select {
     width: 100%; border: 1px solid var(--line); border-radius: 9px;
     padding: 9px 11px; font: inherit; color: var(--ink); background: #fbfcfe;
   }
@@ -85,9 +91,6 @@
   .logwrap.show { display: block; }
   .divider { height: 1px; background: var(--line); margin: 24px 0; }
   .footnote { color: var(--muted); font-size: 12.5px; margin-top: 14px; }
-  .pub { display: none; gap: 10px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
-  .pub.show { display: flex; }
-  .pub input { flex: 1; min-width: 220px; }
 </style>
 </head>
 <body>
@@ -97,25 +100,25 @@
 </header>
 
 <main>
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" data-kind="paper" aria-selected="true">新增论文</button>
-    <button class="tab" role="tab" data-kind="member" aria-selected="false">新增成员</button>
+  <div class="tabs" role="group" aria-label="内容类型">
+    <button class="tab" type="button" data-kind="paper" aria-controls="panel-paper" aria-pressed="true">新增论文</button>
+    <button class="tab" type="button" data-kind="member" aria-controls="panel-member" aria-pressed="false">新增成员</button>
   </div>
 
   <!-- 论文 -->
-  <section class="card" id="panel-paper">
+  <form class="card" id="panel-paper">
     <div class="grid">
       <div class="full">
-        <label>论文标题<em>*</em></label>
-        <input type="text" id="p-title" placeholder="LegalDuet: Dual-View Contrastive Learning for Legal Judgment Prediction">
+        <label for="p-title">论文标题<em>*</em></label>
+        <input required type="text" id="p-title" placeholder="LegalDuet: Dual-View Contrastive Learning for Legal Judgment Prediction">
       </div>
       <div class="full">
-        <label>作者<span class="hint">英文逗号分隔，按论文署名顺序</span><em>*</em></label>
-        <input type="text" id="p-authors" placeholder="Buqiang Xu, Xin Dai, Zhenghao Liu, Yu Gu, Ge Yu">
+        <label for="p-authors">作者<span class="hint">英文逗号分隔，按论文署名顺序</span><em>*</em></label>
+        <input required type="text" id="p-authors" placeholder="Buqiang Xu, Xin Dai, Zhenghao Liu, Yu Gu, Ge Yu">
       </div>
       <div>
-        <label>会议 / 期刊<span class="hint">可写简写</span><em>*</em></label>
-        <input type="text" id="p-venue" list="venues" placeholder="ACL / EMNLP / KDD / TOIS ...">
+        <label for="p-venue">会议 / 期刊<span class="hint">可写简写</span><em>*</em></label>
+        <input required type="text" id="p-venue" list="venues" placeholder="ACL / EMNLP / KDD / TOIS ...">
         <datalist id="venues">
           <option>ACL</option><option>ACL Findings</option><option>EMNLP</option><option>EMNLP Findings</option>
           <option>NAACL</option><option>COLING</option><option>LREC-COLING</option><option>NeurIPS</option>
@@ -126,307 +129,259 @@
         </datalist>
       </div>
       <div>
-        <label>发表年份<em>*</em></label>
-        <input type="number" id="p-year" min="2017" max="2030" placeholder="2026">
+        <label for="p-year">发表年份<em>*</em></label>
+        <input required type="number" id="p-year" min="2017" max="2030" placeholder="2026">
+      </div>
+      <div>
+        <label for="p-publication">发表状态</label>
+        <select id="p-publication">
+          <option value="">根据日期判断</option>
+          <option value="published">已发表</option>
+          <option value="accepted">已录用</option>
+          <option value="preprint">预印本</option>
+          <option value="report">技术报告</option>
+        </select>
       </div>
       <div class="full">
-        <label>论文链接<em>*</em></label>
-        <input type="url" id="p-link" placeholder="https://doi.org/... 或 https://aclanthology.org/...">
+        <label for="p-link">论文链接<em>*</em></label>
+        <input required type="url" id="p-link" placeholder="https://doi.org/... 或 https://aclanthology.org/...">
       </div>
       <div class="full">
-        <label>配图<em>*</em><span class="hint">论文里的模型图或结果图，会自动转 webp 并生成缩略图</span></label>
+        <label for="p-file">配图<em>*</em><span class="hint">论文里的模型图或结果图，会自动转 webp 并生成缩略图</span></label>
         <div class="drop" id="p-drop">把图片拖到这里，或点击选择文件</div>
-        <input type="file" id="p-file" accept="image/*" hidden>
+        <input type="file" id="p-file" accept="image/*">
         <div class="row" style="margin-top:8px">
           <span class="hint">已有图片也可以直接填路径：</span>
-          <input type="text" id="p-asset" placeholder="images/projects/xxx.webp" style="max-width:320px">
+          <input type="text" id="p-asset" aria-label="已有配图路径" placeholder="images/projects/xxx.webp" style="max-width:320px">
         </div>
       </div>
       <div class="full">
-        <label>一句话看点<span class="hint">显示在论文卡片上，一句中文即可</span></label>
+        <label for="p-desc">一句话看点<span class="hint">显示在论文卡片上，一句中文即可</span></label>
         <input type="text" id="p-desc" placeholder="把判决预测拆成事实与法条两个视角做对比学习，缓解单一视角下的标签偏差。">
       </div>
 
       <div class="full divider"></div>
 
       <div class="full">
-        <label>中文导读<span class="hint">不填也行，论文页会少一段导读；填了就按四段展示</span></label>
+        <strong>中文导读</strong><span class="hint">选填，仅显示已填写的部分</span>
       </div>
       <div>
-        <label class="hint" style="font-weight:600;color:var(--ink)">背景</label>
+        <label for="p-bg" class="hint" style="font-weight:600;color:var(--ink)">背景</label>
         <textarea id="p-bg" placeholder="这项工作报告要解决什么问题"></textarea>
       </div>
       <div>
-        <label class="hint" style="font-weight:600;color:var(--ink)">做法</label>
+        <label for="p-ap" class="hint" style="font-weight:600;color:var(--ink)">做法</label>
         <textarea id="p-ap" placeholder="核心方法一句话讲清"></textarea>
       </div>
       <div>
-        <label class="hint" style="font-weight:600;color:var(--ink)">结果</label>
+        <label for="p-re" class="hint" style="font-weight:600;color:var(--ink)">结果</label>
         <textarea id="p-re" placeholder="在什么数据/任务上得到什么结论"></textarea>
       </div>
       <div>
-        <label class="hint" style="font-weight:600;color:var(--ink)">亮点</label>
+        <label for="p-hi" class="hint" style="font-weight:600;color:var(--ink)">亮点</label>
         <textarea id="p-hi" placeholder="为什么值得看"></textarea>
       </div>
 
       <div class="full divider"></div>
 
       <div>
-        <label>英文摘要<span class="hint">可选</span></label>
+        <label for="p-abstract">英文摘要<span class="hint">可选</span></label>
         <textarea id="p-abstract" placeholder="Abstract ..."></textarea>
       </div>
       <div>
-        <label>标记<span class="hint">可选，供新闻页按标记拉取</span></label>
+        <label for="p-mark">标记<span class="hint">可选，供新闻页按标记拉取</span></label>
         <input type="text" id="p-mark" placeholder="acl2026-main">
-        <div class="check" style="margin-top:14px">
-          <input type="checkbox" id="p-featured">
-          <label for="p-featured" style="margin:0">同时放到首页「亮点工作」</label>
-        </div>
       </div>
     </div>
     <div class="actions">
-      <button class="primary" id="p-submit">写入并校验</button>
-      <span class="status" id="p-status"></span>
+      <button class="primary" id="p-submit" type="submit">写入并校验</button>
+      <span class="status" id="p-status" role="status"></span>
     </div>
-  </section>
+  </form>
 
   <!-- 成员 -->
-  <section class="card" id="panel-member" style="display:none">
+  <form class="card" id="panel-member" hidden>
     <div class="grid">
       <div>
-        <label>英文姓名<em>*</em><span class="hint">决定文件名</span></label>
-        <input type="text" id="m-name" placeholder="Bo Sun">
+        <label for="m-name">英文姓名<em>*</em><span class="hint">决定文件名</span></label>
+        <input required type="text" id="m-name" placeholder="Bo Sun">
       </div>
       <div>
-        <label>中文姓名<em>*</em></label>
-        <input type="text" id="m-cn" placeholder="孙博">
+        <label for="m-cn">中文姓名<em>*</em></label>
+        <input required type="text" id="m-cn" placeholder="孙博">
       </div>
       <div>
-        <label>身份<em>*</em></label>
+        <label for="m-role">身份<em>*</em></label>
         <select id="m-role">
           <option value="ms">硕士研究生</option>
           <option value="phd">博士研究生</option>
-          <option value="co">联合培养</option>
+          <option value="joint">联合培养研究生</option>
+          <option value="co">合作导师</option>
         </select>
       </div>
       <div>
-        <label>入学年份<em>*</em></label>
-        <input type="number" id="m-year" min="2017" max="2030" placeholder="2025">
+        <label for="m-year">入学或进组年份<em>*</em></label>
+        <input required type="number" id="m-year" min="2017" max="2030" placeholder="2025">
       </div>
       <div>
-        <label>邮箱<span class="hint">可选</span></label>
-        <input type="text" id="m-email" placeholder="name@example.com">
+        <label for="m-email">邮箱<span class="hint">可选</span></label>
+        <input type="email" id="m-email" placeholder="name@example.com">
       </div>
       <div>
-        <label>个人主页<span class="hint">可选，点卡片跳转</span></label>
-        <input type="text" id="m-home" placeholder="https://...">
+        <label for="m-home">个人主页<span class="hint">可选，点卡片跳转</span></label>
+        <input type="url" id="m-home" placeholder="https://...">
       </div>
       <div class="full">
-        <label>头像<em>*</em><span class="hint">会自动裁成 479×479 方图</span></label>
+        <label for="m-file">头像<em>*</em><span class="hint">会自动裁成 479×479 方图</span></label>
         <div class="drop" id="m-drop">把照片拖到这里，或点击选择文件</div>
-        <input type="file" id="m-file" accept="image/*" hidden>
+        <input type="file" id="m-file" accept="image/*">
       </div>
       <div class="full">
         <div class="check">
           <input type="checkbox" id="m-incoming">
-          <label for="m-incoming" style="margin:0">研0 / 尚未入学（会排在在读硕士之后）</label>
+          <label for="m-incoming" style="margin:0">待入学（排在同组在读成员之后）</label>
         </div>
       </div>
     </div>
     <div class="actions">
-      <button class="primary" id="m-submit">写入并校验</button>
-      <span class="status" id="m-status"></span>
+      <button class="primary" id="m-submit" type="submit">写入并校验</button>
+      <span class="status" id="m-status" role="status"></span>
     </div>
-  </section>
+  </form>
 
   <div class="logwrap" id="logwrap">
     <div class="row" style="justify-content:space-between;margin-bottom:8px">
-      <strong style="font-size:13.5px" id="log-title">执行输出</strong>
-      <span class="status" id="log-state"></span>
+      <strong style="font-size:13.5px">执行输出</strong>
     </div>
     <pre id="log"></pre>
-    <div class="pub" id="pub">
-      <input type="text" id="pub-message" placeholder="提交信息，例如：新增论文 LegalDuet">
-      <button class="primary" id="pub-btn">一键发布到线上</button>
-      <span class="status" id="pub-state"></span>
-    </div>
-    <div class="footnote">校验会真的构建一遍站点，通常 20–40 秒；发布后约 100 秒上线。</div>
+    <p class="footnote">写入后可用 <code>git diff</code> 核对改动并提交。使用 <code>scripts/publish.sh --preview</code> 查看准备推送的提交。</p>
   </div>
 </main>
 
 <script>
-const state = { kind: 'paper' };
+const token = "__NEUIR_FORM_TOKEN__";
 const $ = id => document.getElementById(id);
+const tabs = [...document.querySelectorAll('.tab')];
+const submitButtons = [$('p-submit'), $('m-submit')];
 
-document.querySelectorAll('.tab').forEach(tab => {
+for (const tab of tabs) {
   tab.addEventListener('click', () => {
-    state.kind = tab.dataset.kind;
-    document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
-    $('panel-paper').style.display = state.kind === 'paper' ? '' : 'none';
-    $('panel-member').style.display = state.kind === 'member' ? '' : 'none';
+    for (const other of tabs) {
+      const active = other === tab;
+      other.setAttribute('aria-pressed', String(active));
+      $('panel-' + other.dataset.kind).hidden = !active;
+    }
     $('logwrap').classList.remove('show');
-  });
-});
-
-function wireDrop(dropId, fileId) {
-  const drop = $(dropId), file = $(fileId);
-  drop.addEventListener('click', () => file.click());
-  file.addEventListener('change', () => showPreview(drop, file.files[0]));
-  ['dragenter', 'dragover'].forEach(type => drop.addEventListener(type, e => {
-    e.preventDefault(); drop.classList.add('over');
-  }));
-  ['dragleave', 'drop'].forEach(type => drop.addEventListener(type, e => {
-    e.preventDefault(); drop.classList.remove('over');
-  }));
-  drop.addEventListener('drop', e => {
-    const chosen = e.dataTransfer.files[0];
-    if (!chosen) return;
-    file.files = e.dataTransfer.files;
-    showPreview(drop, chosen);
   });
 }
 
-function showPreview(drop, chosen) {
-  if (!chosen) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    drop.innerHTML = '';
+function wireUpload(prefix) {
+  const input = $(prefix + '-file');
+  const drop = $(prefix + '-drop');
+  const originalText = drop.textContent;
+  const preview = () => {
+    const file = input.files[0];
+    drop.textContent = file ? file.name : originalText;
+    if (!file) return;
+
     const img = document.createElement('img');
-    img.src = reader.result;
-    drop.appendChild(img);
-    const label = document.createElement('div');
-    label.textContent = chosen.name;
-    drop.appendChild(label);
+    img.alt = '';
+    const url = URL.createObjectURL(file);
+    img.onload = img.onerror = () => URL.revokeObjectURL(url);
+    img.src = url;
+    drop.prepend(img);
   };
-  reader.readAsDataURL(chosen);
+  input.addEventListener('change', preview);
+  drop.addEventListener('click', () => input.click());
+  for (const type of ['dragenter', 'dragover']) {
+    drop.addEventListener(type, event => {
+      event.preventDefault();
+      drop.classList.add('over');
+    });
+  }
+  for (const type of ['dragleave', 'drop']) {
+    drop.addEventListener(type, event => {
+      event.preventDefault();
+      drop.classList.remove('over');
+    });
+  }
+  drop.addEventListener('drop', event => {
+    if (event.dataTransfer.files.length !== 1) return;
+    input.files = event.dataTransfer.files;
+    preview();
+  });
 }
 
 function filePayload(file) {
-  return new Promise(resolve => {
-    if (!file) return resolve(null);
+  if (!file) return Promise.resolve(null);
+  if (file.size > 20 * 1024 * 1024) return Promise.reject(new Error('图片超过 20 MB，请压缩后再上传。'));
+
+  return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onload = () => resolve({ name: file.name, dataUrl: reader.result });
+    reader.onload = () => resolve({ dataUrl: reader.result });
+    reader.onerror = reader.onabort = () => reject(new Error('图片读取失败，请重新选择。'));
     reader.readAsDataURL(file);
   });
 }
 
-wireDrop('p-drop', 'p-file');
-wireDrop('m-drop', 'm-file');
-
-function setStatus(id, text, cls) {
-  const node = $(id);
-  node.textContent = text;
-  node.className = 'status' + (cls ? ' ' + cls : '');
+function values(prefix, fields) {
+  return Object.fromEntries(Object.entries(fields).map(([key, id]) => [key, $(prefix + '-' + id).value]));
 }
 
-async function post(path, payload) {
-  const res = await fetch(path, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  });
-  return res.json();
+function setStatus(prefix, message, state = '') {
+  const node = $(prefix + '-status');
+  node.textContent = message;
+  node.className = 'status' + (state ? ' ' + state : '');
 }
 
-function paintLog(title, text, ok) {
-  $('logwrap').classList.add('show');
-  $('log-title').textContent = title;
-  $('log').textContent = (text || '').replace(/^Ignoring .*$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
-  $('log-state').textContent = ok ? '校验通过' : '有报错，往下看日志';
-  $('log-state').className = 'status ' + (ok ? 'ok' : 'bad');
-  $('pub').classList.toggle('show', Boolean(ok));
-  $('log').scrollTop = $('log').scrollHeight;
-}
+async function writeEntry(event, prefix, payload) {
+  event.preventDefault();
+  const input = $(prefix + '-file');
+  if (!input.files.length && (prefix === 'm' || !$('p-asset').value.trim())) {
+    setStatus(prefix, prefix === 'm' ? '请选择头像。' : '请选择配图或填写已有配图路径。', 'bad');
+    input.focus();
+    return;
+  }
 
-let lastName = '';
-
-$('p-submit').addEventListener('click', async () => {
-  const button = $('p-submit');
-  button.disabled = true;
-  setStatus('p-status', '写入并构建校验中，约 20–40 秒 ...');
-  const payload = {
-    kind: 'paper',
-    title: $('p-title').value,
-    authors: $('p-authors').value,
-    venue: $('p-venue').value,
-    year: $('p-year').value,
-    link: $('p-link').value,
-    desc: $('p-desc').value,
-    abstract: $('p-abstract').value,
-    mark: $('p-mark').value,
-    featured: $('p-featured').checked,
-    imageAsset: $('p-asset').value,
-    notes: { bg: $('p-bg').value, ap: $('p-ap').value, re: $('p-re').value, hi: $('p-hi').value },
-    image: await filePayload($('p-file').files[0])
-  };
-  lastName = '新增论文：' + ($('p-title').value || '').slice(0, 30);
-  $('pub-message').value = lastName;
+  const controls = [...tabs, ...submitButtons];
+  for (const control of controls) control.disabled = true;
+  setStatus(prefix, '正在写入并构建校验…');
+  $('logwrap').classList.remove('show');
   try {
-    const result = await post('/api/add', payload);
-    if (result.stage === 'input') {
-      paintLog('还没开始写', result.message, false);
-      $('pub').classList.remove('show');
-    } else {
-      paintLog('执行输出', (result.command ? '$ ' + result.command + '\n\n' : '') + (result.log || result.message || ''), result.ok);
+    payload.image = await filePayload(input.files[0]);
+    const response = await fetch('/api/add', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-NEUIR-Form-Token': token },
+      body: JSON.stringify(payload),
+    });
+    const result = await response.json();
+    $('log').textContent = result.log || result.message || '';
+    $('logwrap').classList.add('show');
+    setStatus(prefix, result.ok ? '已写入并通过校验' : '写入未完成，请查看日志', result.ok ? 'ok' : 'bad');
+    if (result.ok) {
+      event.target.reset();
+      input.dispatchEvent(new Event('change'));
     }
-    setStatus('p-status', result.ok ? '已写入并通过校验' : '未通过，看下面日志', result.ok ? 'ok' : 'bad');
   } catch (error) {
-    paintLog('执行失败', String(error), false);
-    setStatus('p-status', '执行失败', 'bad');
+    setStatus(prefix, error.message, 'bad');
   } finally {
-    button.disabled = false;
+    for (const control of controls) control.disabled = false;
   }
-});
+}
 
-$('m-submit').addEventListener('click', async () => {
-  const button = $('m-submit');
-  button.disabled = true;
-  setStatus('m-status', '写入并构建校验中，约 20–40 秒 ...');
-  const payload = {
-    kind: 'member',
-    name: $('m-name').value,
-    nameCn: $('m-cn').value,
-    role: $('m-role').value,
-    year: $('m-year').value,
-    email: $('m-email').value,
-    homepage: $('m-home').value,
-    incoming: $('m-incoming').checked,
-    image: await filePayload($('m-file').files[0])
-  };
-  lastName = '新增成员：' + ($('m-cn').value || '');
-  $('pub-message').value = lastName;
-  try {
-    const result = await post('/api/add', payload);
-    if (result.stage === 'input') {
-      paintLog('还没开始写', result.message, false);
-      $('pub').classList.remove('show');
-    } else {
-      paintLog('执行输出', (result.command ? '$ ' + result.command + '\n\n' : '') + (result.log || result.message || ''), result.ok);
-    }
-    setStatus('m-status', result.ok ? '已写入并通过校验' : '未通过，看下面日志', result.ok ? 'ok' : 'bad');
-  } catch (error) {
-    paintLog('执行失败', String(error), false);
-    setStatus('m-status', '执行失败', 'bad');
-  } finally {
-    button.disabled = false;
-  }
-});
-
-$('pub-btn').addEventListener('click', async () => {
-  const button = $('pub-btn');
-  button.disabled = true;
-  setStatus('pub-state', '提交并推送中 ...');
-  try {
-    const result = await post('/api/publish', { message: $('pub-message').value || lastName });
-    $('log').textContent += '\n\n--- 发布 ---\n' + (result.log || '');
-    setStatus('pub-state', result.ok ? '已推送，约 100 秒后上线' : '推送失败', result.ok ? 'ok' : 'bad');
-    if (result.ok) $('pub').classList.remove('show');
-  } catch (error) {
-    setStatus('pub-state', '推送失败：' + error, 'bad');
-  } finally {
-    button.disabled = false;
-  }
-});
+wireUpload('p');
+wireUpload('m');
+$('panel-paper').addEventListener('submit', event => writeEntry(event, 'p', {
+  kind: 'paper',
+  ...values('p', { title:'title', authors:'authors', venue:'venue', year:'year', link:'link', desc:'desc',
+    abstract:'abstract', mark:'mark', imageAsset:'asset', status:'publication' }),
+  notes: values('p', { bg:'bg', ap:'ap', re:'re', hi:'hi' }),
+}));
+$('panel-member').addEventListener('submit', event => writeEntry(event, 'm', {
+  kind: 'member',
+  ...values('m', { name:'name', nameCn:'cn', role:'role', year:'year', email:'email', homepage:'home' }),
+  incoming: $('m-incoming').checked,
+}));
 </script>
 </body>
 </html>

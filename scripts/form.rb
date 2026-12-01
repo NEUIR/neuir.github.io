@@ -1,93 +1,61 @@
 #!/usr/bin/env ruby
-# 本机可视化录入界面：浏览器里填表，提交后自动调用 add_paper.rb / add_member.rb。
-#   ruby scripts/form.rb            # 默认 http://127.0.0.1:4567
-#   PORT=5000 ruby scripts/form.rb
-# 或双击 scripts/新内容.command。
-
+# Start the local authoring form with bundle exec ruby scripts/form.rb.
 require 'webrick'
 require 'json'
 require 'base64'
 require 'open3'
-require 'fileutils'
 require 'securerandom'
 require 'tmpdir'
+require 'rbconfig'
+require_relative 'authoring'
 
-ROOT = File.expand_path('..', __dir__)
-TMP = File.join(Dir.tmpdir, 'neuir-form')
-FileUtils.mkdir_p(TMP)
 HTML = File.join(__dir__, 'form.html')
+MAX_REQUEST_BYTES = 28 * 1024 * 1024
 
-def run_cmd(args)
-  out, status = Open3.capture2e(*args, chdir: ROOT)
-  [status.success?, out]
+def add_options(args, fields, body)
+  fields.each do |key, flag|
+    value = body[key].to_s.strip
+    args.concat(["--#{flag}", value]) unless value.empty?
+  end
 end
 
-def save_upload(upload)
-  return nil unless upload.is_a?(Hash) && upload['dataUrl'].to_s.include?(',')
-  meta, payload = upload['dataUrl'].split(',', 2)
-  ext = (meta[/image\/([a-z0-9]+)/, 1] || 'png').downcase
-  ext = 'jpg' if %w[jpeg jpg].include?(ext)
-  name = upload['name'].to_s.gsub(/[^\w.\-]/, '')
-  name = 'upload' if name.empty?
-  path = File.join(TMP, "#{SecureRandom.hex(6)}-#{name}.#{ext}")
-  File.binwrite(path, Base64.decode64(payload))
+def save_upload(upload, folder)
+  return nil if upload.nil?
+  unless upload.is_a?(Hash) && upload['dataUrl'].to_s.match?(%r{\Adata:image/[a-z0-9.+-]+;base64,}i)
+    raise SiteAuthoring::Error, '请上传有效的图片。'
+  end
+
+  path = File.join(folder, 'upload')
+  File.binwrite(path, Base64.strict_decode64(upload.fetch('dataUrl').split(',', 2).last))
   path
+rescue ArgumentError
+  raise SiteAuthoring::Error, '图片读取失败，请重新选择。'
 end
 
-def build_paper(body)
-  errors = []
-  %w[title authors venue link].each { |key| errors << key if body[key].to_s.strip.empty? }
-  errors << 'year' if body['year'].to_s.strip.empty?
-  image = save_upload(body['image'])
-  asset = body['imageAsset'].to_s.strip
-  errors << 'image' if image.nil? && asset.empty?
-  return [nil, errors] unless errors.empty?
-
-  args = ['ruby', 'scripts/add_paper.rb',
-          '--title', body['title'].to_s.strip,
-          '--authors', body['authors'].to_s.strip,
-          '--venue', body['venue'].to_s.strip,
-          '--year', body['year'].to_s.strip,
-          '--link', body['link'].to_s.strip]
-  if image
-    args += ['--image', image]
+def add_command(body, image)
+  case body['kind']
+  when 'paper'
+    args = [RbConfig.ruby, 'scripts/add_paper.rb']
+    fields = %w[title authors venue year link desc abstract mark status].to_h { |key| [key, key] }
+    add_options(args, fields.merge('imageAsset' => 'image-asset'), body)
+    notes = body['notes']
+    if notes.is_a?(Hash)
+      add_options(args, { 'bg' => 'background', 'ap' => 'approach', 're' => 'results', 'hi' => 'highlights' }, notes)
+    end
+  when 'member'
+    args = [RbConfig.ruby, 'scripts/add_member.rb']
+    add_options(args, { 'name' => 'name', 'nameCn' => 'name-cn', 'role' => 'role', 'year' => 'year',
+                        'email' => 'email', 'homepage' => 'homepage' }, body)
+    args.concat(%w[--status incoming]) if body['incoming'] == true
   else
-    args += ['--image-asset', asset]
+    raise SiteAuthoring::Error, '请选择论文或成员。'
   end
-  args += ['--desc', body['desc'].to_s.strip] unless body['desc'].to_s.strip.empty?
-  args += ['--abstract', body['abstract'].to_s.strip] unless body['abstract'].to_s.strip.empty?
-  args += ['--mark', body['mark'].to_s.strip] unless body['mark'].to_s.strip.empty?
-  notes = body['notes'].is_a?(Hash) ? body['notes'] : {}
-  parts = %w[bg ap re hi].map { |key| notes[key].to_s.strip }
-  unless parts.all?(&:empty?)
-    args += ['--notes', parts.join('|')]
-  end
-  args << '--featured' if body['featured'] == true
-  [args, errors]
-end
-
-def build_member(body)
-  errors = []
-  %w[name nameCn role].each { |key| errors << key if body[key].to_s.strip.empty? }
-  errors << 'year' if body['year'].to_s.strip.empty?
-  image = save_upload(body['image'])
-  errors << 'image' if image.nil?
-  return [nil, errors] unless errors.empty?
-
-  args = ['ruby', 'scripts/add_member.rb',
-          '--name', body['name'].to_s.strip,
-          '--name-cn', body['nameCn'].to_s.strip,
-          '--role', body['role'].to_s.strip,
-          '--year', body['year'].to_s.strip,
-          '--image', image]
-  args += ['--email', body['email'].to_s.strip] unless body['email'].to_s.strip.empty?
-  args += ['--homepage', body['homepage'].to_s.strip] unless body['homepage'].to_s.strip.empty?
-  args += ['--status', 'incoming'] if body['incoming'] == true
-  [args, errors]
+  args.concat(['--image', image]) if image
+  args
 end
 
 server = nil
-port = (ENV['PORT'] || 4567).to_i
+port = Integer(ENV.fetch('PORT', '4567'))
 3.times do
   begin
     server = WEBrick::HTTPServer.new(Port: port, BindAddress: '127.0.0.1', AccessLog: [], Logger: WEBrick::Log.new(File::NULL))
@@ -96,47 +64,63 @@ port = (ENV['PORT'] || 4567).to_i
     port += 1
   end
 end
-abort '端口被占用，试试 PORT=5000 ruby scripts/form.rb' unless server
+abort '端口被占用，试试 PORT=5000 bundle exec ruby scripts/form.rb' unless server
+
+authority = "127.0.0.1:#{server.listeners.first.addr[1]}"
+origin = "http://#{authority}"
+token = SecureRandom.hex(32)
 
 server.mount_proc('/') do |req, res|
-  res['Content-Type'] = 'text/html; charset=utf-8'
-  res.body = File.read(HTML, encoding: 'UTF-8')
+  res['Cache-Control'] = 'no-store'
+  if req.header['host'].first != authority
+    res.status = 403
+  elsif req.path != '/'
+    res.status = 404
+  elsif req.request_method != 'GET'
+    res.status = 405
+  else
+    res['Content-Type'] = 'text/html; charset=utf-8'
+    res.body = File.read(HTML, encoding: 'UTF-8').sub('__NEUIR_FORM_TOKEN__', token)
+  end
 end
 
 server.mount_proc('/api/add') do |req, res|
   res['Content-Type'] = 'application/json; charset=utf-8'
+  res['Cache-Control'] = 'no-store'
+  if req.path != '/api/add' || req.request_method != 'POST'
+    res.status = 405
+    res.body = JSON.generate(ok: false, message: '请在录入页面提交。')
+    next
+  end
+  if req.header['host'].first != authority || req.header['origin'].first != origin ||
+     req.header['x-neuir-form-token'].first != token || req.content_type != 'application/json'
+    res.status = 403
+    res.body = JSON.generate(ok: false, message: '录入会话无效，请刷新本机页面。')
+    next
+  end
+
   begin
-    body = JSON.parse(req.body.to_s)
-    args, errors = body['kind'] == 'member' ? build_member(body) : build_paper(body)
-    if args.nil?
-      res.body = JSON.generate(ok: false, stage: 'input', message: "还有必填项没填：#{errors.join('、')}")
-      next
+    if req.content_length.to_i > MAX_REQUEST_BYTES || req.body.to_s.bytesize > MAX_REQUEST_BYTES
+      raise SiteAuthoring::Error, '文件过大，请压缩图片后再上传。'
     end
-    ok, log = run_cmd(args)
-    res.body = JSON.generate(ok: ok, stage: 'write', log: log, command: args.map { |a| a.include?(' ') ? "'#{a}'" : a }.join(' '))
-  rescue StandardError => e
-    res.body = JSON.generate(ok: false, stage: 'crash', message: e.message)
+    body = JSON.parse(req.body.to_s)
+    raise SiteAuthoring::Error, '录入请求格式有误。' unless body.is_a?(Hash)
+
+    Dir.mktmpdir('neuir-upload-') do |folder|
+      args = add_command(body, save_upload(body['image'], folder))
+      log, status = Open3.capture2e(*args, chdir: SiteAuthoring::ROOT)
+      res.body = JSON.generate(ok: status.success?, log: log)
+    end
+  rescue JSON::ParserError, SiteAuthoring::Error => e
+    res.status = 422
+    res.body = JSON.generate(ok: false, message: e.message)
   end
 end
 
-server.mount_proc('/api/validate') do |req, res|
-  res['Content-Type'] = 'application/json; charset=utf-8'
-  ok, log = run_cmd(['bash', 'scripts/validate.sh'])
-  res.body = JSON.generate(ok: ok, log: log)
-end
-
-server.mount_proc('/api/publish') do |req, res|
-  res['Content-Type'] = 'application/json; charset=utf-8'
-  body = (JSON.parse(req.body.to_s) rescue {})
-  message = body['message'].to_s.strip
-  message = '更新站内内容' if message.empty?
-  ok, log = run_cmd(['bash', 'scripts/publish.sh', message])
-  res.body = JSON.generate(ok: ok, log: log)
-end
-
-url = "http://127.0.0.1:#{port}/"
+url = "#{origin}/"
+$stdout.sync = true
 puts "录入界面已启动：#{url}"
-puts '关掉这个终端窗口即可停止。'
+puts '按 Ctrl+C 停止。'
 Thread.new { sleep 1; system('open', url) }
-trap('INT') { server.shutdown }
+%w[INT TERM].each { |signal| trap(signal) { server.shutdown } }
 server.start

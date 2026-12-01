@@ -32,6 +32,8 @@ JEKYLL_ENV=production bundle exec jekyll build
 
 Changes pushed to `main` are built by GitHub Actions and deployed to the `gh-pages` branch.
 
+Use `bundle exec ruby scripts/form.rb` to add content through the local form. The form writes and validates the change locally. Review the changed files and make a commit before using `scripts/publish.sh --preview`. The preview lists every commit that would be published and prints a confirmation command for the current local and remote commits.
+
 ## Acknowledgements
 
 This website is based on the [Lab Website Template](https://greene-lab.gitbook.io/lab-website-template-docs) developed by Greene Lab.
