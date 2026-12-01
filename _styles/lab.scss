@@ -78,22 +78,6 @@ header[data-big]:after {
     linear-gradient(180deg, #04101fc4 0%, #04101f85 42%, #04101fe6 100%);
   background-size: auto, auto, auto, auto, 72px 72px, 72px 72px, auto;
   background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat;
-  animation: lab-drift 22s ease-in-out infinite alternate;
-}
-
-@keyframes lab-drift {
-  from {
-    transform: translate3d(-1.2%, -0.8%, 0) scale(1.02);
-  }
-  to {
-    transform: translate3d(1.2%, 1%, 0) scale(1.06);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  header[data-big]:after {
-    animation: none;
-  }
 }
 
 header[data-big] .home {

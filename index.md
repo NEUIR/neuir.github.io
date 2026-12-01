@@ -64,8 +64,6 @@ NEU-ModelBest 数据智能联合实验室由东北大学与面壁智能于 2026 
 
 <!-- section break -->
 
-<!-- section break -->
-
 ## 最新动态
 
 {% assign news_pinned = site.posts | where: "pinned", true | sort: "date" | reverse %}
@@ -87,14 +85,14 @@ NEU-ModelBest 数据智能联合实验室由东北大学与面壁智能于 2026 
 
 <div class="highlight-videos">
   <figure class="highlight-video">
-    <video controls playsinline preload="metadata" poster="{{ '/images/videos/ultrarag.jpg' | relative_url }}">
+    <video controls playsinline preload="none" poster="{{ '/images/videos/ultrarag.webp' | relative_url }}" aria-label="UltraRAG 演示">
       <source src="{{ '/assets/videos/ultrarag.mp4' | relative_url }}" type="video/mp4">
       您的浏览器不支持视频播放。
     </video>
     <figcaption><span class="highlight-video-title">UltraRAG</span><span class="highlight-video-desc">基于 MCP 的 RAG 开源框架：可视化拖拽搭建检索增强流水线</span></figcaption>
   </figure>
   <figure class="highlight-video">
-    <video controls playsinline preload="metadata" poster="{{ '/images/videos/staffdeck.jpg' | relative_url }}">
+    <video controls playsinline preload="none" poster="{{ '/images/videos/staffdeck.webp' | relative_url }}" aria-label="StaffDeck 演示">
       <source src="{{ '/assets/videos/staffdeck.mp4' | relative_url }}" type="video/mp4">
       您的浏览器不支持视频播放。
     </video>
