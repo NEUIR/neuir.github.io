@@ -6,6 +6,7 @@
   repo: OpenBMB/StaffDeck
   stars_width: 114
   date: 2026
+  honor: CCF 青年开源专项基金种子计划 · 重点级
   badges:
     - 数字员工
     - 企业级平台
@@ -24,6 +25,7 @@
   repo: OpenBMB/UltraRAG
   stars_width: 122
   date: 2025
+  honor: CCF 青年开源专项基金种子计划 · 重点级
   badges:
     - RAG
     - MCP

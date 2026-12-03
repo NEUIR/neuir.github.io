@@ -29,8 +29,12 @@
       </div>
     {% endif %}
 
-    {% if include.badges.size > 0 or include.repo or include.resources.size > 0 %}
+    {% if include.honor or include.badges.size > 0 or include.repo or include.resources.size > 0 %}
       <div class="project-badges" role="group" aria-label="{{ include.title }} 项目标记">
+        {% if include.honor %}
+          <span class="project-badge project-badge--honor">{{ include.honor }}</span>
+        {% endif %}
+
         {% for badge in include.badges %}
           <span class="project-badge">{{ badge }}</span>
         {% endfor %}

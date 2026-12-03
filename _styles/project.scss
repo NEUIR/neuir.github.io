@@ -107,6 +107,13 @@ $project-image-width: 290px;
   white-space: nowrap;
 }
 
+.project-badge--honor {
+  border-color: rgba(180, 83, 9, 0.32);
+  background: rgba(251, 191, 36, 0.14);
+  color: #9a5b06;
+  font-weight: var(--bold);
+}
+
 .project-shield {
   display: inline-flex;
   align-items: center;
