@@ -612,3 +612,11 @@ teaching-llms-to-learn-tool-trialing-and-execution-through-envir:
   approach: "提出 ToolMaster：先用教师模型生成的轨迹做模仿学习，轨迹里显式包含「试工具」和「自我纠错」；再用强化学习同时协调试工具（trial）与执行（execution）两个阶段，让模型在环境反馈中积累可复用的工具经验。"
   results: "在 ToolBench 类基准上，以 Qwen2.5-7B 与 Qwen3-8B 为骨干都全面领先零样本、SFT、ToolLLM、FTRL、ToolRL 等基线；工具相似度越低（越陌生）时优势越明显，说明提升主要来自泛化而不是记忆。"
   highlights: "把「模仿黄金轨迹」换成「和环境交互中学」，试错经验可以迁移到新工具；代码与数据已开源（NEUIR/ToolMaster）。"
+
+seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc:
+  background: 多轮检索里，推理轨迹一长，先前累积的知识和已生成的子查询会反过来干扰后续决策，模型反复查同一个侧面，拿回一堆重复内容。
+  approach: 先用模型自身参数知识为问题构建一张引导草图，由若干 steering gist 组成、每个后面留一个空槽；再以 gist 为方向生成子查询、检索并精炼证据填入槽位；最后把填满的草图作为上下文生成答案。
+  results: 在 HotpotQA、2WikiMultiHopQA、MuSiQue、Bamboogle、NQ、AmbigQA 六个数据集和 Qwen3-32B、Llama3.1-70B、GLM-4.5
+    三种骨干上均优于基线，平均提升超过 2%。
+  highlights: 检索次数没有变多，但子查询语义相似度最低、文档重叠最少，HotpotQA 上最大 Recall@5 达 68.85；平均推理时延 3.82
+    秒，反而低于 DeepNote 的 4.05 秒。

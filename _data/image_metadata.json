@@ -2506,5 +2506,25 @@
   "images/thumbnails/headshots/yuxuan-ren-360.webp": {
     "width": 360,
     "height": 360
+  },
+  "images/projects/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc.webp": {
+    "width": 1592,
+    "height": 882
+  },
+  "images/thumbnails/projects/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc-320.webp": {
+    "width": 320,
+    "height": 177
+  },
+  "images/thumbnails/projects/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc-480.webp": {
+    "width": 480,
+    "height": 266
+  },
+  "images/thumbnails/projects/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc-640.webp": {
+    "width": 640,
+    "height": 355
+  },
+  "images/thumbnails/projects/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc-960.webp": {
+    "width": 960,
+    "height": 532
   }
 }

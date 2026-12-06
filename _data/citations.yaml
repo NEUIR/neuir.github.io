@@ -1919,3 +1919,24 @@
     让模型先在环境里动手试工具、再执行任务，用试错得来的经验替代死记硬背的调用轨迹，显著提升对陌生工具的泛化与鲁棒性。
   abstract: >-
     Equipping Large Language Models (LLMs) with external tools enables them to solve complex real-world problems. However, the robustness of existing methods remains a critical challenge when confronting novel or evolving tools. Existing trajectory-centric paradigms primarily rely on memorizing static solution paths during training, which limits the ability of LLMs to generalize tool usage to newly introduced or previously unseen tools. In this paper, we propose ToolMaster, a framework that shifts tool use from imitating golden tool-calling trajectories to actively learning tool usage through interaction with the environment. To optimize LLMs for tool planning and invocation, ToolMaster adopts a trial-and-execution paradigm, which trains LLMs to first imitate teacher-generated trajectories containing explicit tool trials and self-correction, followed by reinforcement learning to coordinate the trial and execution phases jointly. This process enables agents to autonomously explore correct tool usage by actively interacting with environments and forming experiential knowledge that benefits tool execution. Experimental results demonstrate that ToolMaster significantly outperforms existing baselines in terms of generalization and robustness across unseen or unfamiliar tools.
+
+- authors:
+  - Xinze Li
+  - Yuqing Lan
+  - Zhenghao Liu
+  - Haidong Xin
+  - Yukun Yan
+  - Shuo Wang
+  - Zheni Zeng
+  - Sen Mei
+  - Ge Yu
+  - Maosong Sun
+  date: '2026-12-06'
+  image: images/projects/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc.webp
+  link: https://arxiv.org/abs/2601.09402
+  publisher: Journal of Frontiers of Computer Science (FCS)
+  title: 'SEEK: Steering LLM Reasoning for RAG via Internal Reasoning Sketches'
+  slug: seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc
+  status: accepted
+  description: 让大模型先给问题画一张带空槽的推理草图，再沿草图逐槽检索填空，避免多轮检索反复查同一个侧面。
+  mark: fcs2026
