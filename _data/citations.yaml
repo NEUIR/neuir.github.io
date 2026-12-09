@@ -1937,6 +1937,6 @@
   publisher: Journal of Frontiers of Computer Science (FCS)
   title: 'SEEK: Steering LLM Reasoning for RAG via Internal Reasoning Sketches'
   slug: seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc
-  status: accepted
+  status: published
   description: 让大模型先给问题画一张带空槽的推理草图，再沿草图逐槽检索填空，避免多轮检索反复查同一个侧面。
   mark: fcs2026
