@@ -93,7 +93,7 @@
 
 
 
-  <link href="/assets/css/site.css?v=1796782780" rel="stylesheet">
+  <link href="/assets/css/site.css?v=1796783282" rel="stylesheet">
 
   
 <script>
@@ -107,7 +107,7 @@
 <script src="/assets/vendor/popper.min.js?v=c212f4b505a8" defer></script>
 <script src="/assets/vendor/tippy.min.js?v=3f0fe70eb26c" defer></script>
 
-<script src="/assets/js/site.js?v=1796782780" defer></script>
+<script src="/assets/js/site.js?v=1796783282" defer></script>
 
 
 
@@ -250,7 +250,7 @@
       
       SEEK 论文被 Frontiers of Computer Science 接收
     </h3>
-    <p class="news-row-summary" data-search="近日 实验室论文 SEEK  Steering LLM Reasoning for RAG via Internal Reasoning Sketches 被 Frontiers of Computer Science FCS  接收 将以 Letter 形式正式发表 论文由东北大学与清华大学 面壁智能的研究者共同完成 刘正皓与闫宇坤为通讯作者 Frontiers of Computer Science  计算机科学前沿  由教育部主管 高等教育出版社与北京航空航天大学共同主办 Springer Nature 海外发行 2007 年创刊 主编为周志华院士 期刊被 SCI Ei DBLP 等收录 为 CCF 推荐 B 类期刊 2024 年影响因子 4 6                                 SEEK 整体流程 先用参数知识构建引导草图 再沿草图 gist 迭代检索 精炼并回填知识 最后用填充好的草图生成答案       推理链越长 检索越容易失焦检索增强生成让大模型在生成时引入外部知识 近两年的做法更进一步 不只检索一次 而是让模型边推理边检索 多轮累积证据再作答 但推理轨迹一长 先前累积的知识和已经生成的子查询会反过来干扰后续的检索决策  模型反复检索同一个侧面 子查询意图高度重叠 拿回一堆重复内容 论文把这种现象概括为子查询意图重复与知识获取冗余 先立骨架 再填知识SEEK 的做法是先规划 再检索 后填充 把知识获取变成一次有序的填空   初始化 模型基于自身参数知识 为给定问题构建一张引导草图 steering sketch  由多组 steering gist 组成 每个 gist 对应回答该问题所需的一个知识维度 后面留出一个空槽位   迭代填充 以 gist 为方向生成子查询 检索 top k 文档 把结果精炼成证据后填入对应槽位 尚未填满的槽位继续引导下一轮检索   生成答案 整张填满的草图作为上下文输入模型生成最终答案 并可直接检查哪一块证据支撑了哪一句结论 关键在于 检索不再由自由漂移的推理链驱动 而是被一张有明确空位的骨架牵引 每一步都有具体目标 也能判断是否已经满足 六个数据集 三种骨干模型上的一致提升评测覆盖多跳与单跳两类任务 HotpotQA 2WikiMultiHopQA MuSiQue Bamboogle NQ AmbigQA  骨干模型为 Qwen3 32B Llama3 1 70B Instruct 与 GLM 4 5 对比对象包括 Vanilla RAG ReWOO Iter RetGen RAT DeepNote Search o1 SEEK 在全部数据集与骨干模型上均优于基线 平均提升超过 2  以 GLM 4 5 为骨干时平均分为 57 2 Vanilla RAG 为 54 7 消融实验说明两个组件都不能省 以 Qwen3 32B 为例 去掉迭代检索 平均分从 51 1 降到 44 3 去掉草图初始化 降到 44 4 分析部分解释了原因 SEEK 生成的子查询语义相似度最低 相邻步骤召回的文档重叠也最少 HotpotQA 上子查询的最大 Recall 5 达 68 85 平均推理时延 3 82 秒 低于 DeepNote 的 4 05 秒 若把槽位改为并行填充可压到 2 18 秒 这也意味着一条使用边界 草图由模型自身的参数知识初始化 领域内参数知识越薄 初始化质量就越受限 此时需要外部知识兜底                                                                     SEEK  Steering LLM Reasoning for RAG via Internal Reasoning Sketches                            Xinze Li  Yuqing Lan  Zhenghao Liu  Haidong Xin  Yukun Yan  Shuo Wang  Zheni Zeng  Sen Mei  Ge Yu  Maosong Sun                    Journal of Frontiers of Computer Science  FCS          nbsp   nbsp         2026                   nbsp   nbsp 已录用                                  让大模型先给问题画一张带空槽的推理草图 再沿草图逐槽检索填空 避免多轮检索反复查同一个侧面                                 查看导读                                     论文预印本见 arXiv 2601 09402 完整解读见公众号原文 ">近日，实验室论文 SEEK: Steering LLM Reasoning for RAG via Internal Reasoning Sketches 被 Frontiers of Computer Science（FCS） 接收...</p>
+    <p class="news-row-summary" data-search="近日 实验室论文 SEEK  Steering LLM Reasoning for RAG via Internal Reasoning Sketches 被 Frontiers of Computer Science FCS  接收 将以 Letter 形式正式发表 论文由东北大学与清华大学 面壁智能的研究者共同完成 刘正皓与闫宇坤为通讯作者 Frontiers of Computer Science  计算机科学前沿  由教育部主管 高等教育出版社与北京航空航天大学共同主办 Springer Nature 海外发行 2007 年创刊 主编为周志华院士 期刊被 SCI Ei DBLP 等收录 为 CCF 推荐 B 类期刊 2024 年影响因子 4 6                                 SEEK 整体流程 先用参数知识构建引导草图 再沿草图 gist 迭代检索 精炼并回填知识 最后用填充好的草图生成答案       推理链越长 检索越容易失焦检索增强生成让大模型在生成时引入外部知识 近两年的做法更进一步 不只检索一次 而是让模型边推理边检索 多轮累积证据再作答 但推理轨迹一长 先前累积的知识和已经生成的子查询会反过来干扰后续的检索决策  模型反复检索同一个侧面 子查询意图高度重叠 拿回一堆重复内容 论文把这种现象概括为子查询意图重复与知识获取冗余 先立骨架 再填知识SEEK 的做法是先规划 再检索 后填充 把知识获取变成一次有序的填空   初始化 模型基于自身参数知识 为给定问题构建一张引导草图 steering sketch  由多组 steering gist 组成 每个 gist 对应回答该问题所需的一个知识维度 后面留出一个空槽位   迭代填充 以 gist 为方向生成子查询 检索 top k 文档 把结果精炼成证据后填入对应槽位 尚未填满的槽位继续引导下一轮检索   生成答案 整张填满的草图作为上下文输入模型生成最终答案 并可直接检查哪一块证据支撑了哪一句结论 关键在于 检索不再由自由漂移的推理链驱动 而是被一张有明确空位的骨架牵引 每一步都有具体目标 也能判断是否已经满足 六个数据集 三种骨干模型上的一致提升评测覆盖多跳与单跳两类任务 HotpotQA 2WikiMultiHopQA MuSiQue Bamboogle NQ AmbigQA  骨干模型为 Qwen3 32B Llama3 1 70B Instruct 与 GLM 4 5 对比对象包括 Vanilla RAG ReWOO Iter RetGen RAT DeepNote Search o1 SEEK 在全部数据集与骨干模型上均优于基线 平均提升超过 2  以 GLM 4 5 为骨干时平均分为 57 2 Vanilla RAG 为 54 7 消融实验说明两个组件都不能省 以 Qwen3 32B 为例 去掉迭代检索 平均分从 51 1 降到 44 3 去掉草图初始化 降到 44 4 分析部分解释了原因 SEEK 生成的子查询语义相似度最低 相邻步骤召回的文档重叠也最少 HotpotQA 上子查询的最大 Recall 5 达 68 85 平均推理时延 3 82 秒 低于 DeepNote 的 4 05 秒 若把槽位改为并行填充可压到 2 18 秒 这也意味着一条使用边界 草图由模型自身的参数知识初始化 领域内参数知识越薄 初始化质量就越受限 此时需要外部知识兜底                                                                     SEEK  Steering LLM Reasoning for RAG via Internal Reasoning Sketches                            Xinze Li  Yuqing Lan  Zhenghao Liu  Haidong Xin  Yukun Yan  Shuo Wang  Zheni Zeng  Sen Mei  Ge Yu  Maosong Sun                    Journal of Frontiers of Computer Science  FCS          nbsp   nbsp         2026                   nbsp   nbsp 已录用        CCF B                          让大模型先给问题画一张带空槽的推理草图 再沿草图逐槽检索填空 避免多轮检索反复查同一个侧面                                 查看导读                                     论文预印本见 arXiv 2601 09402 完整解读见公众号原文 ">近日，实验室论文 SEEK: Steering LLM Reasoning for RAG via Internal Reasoning Sketches 被 Frontiers of Computer Science（FCS） 接收...</p>
   </div>
 </a>
 
