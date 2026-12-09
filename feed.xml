@@ -1,4 +1,103 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://neuir.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://neuir.github.io/" rel="alternate" type="text/html" /><updated>2026-12-03T02:50:08+00:00</updated><id>https://neuir.github.io/feed.xml</id><title type="html">NEU-ModelBest数据智能联合实验室</title><subtitle>NEU-ModelBest数据智能联合实验室依托东北大学计算机科学与工程学院计算机科学系建设，由东北大学与面壁智能共建，刘正皓副教授牵头，于戈教授、谷峪教授共同指导。实验室围绕语义相关性建模、多模态文档理解与内外源知识协同的检索增强生成开展研究，在 TREC-COVID 文档检索评测中排名第一，提出首个端到端文档 RAG 框架 VisRAG，联合研发 MiniCPM 检索增强组件，开源 UltraRAG、StaffDeck 等项目。</subtitle><entry><title type="html">UltraRAG 与 StaffDeck 入选青年开源专项基金种子计划重点级项目</title><link href="https://neuir.github.io/2026/12/03/post.html" rel="alternate" type="text/html" title="UltraRAG 与 StaffDeck 入选青年开源专项基金种子计划重点级项目" /><published>2026-12-03T00:00:00+00:00</published><updated>2026-12-03T02:46:04+00:00</updated><id>https://neuir.github.io/2026/12/03/post</id><content type="html" xml:base="https://neuir.github.io/2026/12/03/post.html"><![CDATA[<p>12 月 3 日，中国计算机学会（CCF）开源发展技术委员会公布<strong>青年开源专项基金种子计划第二批入选项目名单</strong>。实验室与面壁智能联合研发的开源框架 <strong>UltraRAG</strong> 与数字员工系统 <strong>StaffDeck</strong> 同时入选<strong>重点级项目</strong>。</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://neuir.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://neuir.github.io/" rel="alternate" type="text/html" /><updated>2026-12-09T02:19:40+00:00</updated><id>https://neuir.github.io/feed.xml</id><title type="html">NEU-ModelBest数据智能联合实验室</title><subtitle>NEU-ModelBest数据智能联合实验室依托东北大学计算机科学与工程学院计算机科学系建设，由东北大学与面壁智能共建，刘正皓副教授牵头，于戈教授、谷峪教授共同指导。实验室围绕语义相关性建模、多模态文档理解与内外源知识协同的检索增强生成开展研究，在 TREC-COVID 文档检索评测中排名第一，提出首个端到端文档 RAG 框架 VisRAG，联合研发 MiniCPM 检索增强组件，开源 UltraRAG、StaffDeck 等项目。</subtitle><entry><title type="html">SEEK 论文被 Frontiers of Computer Science 接收</title><link href="https://neuir.github.io/2026/12/06/seek-fcs.html" rel="alternate" type="text/html" title="SEEK 论文被 Frontiers of Computer Science 接收" /><published>2026-12-06T00:00:00+00:00</published><updated>2026-12-09T02:18:20+00:00</updated><id>https://neuir.github.io/2026/12/06/seek-fcs</id><content type="html" xml:base="https://neuir.github.io/2026/12/06/seek-fcs.html"><![CDATA[<p>近日，实验室论文 <strong>SEEK: Steering LLM Reasoning for RAG via Internal Reasoning Sketches</strong> 被 <strong>Frontiers of Computer Science（FCS）</strong> 接收，将以 Letter 形式正式发表。论文由东北大学与清华大学、面壁智能的研究者共同完成，刘正皓与闫宇坤为通讯作者。</p>
+
+<p>Frontiers of Computer Science（《计算机科学前沿》）由教育部主管，高等教育出版社与北京航空航天大学共同主办，Springer Nature 海外发行，2007 年创刊，主编为周志华院士。期刊被 SCI、Ei、DBLP 等收录，为 CCF 推荐 B 类期刊，2024 年影响因子 4.6。</p>
+
+<figure class="figure">
+  
+    <span class="figure-image">
+  
+    <img src="/images/posts/2026-12-06-seek/pipeline.webp" width="1400" height="776" style="
+        max-width: 100%;
+        height: auto;
+      " alt="SEEK 整体流程：先用参数知识构建引导草图，再沿草图 gist 迭代检索、精炼并回填知识，最后用填充好的草图生成答案。" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" />
+  
+    </span>
+  
+  
+    <figcaption class="figure-caption">
+      SEEK 整体流程：先用参数知识构建引导草图，再沿草图 gist 迭代检索、精炼并回填知识，最后用填充好的草图生成答案。
+
+    </figcaption>
+  
+</figure>
+
+<p><strong>推理链越长，检索越容易失焦</strong></p>
+
+<p>检索增强生成让大模型在生成时引入外部知识。近两年的做法更进一步：不只检索一次，而是让模型边推理边检索，多轮累积证据再作答。但推理轨迹一长，先前累积的知识和已经生成的子查询会反过来干扰后续的检索决策——模型反复检索同一个侧面，子查询意图高度重叠，拿回一堆重复内容。论文把这种现象概括为<strong>子查询意图重复与知识获取冗余</strong>。</p>
+
+<p><strong>先立骨架，再填知识</strong></p>
+
+<p>SEEK 的做法是先规划、再检索、后填充，把知识获取变成一次有序的填空。</p>
+
+<ul>
+  <li><strong>初始化</strong>：模型基于自身参数知识，为给定问题构建一张引导草图（steering sketch），由多组 steering gist 组成，每个 gist 对应回答该问题所需的一个知识维度，后面留出一个空槽位。</li>
+  <li><strong>迭代填充</strong>：以 gist 为方向生成子查询，检索 top-k 文档，把结果精炼成证据后填入对应槽位；尚未填满的槽位继续引导下一轮检索。</li>
+  <li><strong>生成答案</strong>：整张填满的草图作为上下文输入模型生成最终答案，并可直接检查哪一块证据支撑了哪一句结论。</li>
+</ul>
+
+<p>关键在于，检索不再由自由漂移的推理链驱动，而是被一张有明确空位的骨架牵引：每一步都有具体目标，也能判断是否已经满足。</p>
+
+<p><strong>六个数据集、三种骨干模型上的一致提升</strong></p>
+
+<p>评测覆盖多跳与单跳两类任务（HotpotQA、2WikiMultiHopQA、MuSiQue、Bamboogle、NQ、AmbigQA），骨干模型为 Qwen3-32B、Llama3.1-70B-Instruct 与 GLM-4.5，对比对象包括 Vanilla RAG、ReWOO、Iter-RetGen、RAT、DeepNote、Search-o1。SEEK 在全部数据集与骨干模型上均优于基线，平均提升超过 <strong>2%</strong>；以 GLM-4.5 为骨干时平均分为 <strong>57.2</strong>，Vanilla RAG 为 54.7。</p>
+
+<p>消融实验说明两个组件都不能省：以 Qwen3-32B 为例，去掉迭代检索，平均分从 51.1 降到 44.3；去掉草图初始化，降到 44.4。分析部分解释了原因：SEEK 生成的子查询语义相似度最低，相邻步骤召回的文档重叠也最少，HotpotQA 上子查询的最大 Recall@5 达 68.85；平均推理时延 3.82 秒，低于 DeepNote 的 4.05 秒，若把槽位改为并行填充可压到 2.18 秒。这也意味着一条使用边界：草图由模型自身的参数知识初始化，领域内参数知识越薄，初始化质量就越受限，此时需要外部知识兜底。</p>
+
+<div class="citation-container">
+  <div class="citation" data-search-category="期刊 期刊论文 journal">
+    
+    
+    <div class="citation-image" data-lightbox="/images/projects/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc.webp" role="button" tabindex="0" aria-label="点击放大图片">
+      <img src="/images/projects/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc.webp" alt="SEEK: Steering LLM Reasoning for RAG via Internal Reasoning Sketches" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" />
+    </div>
+    
+
+    <div class="citation-text">
+      
+      
+
+      
+        <a href="/papers/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc/" class="citation-title">
+          SEEK: Steering LLM Reasoning for RAG via Internal Reasoning Sketches
+        </a>
+      
+
+      <div class="citation-authors" tabindex="0">
+        Xinze Li, Yuqing Lan, Zhenghao Liu, Haidong Xin, Yukun Yan, Shuo Wang, Zheni Zeng, Sen Mei, Ge Yu, Maosong Sun
+
+      </div>
+
+      <div class="citation-details">
+        <span class="citation-publisher">Journal of Frontiers of Computer Science (FCS)</span>
+        &nbsp;·&nbsp;
+        <span class="citation-date">2026</span>
+        
+          &nbsp;·&nbsp;<span>已录用</span>
+        </div>
+
+      
+      
+      <div class="citation-description">
+        让大模型先给问题画一张带空槽的推理草图，再沿草图逐槽检索填空，避免多轮检索反复查同一个侧面。
+
+      </div>
+      
+
+      
+      <a class="citation-more" href="/papers/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc/">
+        查看导读<span aria-hidden="true">→</span>
+      </a>
+      
+
+      
+
+      
+      
+    </div>
+  </div>
+</div>
+
+<p>论文预印本见 <a href="https://arxiv.org/abs/2601.09402">arXiv:2601.09402</a>，完整解读见<a href="https://mp.weixin.qq.com/s/9GPE5Q_IQN9OQtc52ocvoQ">公众号原文</a>。</p>]]></content><author><name></name></author><summary type="html"><![CDATA[近日，实验室论文 SEEK: Steering LLM Reasoning for RAG via Internal Reasoning Sketches 被 Frontiers of Computer Science（FCS） 接收，将以 Letter 形式正式发表。论文由东北大学与清华大学、面壁智能的研究者共同完成，刘正皓与闫宇坤为通讯作者。]]></summary></entry><entry><title type="html">UltraRAG 与 StaffDeck 入选青年开源专项基金种子计划重点级项目</title><link href="https://neuir.github.io/2026/12/03/post.html" rel="alternate" type="text/html" title="UltraRAG 与 StaffDeck 入选青年开源专项基金种子计划重点级项目" /><published>2026-12-03T00:00:00+00:00</published><updated>2026-12-09T02:18:20+00:00</updated><id>https://neuir.github.io/2026/12/03/post</id><content type="html" xml:base="https://neuir.github.io/2026/12/03/post.html"><![CDATA[<p>12 月 3 日，中国计算机学会（CCF）开源发展技术委员会公布<strong>青年开源专项基金种子计划第二批入选项目名单</strong>。实验室与面壁智能联合研发的开源框架 <strong>UltraRAG</strong> 与数字员工系统 <strong>StaffDeck</strong> 同时入选<strong>重点级项目</strong>。</p>
 
 <p>该计划由 CCF 开源发展技术委员会联合中国光华科技基金会青年开源基金实施，由“CCF-木兰科创开源孵化器”提供孵化支持，面向开源开发者、高校科研团队与行业技术从业者征集优质开源项目，并设置重点级与基础级两个评审扶持层级。所有入选项目均可获得专项基金资助，用于项目研发、迭代、落地与推广。第二批共有 123 个项目申报、117 个项目实际参与评分，评审专家从<strong>技术价值（30%）、项目可行性（25%）、开源影响力（20%）、社区潜力（15%）、生态贡献（10%）</strong>五个维度独立打分，最终评选出重点级项目 24 个、基础级项目 33 个。</p>
 
@@ -11,7 +110,7 @@
 
 <p>这两个项目与实验室“论文—系统—产品”的闭环定位一致：算法研究在论文中验证，能力沉淀到开源框架，再在真实业务场景中检验和反哺。此次入选既是评审专家对两个项目技术价值与社区影响力的认可，也为后续的版本迭代、文档建设与社区运营提供了支持。感谢面壁智能在模型训练与工程实现上的长期协作，也感谢所有参与项目开发、测试与反馈的贡献者。</p>
 
-<p>项目详情见<a href="/projects/">开源项目</a>页面，或直接访问 <a href="https://github.com/OpenBMB/UltraRAG">UltraRAG</a> 与 <a href="https://github.com/OpenBMB/StaffDeck">StaffDeck</a> 的开源仓库。完整入选名单见 CCF 开源发展技术委员会的<a href="https://mp.weixin.qq.com/s/NEmZzuN_hX4Ja3QJyg0Teg">公告原文</a>。</p>]]></content><author><name></name></author><summary type="html"><![CDATA[12 月 3 日，中国计算机学会（CCF）开源发展技术委员会公布青年开源专项基金种子计划第二批入选项目名单。实验室与面壁智能联合研发的开源框架 UltraRAG 与数字员工系统 StaffDeck 同时入选重点级项目。]]></summary></entry><entry><title type="html">实验室 2 篇论文被 KDD 2027 录用</title><link href="https://neuir.github.io/2026/11/10/post.html" rel="alternate" type="text/html" title="实验室 2 篇论文被 KDD 2027 录用" /><published>2026-11-10T00:00:00+00:00</published><updated>2026-12-03T02:46:04+00:00</updated><id>https://neuir.github.io/2026/11/10/post</id><content type="html" xml:base="https://neuir.github.io/2026/11/10/post.html"><![CDATA[<p>实验室共有 2 篇论文被 ACM SIGKDD 知识发现与数据挖掘大会（KDD 2027）的 <strong>Datasets and Benchmarks Track</strong> 录用。该 Track 分轮次评审，本轮为第一轮（Cycle 1）。</p>
+<p>项目详情见<a href="/projects/">开源项目</a>页面，或直接访问 <a href="https://github.com/OpenBMB/UltraRAG">UltraRAG</a> 与 <a href="https://github.com/OpenBMB/StaffDeck">StaffDeck</a> 的开源仓库。完整入选名单见 CCF 开源发展技术委员会的<a href="https://mp.weixin.qq.com/s/NEmZzuN_hX4Ja3QJyg0Teg">公告原文</a>。</p>]]></content><author><name></name></author><summary type="html"><![CDATA[12 月 3 日，中国计算机学会（CCF）开源发展技术委员会公布青年开源专项基金种子计划第二批入选项目名单。实验室与面壁智能联合研发的开源框架 UltraRAG 与数字员工系统 StaffDeck 同时入选重点级项目。]]></summary></entry><entry><title type="html">实验室 2 篇论文被 KDD 2027 录用</title><link href="https://neuir.github.io/2026/11/10/post.html" rel="alternate" type="text/html" title="实验室 2 篇论文被 KDD 2027 录用" /><published>2026-11-10T00:00:00+00:00</published><updated>2026-12-09T02:18:20+00:00</updated><id>https://neuir.github.io/2026/11/10/post</id><content type="html" xml:base="https://neuir.github.io/2026/11/10/post.html"><![CDATA[<p>实验室共有 2 篇论文被 ACM SIGKDD 知识发现与数据挖掘大会（KDD 2027）的 <strong>Datasets and Benchmarks Track</strong> 录用。该 Track 分轮次评审，本轮为第一轮（Cycle 1）。</p>
 
 <p>KDD 由美国计算机学会（ACM）数据挖掘与知识发现专业委员会（SIGKDD）主办，是数据挖掘领域历史最久、规模最大的旗舰会议，本届为第 33 届，属 CCF-A 类会议，数据挖掘、图学习与大模型评测方面的重要进展多在此首发。本届 KDD 的 Datasets and Benchmarks Track 专门收录高质量数据集、评测基准与可复现的评测方法。</p>
 
@@ -125,13 +224,13 @@
       
     </div>
   </div>
-</div>]]></content><author><name></name></author><summary type="html"><![CDATA[实验室共有 2 篇论文被 ACM SIGKDD 知识发现与数据挖掘大会（KDD 2027）的 Datasets and Benchmarks Track 录用。该 Track 分轮次评审，本轮为第一轮（Cycle 1）。]]></summary></entry><entry><title type="html">祝贺黄鹏程入选中国科协青年科技人才培育工程博士生专项计划</title><link href="https://neuir.github.io/2026/10/23/pengcheng-huang-cast.html" rel="alternate" type="text/html" title="祝贺黄鹏程入选中国科协青年科技人才培育工程博士生专项计划" /><published>2026-10-23T00:00:00+00:00</published><updated>2026-12-03T02:46:04+00:00</updated><id>https://neuir.github.io/2026/10/23/pengcheng-huang-cast</id><content type="html" xml:base="https://neuir.github.io/2026/10/23/pengcheng-huang-cast.html"><![CDATA[<p>近日，实验室博士研究生<strong>黄鹏程</strong>入选<strong>中国科协青年科技人才培育工程博士生专项计划</strong>。热烈祝贺！</p>
+</div>]]></content><author><name></name></author><summary type="html"><![CDATA[实验室共有 2 篇论文被 ACM SIGKDD 知识发现与数据挖掘大会（KDD 2027）的 Datasets and Benchmarks Track 录用。该 Track 分轮次评审，本轮为第一轮（Cycle 1）。]]></summary></entry><entry><title type="html">祝贺黄鹏程入选中国科协青年科技人才培育工程博士生专项计划</title><link href="https://neuir.github.io/2026/10/23/pengcheng-huang-cast.html" rel="alternate" type="text/html" title="祝贺黄鹏程入选中国科协青年科技人才培育工程博士生专项计划" /><published>2026-10-23T00:00:00+00:00</published><updated>2026-12-09T02:18:20+00:00</updated><id>https://neuir.github.io/2026/10/23/pengcheng-huang-cast</id><content type="html" xml:base="https://neuir.github.io/2026/10/23/pengcheng-huang-cast.html"><![CDATA[<p>近日，实验室博士研究生<strong>黄鹏程</strong>入选<strong>中国科协青年科技人才培育工程博士生专项计划</strong>。热烈祝贺！</p>
 
 <p>该计划由中国科协组织实施，面向在读博士研究生，围绕 2035 年建成科技强国的目标，创新青年科技人才发现、选拔与培养机制。入选者将获得学术交流、专家指导与项目支持等培养资源，依托科协的组织体系拓展学术视野、参与高水平科研协作，从而在科研起步阶段加速成长。由于面向全国高校与科研院所遴选，入选名额有限，竞争激烈。</p>
 
 <p>黄鹏程的研究方向为检索增强生成与大模型推理效率，在实验室期间以第一作者在 ACL、AI Open 发表论文 2 篇，并作为主要合作者在 NeurIPS、EMNLP、ACL 等会议发表论文 6 篇，工作覆盖长上下文对齐、扩散语言模型解码、检索知识利用与视频问答等方向，其中 MemoryCard、Chunks as Arms 等成果已开源。此次入选，既是对其个人研究工作的肯定，也体现了实验室在青年人才培养上的持续投入。</p>
 
-<p>项目介绍参见<a href="https://www.cast.org.cn/rc2/fwyfz/zgkxqnkjrcpygc/bsszxjh/xgtz/art/2026/art_552cec3bc26248d1a475b98727df804f.html">中国科协相关通知</a>。</p>]]></content><author><name></name></author><summary type="html"><![CDATA[近日，实验室博士研究生黄鹏程入选中国科协青年科技人才培育工程博士生专项计划。热烈祝贺！]]></summary></entry><entry><title type="html">实验室 6 篇论文被 EMNLP 2026 录用</title><link href="https://neuir.github.io/2026/08/21/post.html" rel="alternate" type="text/html" title="实验室 6 篇论文被 EMNLP 2026 录用" /><published>2026-08-21T00:00:00+00:00</published><updated>2026-12-03T02:46:04+00:00</updated><id>https://neuir.github.io/2026/08/21/post</id><content type="html" xml:base="https://neuir.github.io/2026/08/21/post.html"><![CDATA[<p>实验室共有 6 篇论文被 2026 年自然语言处理经验方法会议（EMNLP 2026）录用，其中主会 3 篇、Findings 3 篇。</p>
+<p>项目介绍参见<a href="https://www.cast.org.cn/rc2/fwyfz/zgkxqnkjrcpygc/bsszxjh/xgtz/art/2026/art_552cec3bc26248d1a475b98727df804f.html">中国科协相关通知</a>。</p>]]></content><author><name></name></author><summary type="html"><![CDATA[近日，实验室博士研究生黄鹏程入选中国科协青年科技人才培育工程博士生专项计划。热烈祝贺！]]></summary></entry><entry><title type="html">实验室 6 篇论文被 EMNLP 2026 录用</title><link href="https://neuir.github.io/2026/08/21/post.html" rel="alternate" type="text/html" title="实验室 6 篇论文被 EMNLP 2026 录用" /><published>2026-08-21T00:00:00+00:00</published><updated>2026-12-09T02:18:20+00:00</updated><id>https://neuir.github.io/2026/08/21/post</id><content type="html" xml:base="https://neuir.github.io/2026/08/21/post.html"><![CDATA[<p>实验室共有 6 篇论文被 2026 年自然语言处理经验方法会议（EMNLP 2026）录用，其中主会 3 篇、Findings 3 篇。</p>
 
 <p>EMNLP 由国际计算语言学协会旗下的 SIGDAT 主办，是自然语言处理领域规模仅次于 ACL 的年度会议（CCF-B 类），偏重方法落地与扎实的实证分析。2026 年 EMNLP 于 10 月 24 日至 29 日在匈牙利布达佩斯举行。</p>
 
@@ -460,7 +559,7 @@
       
     </div>
   </div>
-</div>]]></content><author><name></name></author><summary type="html"><![CDATA[实验室共有 6 篇论文被 2026 年自然语言处理经验方法会议（EMNLP 2026）录用，其中主会 3 篇、Findings 3 篇。]]></summary></entry><entry><title type="html">实验室 1 篇论文被 NLPCC 2026 录用</title><link href="https://neuir.github.io/2026/08/04/post.html" rel="alternate" type="text/html" title="实验室 1 篇论文被 NLPCC 2026 录用" /><published>2026-08-04T00:00:00+00:00</published><updated>2026-12-03T02:46:04+00:00</updated><id>https://neuir.github.io/2026/08/04/post</id><content type="html" xml:base="https://neuir.github.io/2026/08/04/post.html"><![CDATA[<p>实验室共有 1 篇论文被自然语言处理与中文计算国际会议（NLPCC 2026）录用。</p>
+</div>]]></content><author><name></name></author><summary type="html"><![CDATA[实验室共有 6 篇论文被 2026 年自然语言处理经验方法会议（EMNLP 2026）录用，其中主会 3 篇、Findings 3 篇。]]></summary></entry><entry><title type="html">实验室 1 篇论文被 NLPCC 2026 录用</title><link href="https://neuir.github.io/2026/08/04/post.html" rel="alternate" type="text/html" title="实验室 1 篇论文被 NLPCC 2026 录用" /><published>2026-08-04T00:00:00+00:00</published><updated>2026-12-09T02:18:20+00:00</updated><id>https://neuir.github.io/2026/08/04/post</id><content type="html" xml:base="https://neuir.github.io/2026/08/04/post.html"><![CDATA[<p>实验室共有 1 篇论文被自然语言处理与中文计算国际会议（NLPCC 2026）录用。</p>
 
 <p>NLPCC 由中国计算机学会（CCF）自然语言处理专业委员会主办，是自然语言处理与中文信息处理领域的重要国际会议，属 CCF-C 类会议，历年录用的工作集中在信息抽取、检索、生成与智能体等方向。</p>
 
@@ -516,7 +615,7 @@
       
     </div>
   </div>
-</div>]]></content><author><name></name></author><summary type="html"><![CDATA[实验室共有 1 篇论文被自然语言处理与中文计算国际会议（NLPCC 2026）录用。]]></summary></entry><entry><title type="html">实验室 1 篇论文被 ACM MM 2026 录用</title><link href="https://neuir.github.io/2026/07/10/post.html" rel="alternate" type="text/html" title="实验室 1 篇论文被 ACM MM 2026 录用" /><published>2026-07-10T00:00:00+00:00</published><updated>2026-12-03T02:46:04+00:00</updated><id>https://neuir.github.io/2026/07/10/post</id><content type="html" xml:base="https://neuir.github.io/2026/07/10/post.html"><![CDATA[<p>实验室共有 1 篇论文被第 34 届 ACM 国际多媒体会议（ACM MM 2026）录用。</p>
+</div>]]></content><author><name></name></author><summary type="html"><![CDATA[实验室共有 1 篇论文被自然语言处理与中文计算国际会议（NLPCC 2026）录用。]]></summary></entry><entry><title type="html">实验室 1 篇论文被 ACM MM 2026 录用</title><link href="https://neuir.github.io/2026/07/10/post.html" rel="alternate" type="text/html" title="实验室 1 篇论文被 ACM MM 2026 录用" /><published>2026-07-10T00:00:00+00:00</published><updated>2026-12-09T02:18:20+00:00</updated><id>https://neuir.github.io/2026/07/10/post</id><content type="html" xml:base="https://neuir.github.io/2026/07/10/post.html"><![CDATA[<p>实验室共有 1 篇论文被第 34 届 ACM 国际多媒体会议（ACM MM 2026）录用。</p>
 
 <p>ACM MM 由美国计算机学会主办，是多媒体领域规模最大、影响力最高的旗舰会议，属 CCF-A 类会议，覆盖多模态理解、多媒体检索与生成等方向。第 34 届 ACM MM 于 2026 年 11 月 10 日至 14 日在巴西里约热内卢举行。</p>
 
@@ -572,13 +671,13 @@
       
     </div>
   </div>
-</div>]]></content><author><name></name></author><summary type="html"><![CDATA[实验室共有 1 篇论文被第 34 届 ACM 国际多媒体会议（ACM MM 2026）录用。]]></summary></entry><entry><title type="html">面壁智能联合东北大学：共建数据智能联合实验室</title><link href="https://neuir.github.io/2026/07/08/modelbest-neu-lab.html" rel="alternate" type="text/html" title="面壁智能联合东北大学：共建数据智能联合实验室" /><published>2026-07-08T00:00:00+00:00</published><updated>2026-12-03T02:46:04+00:00</updated><id>https://neuir.github.io/2026/07/08/modelbest-neu-lab</id><content type="html" xml:base="https://neuir.github.io/2026/07/08/modelbest-neu-lab.html"><![CDATA[<figure class="figure">
+</div>]]></content><author><name></name></author><summary type="html"><![CDATA[实验室共有 1 篇论文被第 34 届 ACM 国际多媒体会议（ACM MM 2026）录用。]]></summary></entry><entry><title type="html">面壁智能联合东北大学：共建数据智能联合实验室</title><link href="https://neuir.github.io/2026/07/08/modelbest-neu-lab.html" rel="alternate" type="text/html" title="面壁智能联合东北大学：共建数据智能联合实验室" /><published>2026-07-08T00:00:00+00:00</published><updated>2026-12-09T02:18:20+00:00</updated><id>https://neuir.github.io/2026/07/08/modelbest-neu-lab</id><content type="html" xml:base="https://neuir.github.io/2026/07/08/modelbest-neu-lab.html"><![CDATA[<figure class="figure">
   
     <span class="figure-image">
   
     <img src="/images/posts/2026-07-08-modelbest-neu-lab/header.gif" style="
-        width: auto;
-        max-height: unset;
+        max-width: 100%;
+        height: auto;
       " alt="figure image" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" />
   
     </span>
@@ -593,8 +692,8 @@
     <span class="figure-image">
   
     <img src="/images/posts/2026-07-08-modelbest-neu-lab/signing.webp" style="
-        width: auto;
-        max-height: unset;
+        max-width: 100%;
+        height: auto;
       " alt="东北大学计算机科学与工程学院于戈教授与面壁智能技术合伙人、智能体产品负责人周界代表双方在战略合作协议上签字。" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" />
   
     </span>
@@ -612,8 +711,8 @@
     <span class="figure-image">
   
     <img src="/images/posts/2026-07-08-modelbest-neu-lab/unveiling.webp" style="
-        width: auto;
-        max-height: unset;
+        max-width: 100%;
+        height: auto;
       " alt="出席活动的老师和面壁智能代表共同见证联合实验室揭牌。" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" />
   
     </span>
@@ -641,8 +740,8 @@
     <span class="figure-image">
   
     <img src="/images/posts/2026-07-08-modelbest-neu-lab/channels.webp" style="
-        width: auto;
-        max-height: unset;
+        max-width: 100%;
+        height: auto;
       " alt="figure image" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" />
   
     </span>
@@ -655,8 +754,8 @@
     <span class="figure-image">
   
     <img src="/images/posts/2026-07-08-modelbest-neu-lab/follow.webp" style="
-        width: auto;
-        max-height: unset;
+        max-width: 100%;
+        height: auto;
       " alt="figure image" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" />
   
     </span>
@@ -664,7 +763,7 @@
   
 </figure>
 
-<p><strong>原文链接：</strong> <a href="https://mp.weixin.qq.com/s/XipNMVNO3yo9aFjg3BxE8A">面壁智能联合东北大学：共建数据智能联合实验室</a></p>]]></content><author><name>面壁智能</name></author><summary type="html"><![CDATA[近日，面壁智能与东北大学计算机科学与工程学院在沈阳正式签署产学研战略合作框架协议，双方共建“数据智能联合实验室”。]]></summary></entry><entry><title type="html">实验室 13 篇论文被 ACL 2026 录用</title><link href="https://neuir.github.io/2026/04/06/post.html" rel="alternate" type="text/html" title="实验室 13 篇论文被 ACL 2026 录用" /><published>2026-04-06T00:00:00+00:00</published><updated>2026-12-03T02:46:04+00:00</updated><id>https://neuir.github.io/2026/04/06/post</id><content type="html" xml:base="https://neuir.github.io/2026/04/06/post.html"><![CDATA[<p>实验室共有 13 篇论文被第 64 届计算语言学协会年会（ACL 2026）录用，其中主会 7 篇、Findings 6 篇。</p>
+<p><strong>原文链接：</strong> <a href="https://mp.weixin.qq.com/s/XipNMVNO3yo9aFjg3BxE8A">面壁智能联合东北大学：共建数据智能联合实验室</a></p>]]></content><author><name>面壁智能</name></author><summary type="html"><![CDATA[近日，面壁智能与东北大学计算机科学与工程学院在沈阳正式签署产学研战略合作框架协议，双方共建“数据智能联合实验室”。]]></summary></entry><entry><title type="html">实验室 13 篇论文被 ACL 2026 录用</title><link href="https://neuir.github.io/2026/04/06/post.html" rel="alternate" type="text/html" title="实验室 13 篇论文被 ACL 2026 录用" /><published>2026-04-06T00:00:00+00:00</published><updated>2026-12-09T02:18:20+00:00</updated><id>https://neuir.github.io/2026/04/06/post</id><content type="html" xml:base="https://neuir.github.io/2026/04/06/post.html"><![CDATA[<p>实验室共有 13 篇论文被第 64 届计算语言学协会年会（ACL 2026）录用，其中主会 7 篇、Findings 6 篇。</p>
 
 <p>ACL 年会是自然语言处理领域历史最久、影响力最大的学术会议（CCF-A 类），第 64 届于 2026 年 7 月 2 日至 7 日在美国加利福尼亚州圣迭戈举行。加上本届，实验室在 ACL 主会与 Findings 累计发表论文 28 篇。</p>
 
@@ -1356,7 +1455,7 @@
       
     </div>
   </div>
-</div>]]></content><author><name></name></author><summary type="html"><![CDATA[实验室共有 13 篇论文被第 64 届计算语言学协会年会（ACL 2026）录用，其中主会 7 篇、Findings 6 篇。]]></summary></entry><entry><title type="html">实验室 2 篇论文被 SIGIR 2026 录用</title><link href="https://neuir.github.io/2026/04/03/post.html" rel="alternate" type="text/html" title="实验室 2 篇论文被 SIGIR 2026 录用" /><published>2026-04-03T00:00:00+00:00</published><updated>2026-12-03T02:46:04+00:00</updated><id>https://neuir.github.io/2026/04/03/post</id><content type="html" xml:base="https://neuir.github.io/2026/04/03/post.html"><![CDATA[<p>实验室共有 2 篇论文被第 49 届国际信息检索研究与发展大会（SIGIR 2026）录用。</p>
+</div>]]></content><author><name></name></author><summary type="html"><![CDATA[实验室共有 13 篇论文被第 64 届计算语言学协会年会（ACL 2026）录用，其中主会 7 篇、Findings 6 篇。]]></summary></entry><entry><title type="html">实验室 2 篇论文被 SIGIR 2026 录用</title><link href="https://neuir.github.io/2026/04/03/post.html" rel="alternate" type="text/html" title="实验室 2 篇论文被 SIGIR 2026 录用" /><published>2026-04-03T00:00:00+00:00</published><updated>2026-12-09T02:18:20+00:00</updated><id>https://neuir.github.io/2026/04/03/post</id><content type="html" xml:base="https://neuir.github.io/2026/04/03/post.html"><![CDATA[<p>实验室共有 2 篇论文被第 49 届国际信息检索研究与发展大会（SIGIR 2026）录用。</p>
 
 <p>SIGIR 由 ACM 信息检索专业委员会主办，是信息检索领域最具权威性的学术会议（CCF-A 类），本届于 2026 年 7 月 20 日至 24 日在澳大利亚墨尔本举行。加上这两篇，实验室在 SIGIR 主会累计发表论文 7 篇，是实验室输出最集中的会议之一。</p>
 
@@ -1469,117 +1568,4 @@
       
     </div>
   </div>
-</div>]]></content><author><name></name></author><summary type="html"><![CDATA[实验室共有 2 篇论文被第 49 届国际信息检索研究与发展大会（SIGIR 2026）录用。]]></summary></entry><entry><title type="html">实验室 2 篇论文被 ICASSP 2026 录用</title><link href="https://neuir.github.io/2026/01/18/post.html" rel="alternate" type="text/html" title="实验室 2 篇论文被 ICASSP 2026 录用" /><published>2026-01-18T00:00:00+00:00</published><updated>2026-12-03T02:46:04+00:00</updated><id>https://neuir.github.io/2026/01/18/post</id><content type="html" xml:base="https://neuir.github.io/2026/01/18/post.html"><![CDATA[<p>实验室共有 2 篇论文被 2026 年 IEEE 国际声学、语音与信号处理会议（ICASSP 2026）录用。</p>
-
-<p>ICASSP 由 IEEE 信号处理学会主办，是语音、声学与信号处理领域规模最大的旗舰会议，属 CCF-B 类会议，近年在大模型语音交互与多模态信号理解方向的比重持续上升。ICASSP 2026 于 2026 年 5 月 4 日至 8 日在西班牙巴塞罗那举行。</p>
-
-<p>两篇论文把实验室在检索与推理上的积累延伸到事实核查与法律智能两个专业场景：</p>
-
-<ul>
-  <li><strong>EditMem</strong>：用可编辑的记忆承载多跳事实核查中的中间证据与结论，支持在证据更新时定点修改，而不必重跑整条推理链。</li>
-  <li><strong>LegalΔ</strong>：用思维链引导的信息增益做强化学习，帮助模型在缺少过程标注的法律数据上逐步学会可解释的推理路径。</li>
-</ul>
-
-<div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference">
-    
-    
-    <div class="citation-image" data-lightbox="/images/projects/legaldelta.webp" role="button" tabindex="0" aria-label="点击放大图片">
-      <img src="/images/projects/legaldelta.webp" alt="LegalΔ: Enhancing Legal Reasoning in LLMs via Reinforcement Learning with Chain-of-Thought Guided Information Gain" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" />
-    </div>
-    
-
-    <div class="citation-text">
-      
-      
-
-      
-        <a href="/papers/legal-enhancing-legal-reasoning-in-llms-via-reinforcement-learni/" class="citation-title">
-          LegalΔ: Enhancing Legal Reasoning in LLMs via Reinforcement Learning with Chain-of-Thought Guided Information Gain
-        </a>
-      
-
-      <div class="citation-authors" tabindex="0">
-        Xin Dai, Buqiang Xu, Zhenghao Liu, Yukun Yan, Huiyuan Xie, Xiaoyuan Yi, Shuo Wang, Ge Yu
-
-      </div>
-
-      <div class="citation-details">
-        <span class="citation-publisher">Proceedings of ICASSP</span>
-        &nbsp;·&nbsp;
-        <span class="citation-date">2026</span>
-        <span class="ccf-badge ccf-b">CCF-B</span></div>
-
-      
-      
-      <div class="citation-description">
-        提出 LegalΔ，用思维链引导的信息增益强化学习提升大模型的法律推理能力。
-
-      </div>
-      
-
-      
-      <a class="citation-more" href="/papers/legal-enhancing-legal-reasoning-in-llms-via-reinforcement-learni/">
-        查看导读<span aria-hidden="true">→</span>
-      </a>
-      
-
-      
-
-      
-      
-    </div>
-  </div>
-</div>
-
-<div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference">
-    
-    
-    <div class="citation-image" data-lightbox="/images/projects/editmem.webp" role="button" tabindex="0" aria-label="点击放大图片">
-      <img src="/images/projects/editmem.webp" alt="EditMem: Enhancing Multi-Hop Fact Verification via Editable Memory" loading="lazy" decoding="async" onerror="this.src = '/images/fallback.svg'; this.onerror = null;" />
-    </div>
-    
-
-    <div class="citation-text">
-      
-      
-
-      
-        <a href="/papers/editmem-enhancing-multi-hop-fact-verification-via-editable-memor/" class="citation-title">
-          EditMem: Enhancing Multi-Hop Fact Verification via Editable Memory
-        </a>
-      
-
-      <div class="citation-authors" tabindex="0">
-        Yuqing Lan, Zhenghao Liu, Yu Gu, Ge Yu
-
-      </div>
-
-      <div class="citation-details">
-        <span class="citation-publisher">Proceedings of ICASSP</span>
-        &nbsp;·&nbsp;
-        <span class="citation-date">2026</span>
-        <span class="ccf-badge ccf-b">CCF-B</span></div>
-
-      
-      
-      <div class="citation-description">
-        提出 EditMem，用可编辑记忆增强多跳事实验证中的证据组织与更新。
-
-      </div>
-      
-
-      
-      <a class="citation-more" href="/papers/editmem-enhancing-multi-hop-fact-verification-via-editable-memor/">
-        查看导读<span aria-hidden="true">→</span>
-      </a>
-      
-
-      
-
-      
-      
-    </div>
-  </div>
-</div>]]></content><author><name></name></author><summary type="html"><![CDATA[实验室共有 2 篇论文被 2026 年 IEEE 国际声学、语音与信号处理会议（ICASSP 2026）录用。]]></summary></entry></feed>
+</div>]]></content><author><name></name></author><summary type="html"><![CDATA[实验室共有 2 篇论文被第 49 届国际信息检索研究与发展大会（SIGIR 2026）录用。]]></summary></entry></feed>
