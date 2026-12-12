@@ -1,28 +1,34 @@
-/*
-  put a wrapper around each table to allow scrolling.
-*/
-
+// Only overflowing tables need a keyboard stop and a scrollable region.
 {
-  const onLoad = () => {
-    // for each top-level table
+  document.addEventListener("DOMContentLoaded", () => {
     const tables = document.querySelectorAll("table:not(table table)");
+    if (!tables.length) return;
+    const update = table => {
+      const wrapper = table.parentElement;
+      if (wrapper.scrollWidth > wrapper.clientWidth) {
+        wrapper.tabIndex = 0;
+        wrapper.setAttribute("role", "region");
+        const label = table.closest("[data-table-label]")?.dataset.tableLabel || "表格";
+        wrapper.setAttribute("aria-label", label + "（可横向滚动）");
+      } else {
+        for (const attr of ["tabindex", "role", "aria-label"]) wrapper.removeAttribute(attr);
+      }
+    };
+    const observer = window.ResizeObserver && new ResizeObserver(entries => {
+      for (const {target} of entries) update(target.matches("table") ? target : target.firstElementChild);
+    });
     for (const table of tables) {
-      // create wrapper with scroll
       const wrapper = document.createElement("div");
       wrapper.style.overflowX = "auto";
-      wrapper.tabIndex = 0;
-      wrapper.setAttribute("role", "region");
-      wrapper.setAttribute("aria-label", table.closest("[data-table-label]")?.dataset.tableLabel || "可横向滚动的表格");
-
-      // undo css force-text-wrap
       table.style.overflowWrap = "normal";
-
-      // add wrapper around table
-      table.parentNode.insertBefore(wrapper, table);
-      wrapper.appendChild(table);
+      table.before(wrapper);
+      wrapper.append(table);
+      observer?.observe(wrapper);
+      observer?.observe(table);
     }
-  };
-
-  // after page loads
-  document.addEventListener("DOMContentLoaded", onLoad);
+    if (!observer) {
+      tables.forEach(update);
+      window.addEventListener("resize", () => tables.forEach(update));
+    }
+  });
 }

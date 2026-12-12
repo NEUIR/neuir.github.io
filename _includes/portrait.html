@@ -1,5 +1,5 @@
 {% if include.lookup %}
-  {% assign member = site.members 
+  {% assign member = site.members
     | where_exp: "member", "member.slug == include.lookup"
     | first
   %}
@@ -15,7 +15,7 @@
 <div class="portrait-wrapper">
   {% if homepage != "" and homepage != "#" and homepage != "/team/#" and homepage != "/team/#/" %}
     <a
-      href="{{ homepage }}"
+      href="{{ homepage | escape }}"
       class="portrait"
       data-style="{{ include.style }}"
     >
@@ -26,24 +26,15 @@
     >
   {% endif %}
     <img
-      src="{{ portrait_image | relative_url }}"
+      src="{{ portrait_image | relative_url | escape }}"
       class="portrait-image"
-      alt="{{ portrait_name }}的头像"
+      alt=""
       loading="lazy"
       decoding="async"
       {% include fallback.html %}
     >
 
-    {% if member.name and member.name_cn %}
-      <span class="portrait-name">
-        <!-- {{ member.name | append: " (" | append: member.name_cn | append: ")" }} -->
-        {{ member.name_cn }}
-      </span>
-    {% else if member.name %}
-      <span class="portrait-name">
-        {{ member.name }}
-      </span>
-    {% endif %}
+    <span class="portrait-name">{{ portrait_name | escape }}</span>
 
     {% comment %}students show only their name; role label and email stay off their card{% endcomment %}
     {% assign student_roles = "phd,ms,bs,ex,joint" | split: "," %}
@@ -55,13 +46,13 @@
     {% if show_meta %}
       {% if member.description or type %}
         <span class="portrait-description">
-          {{ member.description | default: type.description }}
+          {{ member.description | default: type.description | escape }}
         </span>
       {% endif %}
 
       {% if member.affiliation %}
         <span class="portrait-affiliation" style="font-size: x-small;">
-          {{ member.affiliation }}
+          {{ member.affiliation | escape }}
         </span>
       {% endif %}
     {% endif %}

@@ -1,10 +1,10 @@
-<table class="alumni-table">
+<table class="alumni-table" data-table-label="往届成员">
   <thead>
     <tr>
-      <th>姓名</th>
-      <th>学位</th>
-      <th>入学</th>
-      <th>毕业去向</th>
+      <th scope="col">姓名</th>
+      <th scope="col">学位</th>
+      <th scope="col">入学</th>
+      <th scope="col">毕业去向</th>
     </tr>
   </thead>
   <tbody>
@@ -12,10 +12,10 @@
     {% for cohort in alumni_by_year %}
     {% for alumnus in cohort.items %}
     <tr>
-      <td>{% if alumnus.url %}<a href="{{ alumnus.url }}">{{ alumnus.name }}</a>{% else %}{{ alumnus.name }}{% endif %}</td>
-      <td>{{ alumnus.degree }}</td>
+      <td>{% if alumnus.url %}<a href="{{ alumnus.url | escape }}">{{ alumnus.name | escape }}</a>{% else %}{{ alumnus.name | escape }}{% endif %}</td>
+      <td>{{ alumnus.degree | escape }}</td>
       <td>{{ alumnus.year }}</td>
-      <td>{{ alumnus.destination }}</td>
+      <td>{{ alumnus.destination | escape }}</td>
     </tr>
     {% endfor %}
     {% endfor %}

@@ -63,8 +63,13 @@ header a {
 }
 
 .title {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
   font-size: var(--large);
 }
+
+// Let narrow screens wrap between the English and Chinese parts of the name.
+.title > span { display: inline-block; }
 
 .subtitle {
   opacity: 0.65;

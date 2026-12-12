@@ -67,3 +67,22 @@ test('permalinks preserve section IDs and reference the actual heading', async t
     assert.equal(decodeURIComponent(heading.querySelector('.anchor').hash.slice(1)), id);
   }
 });
+
+test('table regions are reachable only when content actually scrolls', async t => {
+  const dom = new JSDOM('<table data-table-label="往届成员"><tr><td>成员</td></tr></table>',
+    {runScripts:'outside-only'});
+  const w = dom.window;
+  t.after(() => w.close());
+  w.eval(fs.readFileSync('_scripts/table-wrap.js', 'utf8'));
+  await new Promise(resolve => w.addEventListener('load', resolve, { once: true }));
+  const wrapper = w.document.querySelector('table').parentElement;
+  assert.ok(!wrapper.hasAttribute('tabindex'));
+  Object.defineProperty(wrapper, 'scrollWidth', { value: 500 });
+  w.dispatchEvent(new w.Event('resize'));
+  assert.equal(wrapper.tabIndex, 0);
+  assert.match(wrapper.getAttribute('aria-label'), /往届成员/);
+  Object.defineProperty(wrapper, 'clientWidth', { value: 500 });
+  w.dispatchEvent(new w.Event('resize'));
+  assert.ok(!wrapper.hasAttribute('tabindex'));
+  assert.ok(!wrapper.hasAttribute('role'));
+});
