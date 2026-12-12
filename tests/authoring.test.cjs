@@ -87,3 +87,9 @@ test('arXiv defaults to a preprint without overriding an explicit publication st
   const papers = await data(root, '_data/citations.yaml');
   assert.deepEqual(papers.slice(1).map(paper => paper.status), ['preprint', 'report']);
 });
+
+test('paper authoring rejects ambiguous image sources without changing the catalog', async t => {
+  const root = await repository(t);
+  await assert.rejects(addPaper(root, 'Conflicting images', '--image', image, '--no-check'), /只选择一项/);
+  assert.equal((await data(root, '_data/citations.yaml')).length, 1);
+});

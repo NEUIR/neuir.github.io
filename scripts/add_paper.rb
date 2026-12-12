@@ -71,6 +71,7 @@ end
 missing = %i[title authors venue link].reject { |key| options[key].to_s.strip != '' }
 missing << :year unless options[:year] || options[:date]
 abort "缺少必填项：#{missing.join(', ')}\n\n#{parser}" unless missing.empty?
+abort '请在 --image 和 --image-asset 中只选择一项。' if options[:image] && options[:image_asset]
 
 begin
   title = options.fetch(:title).strip

@@ -63,13 +63,14 @@
   .drop {
     border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 18px;
     text-align: center; color: var(--muted); background: #fbfcfe; cursor: pointer;
+    display: block; width: 100%; font: inherit; overflow-wrap: anywhere;
   }
   .drop.over { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
   .drop img { max-height: 130px; max-width: 100%; border-radius: 8px; display: block; margin: 0 auto 8px; }
   .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   .check { display: flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--ink); }
   .check input { width: 16px; height: 16px; accent-color: var(--accent); }
-  .actions { display: flex; gap: 12px; align-items: center; margin-top: 24px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 24px; }
   button.primary {
     background: var(--accent); color: #fff; border: 0; border-radius: 10px;
     padding: 11px 24px; font: inherit; font-weight: 600; cursor: pointer;
@@ -150,10 +151,13 @@
       </div>
       <div class="full">
         <label for="p-file">配图<em>*</em><span class="hint">论文里的模型图或结果图，会自动转 webp 并生成缩略图</span></label>
-        <div class="drop" id="p-drop">把图片拖到这里，或点击选择文件</div>
-        <input type="file" id="p-file" accept="image/*">
+        <button type="button" class="drop" id="p-drop">把图片拖到这里，或点击选择文件</button>
+        <div class="row">
+          <input type="file" id="p-file" accept="image/*">
+          <button type="button" class="ghost" id="p-remove" hidden>移除配图</button>
+        </div>
         <div class="row" style="margin-top:8px">
-          <span class="hint">已有图片也可以直接填路径：</span>
+          <span class="hint">或填写已有配图路径，与上传图片二选一</span>
           <input type="text" id="p-asset" aria-label="已有配图路径" placeholder="images/projects/xxx.webp" style="max-width:320px">
         </div>
       </div>
@@ -235,8 +239,11 @@
       </div>
       <div class="full">
         <label for="m-file">头像<em>*</em><span class="hint">会自动裁成 479×479 方图</span></label>
-        <div class="drop" id="m-drop">把照片拖到这里，或点击选择文件</div>
-        <input type="file" id="m-file" accept="image/*">
+        <button type="button" class="drop" id="m-drop">把照片拖到这里，或点击选择文件</button>
+        <div class="row">
+          <input type="file" id="m-file" accept="image/*">
+          <button type="button" class="ghost" id="m-remove" hidden>移除头像</button>
+        </div>
       </div>
       <div class="full">
         <div class="check">
@@ -264,7 +271,6 @@
 const token = "__NEUIR_FORM_TOKEN__";
 const $ = id => document.getElementById(id);
 const tabs = [...document.querySelectorAll('.tab')];
-const submitButtons = [$('p-submit'), $('m-submit')];
 
 for (const tab of tabs) {
   tab.addEventListener('click', () => {
@@ -280,10 +286,12 @@ for (const tab of tabs) {
 function wireUpload(prefix) {
   const input = $(prefix + '-file');
   const drop = $(prefix + '-drop');
+  const remove = $(prefix + '-remove');
   const originalText = drop.textContent;
   const preview = () => {
     const file = input.files[0];
     drop.textContent = file ? file.name : originalText;
+    remove.hidden = !file;
     if (!file) return;
 
     const img = document.createElement('img');
@@ -294,11 +302,16 @@ function wireUpload(prefix) {
     drop.prepend(img);
   };
   input.addEventListener('change', preview);
+  remove.addEventListener('click', () => {
+    input.value = '';
+    preview();
+    input.focus();
+  });
   drop.addEventListener('click', () => input.click());
   for (const type of ['dragenter', 'dragover']) {
     drop.addEventListener(type, event => {
       event.preventDefault();
-      drop.classList.add('over');
+      if (!input.disabled) drop.classList.add('over');
     });
   }
   for (const type of ['dragleave', 'drop']) {
@@ -308,7 +321,11 @@ function wireUpload(prefix) {
     });
   }
   drop.addEventListener('drop', event => {
-    if (event.dataTransfer.files.length !== 1) return;
+    if (input.disabled) return;
+    if (event.dataTransfer.files.length !== 1) {
+      setStatus(prefix, '每次只能选择一张图片。', 'bad');
+      return;
+    }
     input.files = event.dataTransfer.files;
     preview();
   });
@@ -339,13 +356,20 @@ function setStatus(prefix, message, state = '') {
 async function writeEntry(event, prefix, payload) {
   event.preventDefault();
   const input = $(prefix + '-file');
+  if (input.disabled) return;
+  if (input.files.length && payload.imageAsset?.trim()) {
+    setStatus(prefix, '请移除上传的配图或清空已有配图路径，只保留一项。', 'bad');
+    $('p-asset').focus();
+    return;
+  }
   if (!input.files.length && (prefix === 'm' || !$('p-asset').value.trim())) {
     setStatus(prefix, prefix === 'm' ? '请选择头像。' : '请选择配图或填写已有配图路径。', 'bad');
     input.focus();
     return;
   }
 
-  const controls = [...tabs, ...submitButtons];
+  // A successful save resets the form, so keep its values fixed until the request completes.
+  const controls = [...tabs, ...event.target.elements];
   for (const control of controls) control.disabled = true;
   setStatus(prefix, '正在写入并构建校验…');
   $('logwrap').classList.remove('show');
