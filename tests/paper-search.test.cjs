@@ -68,6 +68,26 @@ test('Chinese aliases, categories, empty groups and visible-name highlights work
   assert.equal(s.w.document.querySelector('[data-search-group=journal]').hidden,false);
   assert.ok(!s.w.document.querySelector('mark')?.textContent.includes('Haidong'));
 });
+test('known venue acronyms match complete words without losing partial title searches', async t => {
+  const venues = ['ACL (Findings)', 'ACL-IJCNLP', 'NAACL', 'EACL (Findings)', 'CCL'];
+  const markup = `
+    <div class="search-box"><input class="search-input"><button></button></div>
+    <div class="search-info"></div>
+    <div id="paper-results">${venues.map(venue => `
+      <div class="citation">
+        <span class="citation-title">${venue === 'CCL' ? 'YACLC' : 'Retrieval'}</span>
+        <div class="citation-details"><span class="citation-publisher">Proceedings of ${venue}</span> 2026</div>
+      </div>`).join('')}
+    </div>`;
+  const s = await setup({query: 'ＡＣＬ 2026', markup});
+  t.after(() => s.dom.window.close());
+  const publishers = () => s.visible().map(el => el.querySelector('.citation-publisher').textContent);
+  assert.deepEqual(publishers(), ['Proceedings of ACL (Findings)', 'Proceedings of ACL-IJCNLP']);
+  s.type('naacl'); s.key('Enter');
+  assert.deepEqual(publishers(), ['Proceedings of NAACL']);
+  s.type('yacl'); s.key('Enter');
+  assert.deepEqual(publishers(), ['Proceedings of CCL']);
+});
 test('year links, counts and sections follow filtered results and reset together', async t => {
   const markup = `
     <div class="search-box"><input class="search-input"><button></button></div>

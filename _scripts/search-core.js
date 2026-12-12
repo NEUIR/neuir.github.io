@@ -18,13 +18,18 @@
     }
     return {raw, active: !!raw.trim(), terms: [...new Set(terms)], tags: [...new Set(tags)]};
   };
-  const createRecord = ({text = "", aliases = {}, extra = "", tags = []} = {}) => ({
-    text: normalize([text, extra, ...Object.keys(aliases), ...Object.values(aliases),
-      ...Object.values(aliases).map(name => name.replace(/\s+/g, ""))].join(" ")),
-    aliases: Object.entries(aliases).map(([alias, name]) => [normalize(alias), name]),
-    tags: new Set(tags.map(normalizeTag))
-  });
-  const matches = (record, query) => query.terms.every(term => record.text.includes(term))
+  const createRecord = ({text = "", aliases = {}, extra = "", tags = []} = {}) => {
+    const normalized = normalize([text, extra, ...Object.keys(aliases), ...Object.values(aliases),
+      ...Object.values(aliases).map(name => name.replace(/\s+/g, ""))].join(" "));
+    return {
+      text: normalized,
+      words: new Set(normalized.match(/[a-z0-9]+/g)),
+      aliases: Object.entries(aliases).map(([alias, name]) => [normalize(alias), name]),
+      tags: new Set(tags.map(normalizeTag))
+    };
+  };
+  const matches = (record, query, venueWords) => query.terms.every(term =>
+    venueWords?.has(term) ? record.words.has(term) : record.text.includes(term))
     && query.tags.every(tag => record.tags.has(tag));
   const highlightTerms = (record, query) => [...new Set([
     ...query.terms,

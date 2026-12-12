@@ -18,13 +18,20 @@
       return { group, link, count: title?.querySelector("span"), linkCount: link?.querySelector("span") };
     });
     let items = [];
+    const venueWords = new Set();
     const index = () => {
+      venueWords.clear();
       items = [...root.querySelectorAll(".citation")].map(element => {
         let aliases = {};
         try { aliases = JSON.parse(element.dataset.searchAliases || "{}"); } catch {}
         const group = element.closest("[data-search-group]");
         const category = element.dataset.searchCategory
           || (group?.dataset.searchGroup === "journal" ? "期刊 期刊论文 journal" : "会议 会议论文 conference");
+        // Match known abbreviations as words: ACL includes ACL-IJCNLP, but not NAACL.
+        const publisher = core.normalize(element.querySelector(".citation-publisher")?.textContent);
+        const acronym = publisher.match(/^proceedings of ([a-z0-9]+)(?:$| \()/)?.[1]
+          || publisher.match(/^journal .+ \(([a-z0-9]+)\)$/)?.[1];
+        if (acronym) venueWords.add(acronym);
         const text = [...element.querySelectorAll(".citation-title,.citation-authors,.citation-details,.citation-description")]
           .map(part => part.textContent).join(" ");
         const authors = element.querySelector(".citation-authors")?.textContent || "";
@@ -111,7 +118,7 @@
       const groupCounts = new Map(groups.map(group => [group, 0]));
       const yearCounts = new Map();
       for (const item of items) {
-        const matched = core.matches(item.record, query);
+        const matched = core.matches(item.record, query, venueWords);
         item.element.style.display = matched ? "" : "none";
         const holder = item.element.closest(".citation-container");
         if (holder) holder.style.display = matched ? "" : "none";
