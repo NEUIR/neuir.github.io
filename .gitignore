@@ -6,9 +6,25 @@ _site
 debug.log
 __pycache__
 .cache
-!cache.db
-.DS_STORE
+.DS_Store
 .env*
 .cursor/
 yarn.lock
 node_modules
+
+# Local test runs and performance reports
+.lighthouseci/
+lighthouse/
+lighthouse*.html
+lighthouse*.json
+*.report.html
+*.report.json
+audit/
+audit-*/
+audit*.md
+audit*.html
+audit*.json
+site-audit*.md
+playwright-report/
+test-results/
+coverage/

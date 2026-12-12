@@ -9,8 +9,6 @@
 - Old property: `411664319`, measurement ID `G-SFZ3SY2151`; historical data retained. Other sites were sharing this old ID.
 - [Dedicated DebugView](https://analytics.google.com/analytics/web/#/a289461424p560472111/admin/debugview/overview).
 
-The replacement ID is effective for real visitors after the source changes are deployed. Creating a property or seeing local test events does not prove that production has switched over.
-
 ## Collection
 
 The site loads the asynchronous Google tag only for a production build on the allowlisted hostname. DNT and GPC disable collection. Normal localhost previews never load Google. Local `?analytics_debug=1` records at most 200 sanitized events, without sending them. On the production hostname the same flag also marks Google events as debug traffic.
@@ -39,15 +37,5 @@ URLs sent by custom events omit query strings and fragments. Email links do not 
 Event-scoped dimensions: **Interaction context** (`context`), **Content section** (`section_id`), **Performance metric** (`metric_name`), **Performance rating** (`metric_rating`).
 
 Custom metrics: **Web vital value** (`metric_value`, standard) and **Active reading seconds** (`active_seconds`, standard). Filter vital reports by metric name: CLS is unitless; the other values are milliseconds. Filter reading-time totals to `page_engagement`; `reading_time` contains cumulative milestones and must not be summed as additional total time. Newly registered fields can take time to appear in ordinary reports.
-
-## Release verification
-
-1. Build production and run `npm test`, `bundle exec ruby scripts/check_site.rb`, and `node --check _site/assets/js/site.js`.
-2. Verify local debug events, one page view, search/clear, links, image preview, menu, theme and scrolling. Normal local browsing must have no Google requests.
-3. After an authorized deployment, open the live site with `?analytics_debug=1`; confirm the new ID appears once, collect requests succeed, and DebugView receives the events.
-4. Search on the live page; check that original query text is absent from collected payloads and no new `page_view` is created by changing the query.
-5. Confirm ordinary live traffic in the new property. Respect browser privacy settings and blockers; absence of collection under those conditions is expected.
-
-For the initial 2026-10-23 test only, development tools temporarily allowed a local tab to send anonymous debug events to the new property. The backend visibly received one `page_view`, search/clear, section views, image opening, reading time, page engagement and all five vital names. Reloading the tab removed that temporary change, and normal local no-collection behavior was checked again. There is no localhost opt-in backdoor in the shipped code.
 
 References: [Google page-view configuration](https://developers.google.com/analytics/devguides/collection/ga4/views), [PII collection guidance](https://support.google.com/analytics/answer/6366371), [official web-vitals library](https://github.com/GoogleChrome/web-vitals).

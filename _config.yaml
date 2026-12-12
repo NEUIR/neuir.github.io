@@ -90,6 +90,14 @@ exclude:
   - scripts
   - tests
   - docs
+  - audit*
+  - site-audit*
+  - lighthouse*
+  - "*.report.html"
+  - "*.report.json"
+  - playwright-report
+  - test-results
+  - coverage
   - Gemfile
   - Gemfile.lock
   - package.json
