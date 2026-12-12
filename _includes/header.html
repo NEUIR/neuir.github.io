@@ -17,7 +17,7 @@
     data-big
   {% endif %}
 >
-  <a href="{{ "/" | relative_url }}" class="home">
+  <a href="{{ "/" | relative_url }}" class="home" data-tooltip="首页">
     {% if logo %}
       <span class="logo">
         {% if svg %}
@@ -34,7 +34,7 @@
       </span>
     {% endif %}
     {% if site.logo-text != false %}
-      <span class="title-text" data-tooltip="首页">
+      <span class="title-text">
         {% if site.title and site.show-title != false %}
           <span class="title">{{ site.title | escape | regex_replace: "^([a-zA-Z0-9-]+)", "<span>\1</span>" }}</span>
         {% endif %}

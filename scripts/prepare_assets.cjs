@@ -25,8 +25,6 @@ const copy = async (source, target) => {
   const vendor = path.join(root, 'assets/vendor');
   const fonts = path.join(root, 'assets/fonts');
   const libraries = [
-    ['@popperjs/core', 'dist/umd/popper.min.js', 'popper.min.js', 'LICENSE.md'],
-    ['tippy.js', 'dist/tippy-bundle.umd.min.js', 'tippy.min.js', 'LICENSE'],
     ['mark.js', 'dist/mark.min.js', 'mark.min.js', 'LICENSE'],
     ['web-vitals', 'dist/web-vitals.iife.js', 'web-vitals.js', 'LICENSE']
   ];
