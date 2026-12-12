@@ -6,13 +6,18 @@ const { JSDOM } = require('jsdom');
 const script = fs.readFileSync('_scripts/paper-return.js', 'utf8');
 
 async function returnUrl(t, referrer) {
-  const dom = new JSDOM('<a href="/lab/research/" data-paper-return>返回论文列表</a>', {
+  const dom = new JSDOM(`
+    <nav class="post-breadcrumb"><a href="/lab/">首页</a><a href="/lab/research/">论文发表</a></nav>
+    <a href="/lab/research/" data-paper-return>返回论文列表</a>`, {
     url: 'https://example.org/lab/papers/first/', referrer, runScripts: 'outside-only',
   });
   t.after(() => dom.window.close());
   dom.window.eval(script);
   await new Promise(resolve => dom.window.addEventListener('DOMContentLoaded', resolve, { once: true }));
-  return new URL(dom.window.document.querySelector('a').href);
+  const [home, section, back] = dom.window.document.querySelectorAll('a');
+  assert.equal(home.href, 'https://example.org/lab/');
+  assert.equal(section.href, back.href);
+  return new URL(back.href);
 }
 
 test('the paper return link keeps the previous list search', async t => {

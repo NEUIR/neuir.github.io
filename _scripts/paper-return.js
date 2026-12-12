@@ -10,6 +10,9 @@
     const search = source.searchParams.get('search');
     if (!search) return;
     target.searchParams.set('search', search);
+    for (const crumb of document.querySelectorAll('.post-breadcrumb a[href]')) {
+      if (crumb.href === link.href) crumb.href = target.href;
+    }
     link.href = target.href;
   };
 
