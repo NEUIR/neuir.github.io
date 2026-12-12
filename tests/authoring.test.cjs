@@ -65,6 +65,19 @@ test('a failed production check restores the citation and reading notes', async 
   assert.deepEqual(after, original);
 });
 
+test('a manual edit during validation is neither rolled back nor reported as validated', async t => {
+  const root = await repository(t);
+  for (const code of [1, 0]) {
+    await writeFile(path.join(root, 'scripts/validate.sh'),
+      `echo '# External edit ${code}' >> _data/citations.yaml\nexit ${code}\n`);
+    await assert.rejects(addPaper(root, `Manual edit ${code}`, '--results', 'Keep related notes'), /其他程序修改了/);
+    const catalog = await readFile(path.join(root, '_data/citations.yaml'), 'utf8');
+    assert.ok(catalog.includes(`# External edit ${code}`));
+    const notes = await data(root, '_data/paper-notes.yaml');
+    assert.equal(notes[`manual-edit-${code}`].results, 'Keep related notes');
+  }
+});
+
 test('venue abbreviations resolve to the exact CCF labels and custom venues remain intact', async t => {
   const root = await repository(t);
   const expected = {

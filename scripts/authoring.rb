@@ -47,15 +47,25 @@ module SiteAuthoring
       next unless File.file?(staged)
 
       target = File.join(ROOT, path)
-      originals[target] = File.binread(target) if File.exist?(target)
-      originals[target] = nil unless originals.key?(target)
+      original = File.exist?(target) ? File.binread(target) : nil
       replace(target, File.binread(staged))
+      originals[path] = original
     end
     yield
     done = true
   ensure
+    # Editors do not take the authoring lock. A rollback must not overwrite
+    # their changes or remove images that the edited records may still use.
+    conflicts = originals.keys.reject do |path|
+      target = File.join(ROOT, path)
+      File.file?(target) && FileUtils.compare_file(target, File.join(stage, path))
+    end
+    unless conflicts.empty?
+      raise Error, "录入期间其他程序修改了 #{conflicts.join('、')}。已保留当前文件，请核对后重新校验。"
+    end
     unless done
-      originals.each do |target, content|
+      originals.each do |path, content|
+        target = File.join(ROOT, path)
         content.nil? ? FileUtils.rm_f(target) : replace(target, content)
       end
     end
