@@ -1,5 +1,5 @@
 {% if site.analytics.measurement_id %}
 <script id="site-analytics-config" type="application/json">
-{"measurementId":{{ site.analytics.measurement_id | jsonify }},"hosts":{{ site.analytics.hosts | jsonify }},"production":{% if jekyll.environment == "production" %}true{% else %}false{% endif %},"vitalsPath":{{ "/assets/vendor/web-vitals.js" | relative_url | jsonify }}}
+{"measurementId":{{ site.analytics.measurement_id | jsonify }},"hosts":{{ site.analytics.hosts | jsonify }},"production":{% if jekyll.environment == "production" %}true{% else %}false{% endif %},"vitalsPath":{{ "/assets/vendor/web-vitals.js" | relative_url | append: "?v=" | append: site.data.asset_hashes['assets/vendor/web-vitals.js'] | jsonify }}}
 </script>
 {% endif %}

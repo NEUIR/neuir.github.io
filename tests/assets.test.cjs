@@ -1,6 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
+const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -44,4 +45,44 @@ test('publication previews use the grid width and broken srcset images fall back
   assert.equal(grid.srcset, '');
   assert.equal(grid.src, '/lab/images/fallback.svg');
   assert.equal(grid.onerror, null);
+});
+
+test('compiled CSS, JS modules and the 404 script are fingerprinted across incremental builds', t => {
+  const site = fixture(t, [
+    '_plugins/asset_versions.rb', '_plugins/file.rb', '_includes/styles.html', '_includes/scripts.html',
+    'assets/js/site.js', 'assets/js/search.js', '_scripts/site-search.js', '_scripts/search-core.js',
+  ]);
+  site.write('_config.yml', 'include: [_scripts]\nsass:\n  sass_dir: _styles\n');
+  const page = '---\n---\n{% include styles.html %}{% include scripts.html %}';
+  site.write('research/index.html', page);
+  site.write('404.html', page);
+  site.write('_posts/2024-01-01-news.html', page);
+  site.write('assets/css/site.scss', '---\n---\n@use "theme";');
+  site.write('_styles/theme.scss', 'body { color: blue; }');
+  site.write('_scripts/dark-mode.js', 'window.theme = "light";');
+
+  function verify() {
+    site.build();
+    const urls = {};
+    for (const asset of ['assets/css/site.css', 'assets/js/site.js', 'assets/js/search.js', '_scripts/site-search.js']) {
+      const version = createHash('sha256').update(site.read(asset)).digest('hex').slice(0, 12);
+      urls[asset] = `/lab/${asset}?v=${version}`;
+      const html = site.read(asset.startsWith('_scripts') ? '404.html' : 'research/index.html');
+      assert.ok(html.includes(urls[asset]), `stale or missing ${urls[asset]}`);
+    }
+    return urls;
+  }
+
+  const initial = verify();
+  site.write('research/index.html', page + '<p>Content update</p>');
+  assert.deepEqual(verify(), initial);
+
+  site.write('_styles/theme.scss', 'body { color: green; }');
+  site.write('_scripts/dark-mode.js', 'window.theme = "dark";');
+  site.write('_scripts/site-search.js', 'window.searchUpdated = true;');
+  const updated = verify();
+  assert.notEqual(updated['assets/css/site.css'], initial['assets/css/site.css']);
+  assert.notEqual(updated['assets/js/site.js'], initial['assets/js/site.js']);
+  assert.notEqual(updated['_scripts/site-search.js'], initial['_scripts/site-search.js']);
+  assert.equal(updated['assets/js/search.js'], initial['assets/js/search.js']);
 });

@@ -16,7 +16,7 @@ Jekyll::Hooks.register :site, :post_render do |site|
   metadata = site.data.fetch('image_metadata', {})
   baseurl = site.baseurl.to_s.chomp('/')
   (site.pages + site.documents).each do |page|
-    next unless page.output_ext == '.html' && page.output
+    next unless page.output_ext == '.html' && !page.output.to_s.empty?
     document = Nokogiri::HTML(page.output)
     document.css('img[src]').each do |image|
       source = image['src'].to_s
