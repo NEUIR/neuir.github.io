@@ -8,15 +8,8 @@
 {% assign citation = include.item | default: include %}
 {% endif %}
 
-{% assign search_category = "会议 会议论文 conference" %}
-{% if citation.publisher contains "Journal" %}{% assign search_category = "期刊 期刊论文 journal" %}{% endif %}
-{% case citation.status %}
-  {% when "preprint" %}{% assign search_category = "预印本 preprint" %}
-  {% when "report" %}{% assign search_category = "技术报告 technical report" %}
-{% endcase %}
-
 <div class="citation-container">
-  <div class="citation" data-search-category="{{ search_category }}"{% if page.url == "/research/" %}
+  <div class="citation" data-search-category="{{ citation.search_category | escape }}"{% if page.url == "/research/" %}
     data-search-aliases="{{ citation.authors | search_author_aliases | jsonify | escape }}"
     data-search-keywords="{{ citation.keywords | join: ' ' | escape }}"{% endif %}>
     {% if include.style == "rich" %}
@@ -70,21 +63,9 @@
         {% if citation.status_label %}
           &nbsp;·&nbsp;<span>{{ citation.status_label }}</span>
         {% endif %}
-        {%- if site.data.ccf -%}
-          {%- assign current_pub = citation.publisher | strip -%}
-          {%- if site.data.ccf.a_publishers contains current_pub -%}
-            <span class="ccf-badge ccf-a">CCF-A</span>
-          {%- endif -%}
-          {%- if site.data.ccf.b_publishers contains current_pub -%}
-            <span class="ccf-badge ccf-b">CCF-B</span>
-          {%- endif -%}
-          {%- if site.data.ccf.c_publishers contains current_pub -%}
-            <span class="ccf-badge ccf-c">CCF-C</span>
-          {%- endif -%}
-          {%- if site.data.ccf.expanded_publishers contains current_pub -%}
-            <span class="ccf-badge ccf-expanded">CCF-Expanded</span>
-          {%- endif -%}
-        {%- endif -%}
+        {% if citation.ccf_level %}
+          <span class="ccf-badge ccf-{{ citation.ccf_level | downcase }}">CCF-{{ citation.ccf_level }}</span>
+        {% endif %}
       </div>
 
       {% if include.style == "rich" %}

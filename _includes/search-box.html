@@ -2,8 +2,8 @@
   <input
     type="search"
     class="search-input"
-    placeholder="标题、作者、会议、年份；空格组合搜索"
-    aria-label="搜索论文标题、中英文作者、会议和年份"
+    placeholder="标题、作者、会议、年份或发表状态"
+    aria-label="搜索论文标题、中英文作者、会议、年份和发表状态"
     aria-describedby="paper-search-help"
     aria-controls="paper-results"
     autocomplete="off"
@@ -22,5 +22,5 @@
     {% include icon.html icon="fa-solid fa-magnifying-glass" %}
   </button>
 </div>
-<span id="paper-search-help" class="sr-only">支持标题、中英文作者、会议或期刊、年份和 CCF 等级。空格表示同时包含，双引号匹配完整短语。Enter 立即搜索，Esc 清除。中文姓名限本站已建档成员。</span>
+<span id="paper-search-help" class="sr-only">支持标题、中英文作者、会议或期刊、年份、发表状态和 CCF 等级。空格组合条件，例如“已发表 CCF-A”。双引号匹配完整短语。Enter 立即搜索，Esc 清除。中文姓名限本站已建档成员。</span>
 <noscript><p>搜索需要启用 JavaScript；也可使用浏览器的页面查找功能。</p></noscript>

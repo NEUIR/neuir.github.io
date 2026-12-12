@@ -20,7 +20,10 @@ module Jekyll
     safe true
     priority :low
 
-    STATUS_LABELS = { "accepted" => "已录用", "preprint" => "预印本", "report" => "技术报告" }.freeze
+    CCF_LEVELS = %w[A B C Expanded].freeze
+    STATUS_LABELS = {
+      "published" => "已发表", "accepted" => "已录用", "preprint" => "预印本", "report" => "技术报告"
+    }.freeze
 
     def generate(site)
       notes = site.data["paper-notes"] || {}
@@ -28,12 +31,7 @@ module Jekyll
       return unless citations.is_a?(Array)
 
       ccf = site.data["ccf"] || {}
-      ranks = [
-        ccf["a_publishers"] || [],
-        ccf["b_publishers"] || [],
-        ccf["c_publishers"] || [],
-        ccf["expanded_publishers"] || [],
-      ]
+      ranks = CCF_LEVELS.map { |level| ccf["#{level.downcase}_publishers"] || [] }
 
       stats = { "total" => citations.size, "published" => 0, "ccf_a" => 0, "journal" => 0, "year_from" => nil }
 
@@ -41,10 +39,23 @@ module Jekyll
       citations.each_with_index do |citation, index|
         slug = slugs.fetch(index)
 
-        rank = ranks.index { |list| list.include?(citation["publisher"].to_s.strip) } || ranks.size
+        publisher = citation["publisher"].to_s.strip
+        journal = publisher.start_with?("Journal")
+        # Findings inherits the main conference's rank on every page and in totals.
+        conference = publisher.delete_suffix(" (Findings)")
+        rank = ranks.index { |list| list.include?(conference) } ||
+               ranks.index { |list| list.include?(publisher) } || ranks.size
         citation["ccf_rank"] = rank
+        citation["ccf_level"] = CCF_LEVELS[rank]
         status = citation.fetch("status", "published")
-        citation["status_label"] = STATUS_LABELS[status]
+        label = STATUS_LABELS.fetch(status)
+        citation["status_label"] = status == "published" ? nil : label
+        category = journal ? "期刊 期刊论文 journal" : "会议 会议论文 conference"
+        citation["search_category"] = case status
+                                      when "preprint" then "#{label} preprint"
+                                      when "report" then "#{label} technical report"
+                                      else "#{category} #{label} #{status}"
+                                      end
         published_at = begin
           Time.parse(citation["date"].to_s)
         rescue ArgumentError
@@ -56,10 +67,10 @@ module Jekyll
         if status == "published"
           stats["published"] += 1
           stats["ccf_a"] += 1 if rank.zero?
-          stats["journal"] += 1 if citation["publisher"].to_s.strip.start_with?("Journal")
+          stats["journal"] += 1 if journal
+          year = published_at&.year
+          stats["year_from"] = year if year && (!stats["year_from"] || year < stats["year_from"])
         end
-        year = published_at&.year
-        stats["year_from"] = year if year && (!stats["year_from"] || year < stats["year_from"])
 
         citation["slug"] = slug
         citation["url"] = "/papers/#{slug}/"

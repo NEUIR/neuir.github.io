@@ -18,11 +18,9 @@ layout: default
     <span>{{ citation.publisher | default: "预印本" }}</span>
     {% if citation.date %}<span>{{ citation.date | date: "%Y" }}</span>{% endif %}
     {% if citation.status_label %}<span>{{ citation.status_label }}</span>{% endif %}
-    {% assign current_pub = citation.publisher | strip %}
-    {% if site.data.ccf.a_publishers contains current_pub %}<span class="ccf-badge ccf-a">CCF-A</span>{% endif %}
-    {% if site.data.ccf.b_publishers contains current_pub %}<span class="ccf-badge ccf-b">CCF-B</span>{% endif %}
-    {% if site.data.ccf.c_publishers contains current_pub %}<span class="ccf-badge ccf-c">CCF-C</span>{% endif %}
-    {% if site.data.ccf.expanded_publishers contains current_pub %}<span class="ccf-badge ccf-expanded">CCF-Expanded</span>{% endif %}
+    {% if citation.ccf_level %}
+      <span class="ccf-badge ccf-{{ citation.ccf_level | downcase }}">CCF-{{ citation.ccf_level }}</span>
+    {% endif %}
   </p>
 
   {% if citation.description %}
