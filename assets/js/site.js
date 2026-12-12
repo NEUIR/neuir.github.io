@@ -15,6 +15,20 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", onLoad, { once: true });
   else onLoad();
 
+  // Cached pages and other tabs can outlive a preference change.
+  const restore = () => {
+    try {
+      document.documentElement.dataset.dark = window.localStorage.getItem("dark-mode") === "true";
+    } catch {
+      // Keep the in-page choice when storage is unavailable.
+    }
+    onLoad();
+  };
+  window.addEventListener("pageshow", event => { if (event.persisted) restore(); });
+  window.addEventListener("storage", event => {
+    if (event.key === "dark-mode" || event.key === null) restore();
+  });
+
   // when user toggles mode button
   window.onDarkToggleChange = (event) => {
     const value = event.target.checked;
@@ -80,7 +94,7 @@
       document.addEventListener("click", (event) => {
         const link = event.target.closest("a[href]");
         if (!link) return;
-        if (link.dataset?.searchClear !== undefined) return;
+        if (link.dataset?.searchClear !== undefined || (event.defaultPrevented && link.dataset?.lightbox !== undefined)) return;
         const href = link.getAttribute("href");
         const context = link.closest("nav") ? "navigation"
           : link.closest(".portrait") ? "member_homepage"
@@ -218,111 +232,88 @@
 }
 
 
-/*
-  creates link next to each heading that links to that section.
-*/
-
 {
-  const onLoad = () => {
-    // for each heading
-    const headings = document.querySelectorAll(
-      "h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]"
-    );
-    for (const heading of headings) {
-      // create anchor link
-      if (heading.querySelector(".anchor")) continue;
+  document.addEventListener("DOMContentLoaded", () => {
+    // Native fragment navigation also handles repeated jumps, keyboard focus
+    // and history restoration. Reserve space only for a pinned header.
+    const header = document.querySelector("header:not([data-big])");
+    if (header) {
+      const updateOffset = () => {
+        const height = getComputedStyle(header).position === "sticky" ? header.offsetHeight : 0;
+        document.documentElement.style.scrollPaddingTop = (height + 12) + "px";
+      };
+      updateOffset();
+      if (window.ResizeObserver) new ResizeObserver(updateOffset).observe(header);
+      else window.addEventListener("resize", updateOffset);
+    }
+
+    for (const heading of document.querySelectorAll("main :is(h2,h3,h4,h5,h6)[id]")) {
+      if (heading.closest("a") || heading.querySelector(".anchor")) continue;
       const link = document.createElement("a");
       link.classList.add("icon", "fa-solid", "fa-link", "anchor");
-      link.href = "#" + heading.id;
-      link.setAttribute(
-        "aria-label",
-        `跳转到“${heading.textContent.trim()}”小节`,
-      );
+      link.href = "#" + encodeURIComponent(heading.id);
+      link.setAttribute("aria-label", `跳转到“${heading.textContent.trim()}”小节`);
       heading.append(link);
-
-      // A heading that labels its section must keep its own ID.
-      const parentLabel = heading.parentElement.getAttribute("aria-labelledby");
-      if (heading.matches("section > :first-child") && parentLabel !== heading.id) {
-        heading.parentElement.id = heading.id;
-        heading.removeAttribute("id");
-      }
     }
-  };
-
-  // scroll to target of url hash
-  const scrollToTarget = () => {
-    let id;
-    try {
-      id = decodeURIComponent(window.location.hash.slice(1));
-    } catch {
-      return;
-    }
-    const target = document.getElementById(id);
-
-    if (!target) return;
-    const header = document.querySelector("header");
-    const offset = header && getComputedStyle(header).position === "sticky"
-      && getComputedStyle(header).top !== "auto"
-      ? header.clientHeight : 0;
-    window.scrollTo({
-      top: target.getBoundingClientRect().top + window.scrollY - offset,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-    });
-  };
-
-  // after page loads
-  document.addEventListener("DOMContentLoaded", onLoad);
-  window.addEventListener("load", scrollToTarget);
-  window.addEventListener("tagsfetched", scrollToTarget);
-
-  // when hash nav happens
-  window.addEventListener("hashchange", scrollToTarget);
+  });
 }
 
 
-// Native modal image viewer: keyboard, backdrop, and focus restoration.
+// Enhance ordinary image links only when a native modal is available.
 {
   document.addEventListener("DOMContentLoaded", () => {
-    if (!document.querySelector("[data-lightbox]")) return;
+    const links = document.querySelectorAll("a[data-lightbox]");
+    if (!links.length) return;
     const dialog = document.createElement("dialog");
+    if (!dialog.showModal) return;
+
+    for (const link of links) link.setAttribute("aria-haspopup", "dialog");
     dialog.className = "lightbox";
     dialog.setAttribute("aria-label", "图片预览");
-    dialog.innerHTML = '<button type="button" class="lightbox-close" aria-label="关闭图片预览" autofocus>×</button><img alt="图片预览">';
+    dialog.innerHTML = `
+      <button type="button" class="lightbox-close" aria-label="关闭图片预览" autofocus>×</button>
+      <img alt="">
+      <span class="lightbox-error" role="status"></span>
+      <a class="lightbox-original" target="_blank" rel="noopener">查看原图 ↗</a>`;
     document.body.appendChild(dialog);
     const image = dialog.querySelector("img");
+    const message = dialog.querySelector(".lightbox-error");
+    const original = dialog.querySelector("a");
     let opener;
-    const open = (trigger) => {
-      const source = trigger.dataset.lightbox;
-      if (!source || dialog.open) return;
-      opener = trigger;
-      image.src = source;
-      image.alt = trigger.querySelector("img")?.alt || "图片预览";
-      dialog.showModal();
-      document.dispatchEvent(new CustomEvent("imageopen", {
-        detail: { imagePath: new URL(source, location.href).pathname }
-      }));
-    };
-    dialog.addEventListener("click", (event) => {
+
+    image.addEventListener("error", () => {
+      if (!dialog.open) return;
+      image.hidden = true;
+      message.textContent = "图片加载失败，请稍后重试。";
+    });
+    dialog.addEventListener("click", event => {
       if (event.target === dialog || event.target === image || event.target.closest(".lightbox-close")) dialog.close();
     });
     dialog.addEventListener("close", () => {
+      if (dialog.open) return;
       image.removeAttribute("src");
       opener?.focus({ preventScroll: true });
     });
-    document.addEventListener("click", (event) => {
-      const trigger = event.target.closest("[data-lightbox]");
-      if (!trigger) return;
+    const preview = event => {
+      const trigger = event.target.closest("a[data-lightbox]");
+      if (!trigger || dialog.open || event.defaultPrevented ||
+          event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      open(trigger);
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key !== "Enter" && event.key !== " ") return;
-      const trigger = event.target.closest("[data-lightbox]");
-      if (!trigger) return;
-      event.preventDefault();
-      open(trigger);
+      opener = trigger;
+      message.textContent = "";
+      image.hidden = false;
+      image.alt = trigger.querySelector("img")?.alt || "图片预览";
+      original.href = trigger.href;
+      image.src = trigger.href;
+      dialog.showModal();
+      document.dispatchEvent(new CustomEvent("imageopen", {
+        detail: { imagePath: trigger.pathname }
+      }));
+    };
+    // Intercept before delegated click analytics. Enter activates links natively.
+    document.addEventListener("click", preview, true);
+    document.addEventListener("keydown", event => {
+      if (event.key === " " && !event.repeat) preview(event);
     });
   });
 }
@@ -331,98 +322,137 @@
 {
   document.addEventListener("DOMContentLoaded", () => {
     const toggle = document.querySelector(".nav-toggle");
-    const header = document.querySelector("header");
-    if (!toggle || !header) return;
-    const setExpanded = expanded => {
-      if (toggle.getAttribute("aria-expanded") === String(expanded)) return;
-      toggle.setAttribute("aria-expanded", String(expanded));
-      document.dispatchEvent(new CustomEvent("navigationtoggle", { detail: { expanded } }));
+    const nav = document.getElementById("primary-navigation");
+    if (!toggle || !nav) return;
+
+    const expanded = () => toggle.getAttribute("aria-expanded") === "true";
+    const setExpanded = value => {
+      if (expanded() === value) return;
+      toggle.setAttribute("aria-expanded", String(value));
+      document.dispatchEvent(new CustomEvent("navigationtoggle", { detail: { expanded: value } }));
     };
     const close = () => setExpanded(false);
-    toggle.addEventListener("click", () => setExpanded(toggle.getAttribute("aria-expanded") !== "true"));
-    document.addEventListener("click", (event) => {
-      if (!header.contains(event.target) || event.target.closest("nav a")) close();
+    toggle.addEventListener("click", () => setExpanded(!expanded()));
+    document.addEventListener("click", event => {
+      if (!toggle.contains(event.target)) close();
     });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+    document.addEventListener("focusin", event => {
+      if (!toggle.contains(event.target) && !nav.contains(event.target)) close();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && expanded()) {
         close();
         toggle.focus();
       }
     });
+
+    // Reset the drawer when crossing the CSS breakpoint or restoring a cached page.
+    window.addEventListener("resize", () => {
+      if (expanded() && getComputedStyle(toggle).display === "none") close();
+    });
+    window.addEventListener("pagehide", close);
   });
 }
 
 
-/*
-  put a wrapper around each table to allow scrolling.
-*/
-
+// Only overflowing tables need a keyboard stop and a scrollable region.
 {
-  const onLoad = () => {
-    // for each top-level table
+  document.addEventListener("DOMContentLoaded", () => {
     const tables = document.querySelectorAll("table:not(table table)");
+    if (!tables.length) return;
+    const update = table => {
+      const wrapper = table.parentElement;
+      if (wrapper.scrollWidth > wrapper.clientWidth) {
+        wrapper.tabIndex = 0;
+        wrapper.setAttribute("role", "region");
+        const label = table.closest("[data-table-label]")?.dataset.tableLabel || "表格";
+        wrapper.setAttribute("aria-label", label + "（可横向滚动）");
+      } else {
+        for (const attr of ["tabindex", "role", "aria-label"]) wrapper.removeAttribute(attr);
+      }
+    };
+    const observer = window.ResizeObserver && new ResizeObserver(entries => {
+      for (const {target} of entries) update(target.matches("table") ? target : target.firstElementChild);
+    });
     for (const table of tables) {
-      // create wrapper with scroll
       const wrapper = document.createElement("div");
       wrapper.style.overflowX = "auto";
-      wrapper.tabIndex = 0;
-      wrapper.setAttribute("role", "region");
-      wrapper.setAttribute("aria-label", table.closest("[data-table-label]")?.dataset.tableLabel || "可横向滚动的表格");
-
-      // undo css force-text-wrap
       table.style.overflowWrap = "normal";
-
-      // add wrapper around table
-      table.parentNode.insertBefore(wrapper, table);
-      wrapper.appendChild(table);
+      table.before(wrapper);
+      wrapper.append(table);
+      observer?.observe(wrapper);
+      observer?.observe(table);
     }
-  };
-
-  // after page loads
-  document.addEventListener("DOMContentLoaded", onLoad);
+    if (!observer) {
+      tables.forEach(update);
+      window.addEventListener("resize", () => tables.forEach(update));
+    }
+  });
 }
 
 
-/* 
-  shows a popup of text on hover/focus of any element with the data-tooltip
-  attribute.
-*/
-
+// A shared text-only tooltip for pointer and keyboard users.
 {
-  const onLoad = () => {
-    // make sure Tippy library available
-    if (typeof tippy === "undefined") return;
+  document.addEventListener("DOMContentLoaded", () => {
+    const tip = document.createElement("div");
+    tip.id = "site-tooltip";
+    tip.setAttribute("role", "tooltip");
+    tip.hidden = true;
+    document.body.append(tip);
+    let current, timer;
 
-    // get elements with non-empty tooltips
-    const elements = [...document.querySelectorAll("[data-tooltip]")].filter(
-      (element) => element.dataset.tooltip.trim() && !element._tippy
-    );
+    const hide = () => {
+      clearTimeout(timer);
+      if (tip.hidden) return;
+      if (current) {
+        const ids = (current.getAttribute("aria-describedby") || "").split(/\s+/)
+          .filter(id => id && id !== tip.id);
+        if (ids.length) current.setAttribute("aria-describedby", ids.join(" "));
+        else current.removeAttribute("aria-describedby");
+      }
+      current = null;
+      tip.hidden = true;
+    };
+    const leave = () => {
+      clearTimeout(timer);
+      timer = setTimeout(hide, 150);
+    };
+    const show = target => {
+      hide();
+      current = target;
+      tip.textContent = target.dataset.tooltip.trim();
+      tip.dataset.dark = target.closest("[data-dark]")?.dataset.dark !== "true";
+      tip.style.left = "0";
+      tip.hidden = false;
+      const box = target.getBoundingClientRect();
+      const left = box.left + (box.width - tip.offsetWidth) / 2;
+      tip.style.left = Math.max(8, Math.min(left, document.documentElement.clientWidth - tip.offsetWidth - 8)) + "px";
+      const above = box.top - tip.offsetHeight - 8;
+      tip.style.top = (above >= 8 ? above : box.bottom + 8) + "px";
+      const previous = target.getAttribute("aria-describedby") || "";
+      target.setAttribute("aria-describedby", (previous + " " + tip.id).trim());
+    };
 
-    // add tooltip to elements
-    tippy(elements, {
-      content: (element) => element.dataset.tooltip.trim(),
-      delay: [200, 0],
-      offset: [0, 20],
-      allowHTML: false,
-      interactive: true,
-      appendTo: () => document.body,
-      aria: {
-        content: "describedby",
-        expanded: null,
-      },
-      onShow: ({ reference, popper }) => {
-        const dark = reference.closest("[data-dark]")?.dataset.dark;
-        if (dark === "false") popper.dataset.dark = true;
-        if (dark === "true") popper.dataset.dark = false;
-      },
-      // onHide: () => false, // debug
-    });
-  };
-
-  // after page loads
-  document.addEventListener("DOMContentLoaded", onLoad);
-  // after tags load
-  window.addEventListener("tagsfetched", onLoad);
+    for (const target of document.querySelectorAll("[data-tooltip]")) {
+      if (!target.dataset.tooltip.trim()) continue;
+      target.addEventListener("pointerenter", event => {
+        if (event.pointerType === "touch") return;
+        clearTimeout(timer);
+        timer = setTimeout(() => show(target), 200);
+      });
+      target.addEventListener("pointerleave", leave);
+      target.addEventListener("focus", () => {
+        if (target.matches(":focus-visible")) show(target);
+      });
+      target.addEventListener("blur", hide);
+      target.addEventListener("click", hide);
+    }
+    tip.addEventListener("pointerenter", () => clearTimeout(timer));
+    tip.addEventListener("pointerleave", leave);
+    document.addEventListener("keydown", event => { if (event.key === "Escape") hide(); });
+    window.addEventListener("resize", hide);
+    window.addEventListener("scroll", hide, { passive: true });
+  });
 }
 
 
@@ -452,6 +482,9 @@
     const search = source.searchParams.get('search');
     if (!search) return;
     target.searchParams.set('search', search);
+    for (const crumb of document.querySelectorAll('.post-breadcrumb a[href]')) {
+      if (crumb.href === link.href) crumb.href = target.href;
+    }
     link.href = target.href;
   };
 

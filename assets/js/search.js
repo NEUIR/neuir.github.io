@@ -18,13 +18,18 @@
     }
     return {raw, active: !!raw.trim(), terms: [...new Set(terms)], tags: [...new Set(tags)]};
   };
-  const createRecord = ({text = "", aliases = {}, extra = "", tags = []} = {}) => ({
-    text: normalize([text, extra, ...Object.keys(aliases), ...Object.values(aliases),
-      ...Object.values(aliases).map(name => name.replace(/\s+/g, ""))].join(" ")),
-    aliases: Object.entries(aliases).map(([alias, name]) => [normalize(alias), name]),
-    tags: new Set(tags.map(normalizeTag))
-  });
-  const matches = (record, query) => query.terms.every(term => record.text.includes(term))
+  const createRecord = ({text = "", aliases = {}, extra = "", tags = []} = {}) => {
+    const normalized = normalize([text, extra, ...Object.keys(aliases), ...Object.values(aliases),
+      ...Object.values(aliases).map(name => name.replace(/\s+/g, ""))].join(" "));
+    return {
+      text: normalized,
+      words: new Set(normalized.match(/[a-z0-9]+/g)),
+      aliases: Object.entries(aliases).map(([alias, name]) => [normalize(alias), name]),
+      tags: new Set(tags.map(normalizeTag))
+    };
+  };
+  const matches = (record, query, venueWords) => query.terms.every(term =>
+    venueWords?.has(term) ? record.words.has(term) : record.text.includes(term))
     && query.tags.every(tag => record.tags.has(tag));
   const highlightTerms = (record, query) => [...new Set([
     ...query.terms,
@@ -45,35 +50,34 @@
     const clearButton = box?.querySelector("button");
     if (!core || !root || !input || !clearButton || !info) return;
 
-    window.normalizeTag = core.normalizeTag;
-    const groups = [...root.querySelectorAll("[data-search-group]")];
     const yearNav = document.querySelector(".pub-jump");
     const yearLinks = new Map(Array.from(yearNav?.querySelectorAll("a") || [], link => [link.hash.slice(1), link]));
     const years = [...root.querySelectorAll("[data-year-group]")].map(group => {
       const title = group.querySelector(".pub-year-title");
       const link = yearLinks.get(title?.id);
-      return { group, link, count: title?.querySelector("span"), linkCount: link?.querySelector("span") };
+      const year = title?.id.replace(/^pub-year-/, "");
+      return { group, link, title, year, count: title?.querySelector("span"), linkCount: link?.querySelector("span:not(.sr-only)") };
     });
-    let items = [];
-    const index = () => {
-      items = [...root.querySelectorAll(".citation")].map(element => {
-        let aliases = {};
-        try { aliases = JSON.parse(element.dataset.searchAliases || "{}"); } catch {}
-        const group = element.closest("[data-search-group]");
-        const category = element.dataset.searchCategory
-          || (group?.dataset.searchGroup === "journal" ? "期刊 期刊论文 journal" : "会议 会议论文 conference");
-        const text = [...element.querySelectorAll(".citation-title,.citation-authors,.citation-details,.citation-description")]
-          .map(part => part.textContent).join(" ");
-        const authors = element.querySelector(".citation-authors")?.textContent || "";
-        const record = core.createRecord({
-          text, aliases,
-          extra: [category, element.dataset.searchKeywords || "", ...authors.split(",").map(name => name.replace(/\s+/g, ""))].join(" "),
-          tags: [...element.querySelectorAll(".tag")].map(tag => tag.textContent)
-        });
-        return {element, group, year: element.closest("[data-year-group]"), record};
+    const venueWords = new Set();
+    const items = [...root.querySelectorAll(".citation")].map(element => {
+      let aliases = {};
+      try { aliases = JSON.parse(element.dataset.searchAliases || "{}"); } catch {}
+      const category = element.dataset.searchCategory || "";
+      // Match known abbreviations as words: ACL includes ACL-IJCNLP, but not NAACL.
+      const publisher = core.normalize(element.querySelector(".citation-publisher")?.textContent);
+      const acronym = publisher.match(/^proceedings of ([a-z0-9]+)(?:$| \()/)?.[1]
+        || publisher.match(/^journal .+ \(([a-z0-9]+)\)$/)?.[1];
+      if (acronym) venueWords.add(acronym);
+      const text = [...element.querySelectorAll(".citation-title,.citation-authors,.citation-details,.citation-description")]
+        .map(part => part.textContent).join(" ");
+      const authors = element.querySelector(".citation-authors")?.textContent || "";
+      const record = core.createRecord({
+        text, aliases,
+        extra: [category, element.dataset.searchKeywords || "", ...authors.split(",").map(name => name.replace(/\s+/g, ""))].join(" "),
+        tags: [...element.querySelectorAll(".tag")].map(tag => tag.textContent)
       });
-    };
-    index();
+      return {element, holder: element.closest(".citation-container"), year: element.closest("[data-year-group]"), record};
+    });
 
     let timer;
     let composing = false;
@@ -134,7 +138,7 @@
         });
       }});
     };
-    const apply = (raw, {fromURL = false, force = false} = {}) => {
+    const apply = (raw, {fromURL = false} = {}) => {
       cancel();
       const query = core.parse(raw);
       // Avoid assigning during normal typing: doing so disturbs caret/IME state.
@@ -142,28 +146,25 @@
       updateButton();
       if (!fromURL || raw !== query.raw) updateURL(query.raw);
       const signature = JSON.stringify([query.terms, query.tags, query.active]);
-      if (!force && signature === lastSignature) return;
+      if (signature === lastSignature) return;
       lastSignature = signature;
       const visible = [];
-      const groupCounts = new Map(groups.map(group => [group, 0]));
       const yearCounts = new Map();
       for (const item of items) {
-        const matched = core.matches(item.record, query);
+        const matched = core.matches(item.record, query, venueWords);
         item.element.style.display = matched ? "" : "none";
-        const holder = item.element.closest(".citation-container");
-        if (holder) holder.style.display = matched ? "" : "none";
+        if (item.holder) item.holder.style.display = matched ? "" : "none";
         if (matched) {
           visible.push(item);
-          groupCounts.set(item.group, (groupCounts.get(item.group) || 0) + 1);
           if (item.year) yearCounts.set(item.year, (yearCounts.get(item.year) || 0) + 1);
         }
       }
-      groups.forEach(group => { group.hidden = !groupCounts.get(group); });
-      for (const {group, link, count, linkCount} of years) {
+      for (const {group, link, title, year, count, linkCount} of years) {
         const shown = yearCounts.get(group) || 0;
         group.hidden = shown === 0;
         if (count) count.textContent = `${shown} 篇`;
         if (link) link.hidden = group.hidden;
+        title?.querySelector(".anchor")?.setAttribute("aria-label", `跳转到 ${year} 年`);
         if (linkCount) linkCount.textContent = shown;
       }
       if (yearNav) yearNav.hidden = !yearCounts.size;
@@ -212,7 +213,6 @@
     };
     window.addEventListener("popstate", fromURL);
     window.addEventListener("pageshow", event => { if (event.persisted) fromURL(); });
-    window.addEventListener("tagsfetched", () => { index(); lastSignature = null; fromURL(); });
     input.disabled = false;
     fromURL();
   };
