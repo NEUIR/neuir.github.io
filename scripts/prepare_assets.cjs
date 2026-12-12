@@ -106,6 +106,10 @@ const copy = async (source, target) => {
   await fs.writeFile(path.join(root,'_data/asset_hashes.json'),JSON.stringify(assetHashes,null,2)+'\n');
 
   const imageRoot = path.join(root,'images');
+  const metadataPath = path.join(root, '_data/image_metadata.json');
+  // Refresh registered previews without recreating sizes retired from the site.
+  const registered = require('node:fs').existsSync(metadataPath)
+    ? JSON.parse(await fs.readFile(metadataPath, 'utf8')) : {};
   // Keep the original banner's first frame for readers who prefer less motion.
   const banner = path.join(imageRoot, 'posts/2026-07-08-modelbest-neu-lab/header.gif');
   await sharp(banner, { pages: 1 }).webp({ lossless: true }).toFile(banner.replace('.gif', '-still.webp'));
@@ -118,7 +122,9 @@ const copy = async (source, target) => {
       const sizes = folder==='headshots' ? [360] : [320,480,640,960];
       for (const width of sizes) {
         if (meta.width <= width) continue;
-        const target = path.join(imageRoot,'thumbnails',folder,`${path.parse(file).name}-${width}.webp`);
+        const preview = `images/thumbnails/${folder}/${path.parse(file).name}-${width}.webp`;
+        if (registered[`images/${folder}/${file}`] && !registered[preview]) continue;
+        const target = path.join(root, preview);
         await fs.mkdir(path.dirname(target),{recursive:true});
         await sharp(source).resize({width,withoutEnlargement:true}).webp({quality:85,effort:6}).toFile(target);
       }
@@ -127,13 +133,10 @@ const copy = async (source, target) => {
   await sharp(path.join(imageRoot,'logo.webp')).resize(32,32).png().toFile(path.join(imageRoot,'favicon-32.png'));
   await sharp(path.join(imageRoot,'logo.webp')).resize(180,180).png().toFile(path.join(imageRoot,'apple-touch-icon.png'));
   for (const width of [160,320]) await sharp(path.join(imageRoot,'logo.webp')).resize(width,width).webp({quality:90}).toFile(path.join(imageRoot,`logo-${width}.webp`));
-  // Header/footer originals are kept for full resolution views.
-  for (const source of ['images/school.webp','images/posts/2026-07-08-modelbest-neu-lab/unveiling.webp']) {
-    for (const width of [960,1920]) {
-      const target = path.join(root,source.replace('images/','images/thumbnails/backgrounds/').replace(/\.[^.]+$/,`-${width}.webp`));
-      await fs.mkdir(path.dirname(target),{recursive:true});
-      await sharp(path.join(root,source)).resize({width,withoutEnlargement:true}).webp({quality:70,effort:6}).toFile(target);
-    }
+  for (const width of [960,1920]) {
+    const target = path.join(imageRoot, 'thumbnails/backgrounds', `school-${width}.webp`);
+    await fs.mkdir(path.dirname(target),{recursive:true});
+    await sharp(path.join(imageRoot,'school.webp')).resize({width,withoutEnlargement:true}).webp({quality:70,effort:6}).toFile(target);
   }
   const metadata = {};
   const walk = async directory => {
@@ -147,6 +150,6 @@ const copy = async (source, target) => {
     }
   };
   await walk(imageRoot);
-  await fs.writeFile(path.join(root,'_data/image_metadata.json'),JSON.stringify(metadata,null,2)+'\n');
+  await fs.writeFile(metadataPath,JSON.stringify(metadata,null,2)+'\n');
   console.log('Prepared local vendor libraries, fonts, icons, thumbnails, and favicons.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

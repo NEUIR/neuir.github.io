@@ -98,9 +98,10 @@ module SiteAuthoring
     stage_write(stage, path, content)
   end
 
-  def add_image(stage, source, folder, slug)
-    output, status = Open3.capture2e('node', File.join(ROOT, 'scripts/add_image.cjs'),
-                                    File.expand_path(source), folder, slug, stage, chdir: ROOT)
+  def add_image(stage, source, folder, slug, wide: false)
+    args = [File.expand_path(source), folder, slug, stage]
+    args << '--wide' if wide
+    output, status = Open3.capture2e('node', File.join(ROOT, 'scripts/add_image.cjs'), *args, chdir: ROOT)
     raise Error, "图片处理失败：#{output.strip}" unless status.success?
 
     metadata = JSON.parse(read(IMAGE_METADATA))

@@ -140,7 +140,10 @@ begin
       next
     end
 
-    SiteAuthoring.add_image(stage, options[:image], 'projects', slug) if options[:image]
+    # The paper grid stops at 640px. Papers marked for news can also use 960px previews.
+    if options[:image]
+      SiteAuthoring.add_image(stage, options[:image], 'projects', slug, wide: entry.key?('mark'))
+    end
     SiteAuthoring.append_yaml(stage, CITATIONS, [entry])
     SiteAuthoring.append_yaml(stage, NOTES, slug => reading_note) unless reading_note.empty?
     paper_url = "/papers/#{slug}/"

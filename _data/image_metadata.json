@@ -75,10 +75,6 @@
     "width": 960,
     "height": 960
   },
-  "images/headshots/placeholder.svg": {
-    "width": 512,
-    "height": 512
-  },
   "images/headshots/qing_yang.webp": {
     "width": 2497,
     "height": 2497
@@ -659,14 +655,6 @@
     "width": 1920,
     "height": 980
   },
-  "images/thumbnails/backgrounds/posts/2026-07-08-modelbest-neu-lab/unveiling-1920.webp": {
-    "width": 1080,
-    "height": 810
-  },
-  "images/thumbnails/backgrounds/posts/2026-07-08-modelbest-neu-lab/unveiling-960.webp": {
-    "width": 960,
-    "height": 720
-  },
   "images/thumbnails/backgrounds/school-1920.webp": {
     "width": 1920,
     "height": 980
@@ -807,18 +795,6 @@
     "width": 960,
     "height": 540
   },
-  "images/thumbnails/projects/activerag-320.webp": {
-    "width": 320,
-    "height": 221
-  },
-  "images/thumbnails/projects/activerag-480.webp": {
-    "width": 480,
-    "height": 331
-  },
-  "images/thumbnails/projects/activerag-640.webp": {
-    "width": 640,
-    "height": 441
-  },
   "images/thumbnails/projects/ada-dlm-320.webp": {
     "width": 320,
     "height": 200
@@ -834,22 +810,6 @@
   "images/thumbnails/projects/ada-dlm-960.webp": {
     "width": 960,
     "height": 600
-  },
-  "images/thumbnails/projects/adaptivenote-320.webp": {
-    "width": 320,
-    "height": 138
-  },
-  "images/thumbnails/projects/adaptivenote-480.webp": {
-    "width": 480,
-    "height": 208
-  },
-  "images/thumbnails/projects/adaptivenote-640.webp": {
-    "width": 640,
-    "height": 277
-  },
-  "images/thumbnails/projects/adaptivenote-960.webp": {
-    "width": 960,
-    "height": 415
   },
   "images/thumbnails/projects/athought-320.webp": {
     "width": 320,
@@ -879,10 +839,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/attention_switch-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/bert_ranking-320.webp": {
     "width": 320,
     "height": 200
@@ -895,10 +851,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/bert_ranking-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/blcu_icall_bea2025-320.webp": {
     "width": 320,
     "height": 200
@@ -910,10 +862,6 @@
   "images/thumbnails/projects/blcu_icall_bea2025-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/blcu_icall_bea2025-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/cc-ocr-v2-fine-grained-attribution-of-lmm-failures-in-real-world-320.webp": {
     "width": 320,
@@ -943,10 +891,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/ccl23_cltc-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/chameleon-320.webp": {
     "width": 320,
     "height": 200
@@ -958,10 +902,6 @@
   "images/thumbnails/projects/chameleon-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/chameleon-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/checkrlm-320.webp": {
     "width": 320,
@@ -991,10 +931,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/chgnn-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/clueanchor-320.webp": {
     "width": 320,
     "height": 200
@@ -1023,10 +959,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/cmt_trec_covid-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/coast-320.webp": {
     "width": 320,
     "height": 200
@@ -1039,10 +971,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/coast-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/cogat-320.webp": {
     "width": 320,
     "height": 200
@@ -1054,10 +982,6 @@
   "images/thumbnails/projects/cogat-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/cogat-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/compiling-320.webp": {
     "width": 320,
@@ -1083,10 +1007,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/conae-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/conan-320.webp": {
     "width": 320,
     "height": 200
@@ -1099,10 +1019,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/conan-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/conceptflow-320.webp": {
     "width": 320,
     "height": 200
@@ -1114,10 +1030,6 @@
   "images/thumbnails/projects/conceptflow-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/conceptflow-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/consjudge-320.webp": {
     "width": 320,
@@ -1147,10 +1059,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/convdr-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/corefbert-320.webp": {
     "width": 320,
     "height": 200
@@ -1162,10 +1070,6 @@
   "images/thumbnails/projects/corefbert-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/corefbert-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/covid-fact-320.webp": {
     "width": 320,
@@ -1207,10 +1111,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/dance-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/debater-320.webp": {
     "width": 320,
     "height": 200
@@ -1222,10 +1122,6 @@
   "images/thumbnails/projects/debater-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/debater-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/deepnote-320.webp": {
     "width": 320,
@@ -1255,10 +1151,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/directed-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/docred-320.webp": {
     "width": 320,
     "height": 200
@@ -1270,10 +1162,6 @@
   "images/thumbnails/projects/docred-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/docred-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/editmem-320.webp": {
     "width": 320,
@@ -1299,10 +1187,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/edrm-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/entity-retrieval-320.webp": {
     "width": 320,
     "height": 142
@@ -1314,10 +1198,6 @@
   "images/thumbnails/projects/entity-retrieval-640.webp": {
     "width": 640,
     "height": 283
-  },
-  "images/thumbnails/projects/entity-retrieval-960.webp": {
-    "width": 960,
-    "height": 425
   },
   "images/thumbnails/projects/expandr-320.webp": {
     "width": 320,
@@ -1346,10 +1226,6 @@
   "images/thumbnails/projects/fit5-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/fit5-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/genii-320.webp": {
     "width": 320,
@@ -1395,10 +1271,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/hippo-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/hqekv-320.webp": {
     "width": 320,
     "height": 200
@@ -1442,10 +1314,6 @@
   "images/thumbnails/projects/jointkpe-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/jointkpe-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/kair-320.webp": {
     "width": 320,
@@ -1507,10 +1375,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/kgat-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/know_more_know_clearer-320.webp": {
     "width": 320,
     "height": 200
@@ -1522,10 +1386,6 @@
   "images/thumbnails/projects/know_more_know_clearer-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/know_more_know_clearer-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/lang2act-320.webp": {
     "width": 320,
@@ -1555,10 +1415,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/lead-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/legaldelta-320.webp": {
     "width": 320,
     "height": 361
@@ -1587,10 +1443,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/legalduet-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/leveraging_prefix_transfer_for_multi-Intent_text_revision-320.webp": {
     "width": 320,
     "height": 200
@@ -1603,10 +1455,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/leveraging_prefix_transfer_for_multi-Intent_text_revision-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/lexchain-320.webp": {
     "width": 320,
     "height": 200
@@ -1618,10 +1466,6 @@
   "images/thumbnails/projects/lexchain-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/lexchain-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/lexrel-320.webp": {
     "width": 320,
@@ -1715,10 +1559,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/mcts-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/memgraph-320.webp": {
     "width": 320,
     "height": 200
@@ -1730,10 +1570,6 @@
   "images/thumbnails/projects/memgraph-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/memgraph-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/memorycard-320.webp": {
     "width": 320,
@@ -1763,10 +1599,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/metaadaptrank-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/metamem-320.webp": {
     "width": 320,
     "height": 200
@@ -1795,10 +1627,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/mmrag-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/more-320.webp": {
     "width": 320,
     "height": 200
@@ -1826,10 +1654,6 @@
   "images/thumbnails/projects/neural_parse_combination-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/neural_parse_combination-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/neuscraper-320.webp": {
     "width": 320,
@@ -1891,10 +1715,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/p3ranker-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/palign-320.webp": {
     "width": 320,
     "height": 200
@@ -1939,10 +1759,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/pathrag-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/persllm-320.webp": {
     "width": 320,
     "height": 200
@@ -1958,18 +1774,6 @@
   "images/thumbnails/projects/persllm-960.webp": {
     "width": 960,
     "height": 600
-  },
-  "images/thumbnails/projects/pipkag-320.webp": {
-    "width": 320,
-    "height": 409
-  },
-  "images/thumbnails/projects/pipkag-480.webp": {
-    "width": 480,
-    "height": 613
-  },
-  "images/thumbnails/projects/pipkag-640.webp": {
-    "width": 640,
-    "height": 817
   },
   "images/thumbnails/projects/pvfh-bench-320.webp": {
     "width": 320,
@@ -1999,10 +1803,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/rag_survey-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/ragddr-320.webp": {
     "width": 320,
     "height": 200
@@ -2014,10 +1814,6 @@
   "images/thumbnails/projects/ragddr-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/ragddr-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/rageval-320.webp": {
     "width": 320,
@@ -2095,10 +1891,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/regime_aware_trajectory-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/reinfoselect-320.webp": {
     "width": 320,
     "height": 200
@@ -2110,10 +1902,6 @@
   "images/thumbnails/projects/reinfoselect-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/reinfoselect-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/rlaif_spa-320.webp": {
     "width": 320,
@@ -2127,10 +1915,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/rlaif_spa-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/santa-320.webp": {
     "width": 320,
     "height": 200
@@ -2142,10 +1926,6 @@
   "images/thumbnails/projects/santa-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/santa-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/scidc-320.webp": {
     "width": 320,
@@ -2175,10 +1955,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/selfguide-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/single-320.webp": {
     "width": 320,
     "height": 200
@@ -2190,10 +1966,6 @@
   "images/thumbnails/projects/single-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/single-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/staffdeck-320.webp": {
     "width": 320,
@@ -2223,10 +1995,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/student_profile_mamba-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/styins-320.webp": {
     "width": 320,
     "height": 200
@@ -2238,10 +2006,6 @@
   "images/thumbnails/projects/styins-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/styins-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/taste-320.webp": {
     "width": 320,
@@ -2255,10 +2019,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/taste-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/thinknote-320.webp": {
     "width": 320,
     "height": 200
@@ -2270,10 +2030,6 @@
   "images/thumbnails/projects/thinknote-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/thinknote-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/tiage-320.webp": {
     "width": 320,
@@ -2287,10 +2043,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/tiage-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/toolink-320.webp": {
     "width": 320,
     "height": 200
@@ -2303,10 +2055,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/toolink-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/ultrainteract-320.webp": {
     "width": 320,
     "height": 200
@@ -2318,10 +2066,6 @@
   "images/thumbnails/projects/ultrainteract-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/ultrainteract-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/ultralink-320.webp": {
     "width": 320,
@@ -2399,10 +2143,6 @@
     "width": 640,
     "height": 213
   },
-  "images/thumbnails/projects/univldr-960.webp": {
-    "width": 960,
-    "height": 319
-  },
   "images/thumbnails/projects/vernet-320.webp": {
     "width": 320,
     "height": 200
@@ -2415,10 +2155,6 @@
     "width": 640,
     "height": 400
   },
-  "images/thumbnails/projects/vernet-960.webp": {
-    "width": 960,
-    "height": 600
-  },
   "images/thumbnails/projects/visrag-320.webp": {
     "width": 320,
     "height": 200
@@ -2430,10 +2166,6 @@
   "images/thumbnails/projects/visrag-640.webp": {
     "width": 640,
     "height": 400
-  },
-  "images/thumbnails/projects/visrag-960.webp": {
-    "width": 960,
-    "height": 600
   },
   "images/thumbnails/projects/visrag2-320.webp": {
     "width": 320,
@@ -2535,17 +2267,9 @@
     "width": 1400,
     "height": 776
   },
-  "images/videos/staffdeck.jpg": {
-    "width": 1280,
-    "height": 720
-  },
   "images/videos/staffdeck.webp": {
     "width": 960,
     "height": 540
-  },
-  "images/videos/ultrarag.jpg": {
-    "width": 1280,
-    "height": 720
   },
   "images/videos/ultrarag.webp": {
     "width": 960,

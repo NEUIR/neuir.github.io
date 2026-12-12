@@ -3,10 +3,10 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const sharp = require('sharp');
 
-const [src, folder, slug, root] = process.argv.slice(2);
+const [src, folder, slug, root, size] = process.argv.slice(2);
 
 if (!src || !folder || !root || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug || "")) {
-  console.error('用法: node scripts/add_image.cjs <源图> <projects|headshots> <slug> <staging-directory>');
+  console.error('用法: node scripts/add_image.cjs <源图> <projects|headshots> <slug> <staging-directory> [--wide]');
   process.exit(1);
 }
 if (!['projects', 'headshots'].includes(folder)) {
@@ -28,7 +28,8 @@ if (!['projects', 'headshots'].includes(folder)) {
   }
 
   const meta = await sharp(target).metadata();
-  const sizes = folder === 'headshots' ? [360] : [320, 480, 640, 960];
+  const sizes = folder === 'headshots' ? [360] : [320, 480, 640];
+  if (folder === 'projects' && size === '--wide') sizes.push(960);
   const metadata = {};
   metadata[`images/${folder}/${slug}.webp`] = { width: meta.width, height: meta.height };
 
