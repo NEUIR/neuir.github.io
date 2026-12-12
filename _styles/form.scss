@@ -4,3 +4,18 @@ form {
   align-items: center;
   gap: 10px;
 }
+
+.site-search {
+  max-width: 34rem;
+  margin: 28px 0;
+}
+
+.site-search .search-input {
+  min-width: 0;
+  height: 44px;
+}
+
+.site-search .button {
+  margin: 0;
+  flex-shrink: 0;
+}
