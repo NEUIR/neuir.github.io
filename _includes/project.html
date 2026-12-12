@@ -1,25 +1,23 @@
 <article class="project-entry">
-  <div
+  <a
     class="project-image"
-    data-lightbox="{{ include.image | relative_url }}"
-    role="button"
-    tabindex="0"
-    aria-label="点击放大 {{ include.title }} 项目图片"
+    data-lightbox href="{{ include.image | relative_url | escape }}"
+    aria-label="点击放大 {{ include.title | escape }} 项目图片"
   >
     <img
       src="{{ include.image | relative_url }}"
-      alt="{{ include.title }} 项目预览图"
+      alt="{{ include.title | escape }} 项目预览图"
       loading="lazy"
       decoding="async"
       {% include fallback.html %}
     >
-  </div>
+  </a>
 
   <div class="project-content">
     <div class="project-heading">
-      <a class="project-title" href="{{ include.link }}">{{ include.title }}</a>
+      <a class="project-title" href="{{ include.link | escape }}">{{ include.title | escape }}</a>
       {% if include.subtitle %}
-        <span class="project-subtitle">{{ include.subtitle }}</span>
+        <span class="project-subtitle">{{ include.subtitle | escape }}</span>
       {% endif %}
     </div>
 
@@ -30,24 +28,24 @@
     {% endif %}
 
     {% if include.honor or include.badges.size > 0 or include.repo or include.resources.size > 0 %}
-      <div class="project-badges" role="group" aria-label="{{ include.title }} 项目标记">
+      <div class="project-badges" role="group" aria-label="{{ include.title | escape }} 项目标记">
         {% if include.honor %}
-          <span class="project-badge project-badge--honor">{{ include.honor }}</span>
+          <span class="project-badge project-badge--honor">{{ include.honor | escape }}</span>
         {% endif %}
 
         {% for badge in include.badges %}
-          <span class="project-badge">{{ badge }}</span>
+          <span class="project-badge">{{ badge | escape }}</span>
         {% endfor %}
 
         {% if include.repo %}
           <a
             class="project-shield"
-            href="https://github.com/{{ include.repo }}"
-            aria-label="{{ include.title }} GitHub Stars"
+            href="https://github.com/{{ include.repo | escape }}"
+            aria-label="{{ include.title | escape }} GitHub Stars"
           >
             <img
-              src="https://img.shields.io/github/stars/{{ include.repo }}?style=social&label=Code+Stars"
-              alt="{{ include.title }} GitHub Stars"
+              src="https://img.shields.io/github/stars/{{ include.repo | escape }}?style=social&label=Code+Stars"
+              alt="{{ include.title | escape }} GitHub Stars"
               width="{{ include.item.stars_width | default: 128 }}"
               height="20"
               loading="lazy"
@@ -60,18 +58,18 @@
         {% for resource in include.resources %}
           <a
             class="project-shield"
-            href="{{ resource.link }}"
-            aria-label="访问 {{ include.title }} 的 {{ resource.text }}"
+            href="{{ resource.link | escape }}"
+            aria-label="访问 {{ include.title | escape }} 的 {{ resource.text | escape }}"
           >
             <img
-              src="{{ resource.image }}"
-              alt="{{ include.title }} {{ resource.text }}"
+              src="{{ resource.image | escape }}"
+              alt="{{ include.title | escape }} {{ resource.text | escape }}"
               width="{{ resource.width }}"
               height="20"
               loading="lazy"
               decoding="async"
             >
-            <span class="project-shield-fallback" aria-hidden="true">{{ resource.text }}</span>
+            <span class="project-shield-fallback" aria-hidden="true">{{ resource.text | escape }}</span>
           </a>
         {% endfor %}
       </div>

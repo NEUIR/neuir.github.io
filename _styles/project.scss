@@ -104,7 +104,8 @@ $project-image-width: 290px;
   font-size: 0.78em;
   font-weight: var(--semi-bold);
   line-height: 1.2;
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .project-badge--honor {
@@ -112,6 +113,11 @@ $project-image-width: 290px;
   background: rgba(251, 191, 36, 0.14);
   color: #9a5b06;
   font-weight: var(--bold);
+}
+
+[data-dark="true"] .project-badge--honor {
+  border-color: #fbbf2470;
+  color: #ffd080;
 }
 
 .project-shield {
@@ -143,11 +149,13 @@ $project-image-width: 290px;
 
 @media (max-width: $project-breakpoint) {
   .project-entry {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .project-image {
     min-height: 0;
+    min-width: 0;
+    width: 100%;
     aspect-ratio: 16 / 8;
     padding: 12px;
   }

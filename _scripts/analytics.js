@@ -53,7 +53,7 @@
       document.addEventListener("click", (event) => {
         const link = event.target.closest("a[href]");
         if (!link) return;
-        if (link.dataset?.searchClear !== undefined) return;
+        if (link.dataset?.searchClear !== undefined || (event.defaultPrevented && link.dataset?.lightbox !== undefined)) return;
         const href = link.getAttribute("href");
         const context = link.closest("nav") ? "navigation"
           : link.closest(".portrait") ? "member_homepage"

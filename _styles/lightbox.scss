@@ -6,7 +6,8 @@
   max-height: 100vh;
   width: 100vw;
   height: 100vh;
-  padding: 40px;
+  height: 100dvh;
+  padding: 64px clamp(12px, 3vw, 40px);
   border: none;
   background: transparent;
 }
@@ -65,4 +66,32 @@
 @keyframes backdrop-in {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+html:has(dialog.lightbox[open]) {
+  overflow: hidden;
+}
+
+a[data-lightbox] {
+  cursor: zoom-in;
+  outline-offset: -4px;
+}
+
+.lightbox-error {
+  color: white;
+}
+
+.lightbox-original {
+  position: absolute;
+  bottom: 12px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: white;
+  color: #0f172a;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.lightbox-original:hover {
+  color: #0b5cd5;
 }
