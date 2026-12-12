@@ -92,7 +92,10 @@ test('year links, counts and sections follow filtered results and reset together
   const markup = `
     <div class="search-box"><input class="search-input"><button></button></div>
     <div class="search-info"></div>
-    <nav class="pub-jump"><a href="#pub-year-2026">2026<span>2</span></a><a href="#pub-year-2025">2025<span>1</span></a></nav>
+    <nav class="pub-jump">
+      <a href="#pub-year-2026">2026<span class="sr-only"> 年，</span><span>2</span><span class="sr-only"> 篇</span></a>
+      <a href="#pub-year-2025">2025<span>1</span></a>
+    </nav>
     <div id="paper-results">
       <section data-year-group>
         <h2 class="pub-year-title" id="pub-year-2026">2026 年 <span>2 篇</span><a class="anchor" href="#pub-year-2026" aria-label="2026 年 2 篇"></a></h2>
@@ -109,8 +112,7 @@ test('year links, counts and sections follow filtered results and reset together
   const nav = s.w.document.querySelector('.pub-jump');
   const [recent, older] = nav.querySelectorAll('a');
   const [recentGroup, olderGroup] = s.w.document.querySelectorAll('[data-year-group]');
-  assert.equal(recent.querySelector('span').textContent, '1');
-  assert.equal(recent.getAttribute('aria-label'), '2026 年，1 篇');
+  assert.equal(recent.textContent, '2026 年，1 篇');
   assert.equal(recentGroup.querySelector('span').textContent, '1 篇');
   assert.equal(recentGroup.querySelector('.anchor').getAttribute('aria-label'), '跳转到 2026 年');
   assert.equal(older.hidden, true);
@@ -122,8 +124,7 @@ test('year links, counts and sections follow filtered results and reset together
   assert.equal(nav.hidden, false);
   assert.equal(older.hidden, false);
   assert.equal(olderGroup.hidden, false);
-  assert.equal(recent.querySelector('span').textContent, '2');
-  assert.equal(recent.getAttribute('aria-label'), '2026 年，2 篇');
+  assert.equal(recent.textContent, '2026 年，2 篇');
   assert.equal(recentGroup.querySelector('span').textContent, '2 篇');
 });
 test('IME composition is not filtered or cleared until committed, and final events deduplicate',async t=>{

@@ -16,7 +16,7 @@
       const title = group.querySelector(".pub-year-title");
       const link = yearLinks.get(title?.id);
       const year = title?.id.replace(/^pub-year-/, "");
-      return { group, link, title, year, count: title?.querySelector("span"), linkCount: link?.querySelector("span") };
+      return { group, link, title, year, count: title?.querySelector("span"), linkCount: link?.querySelector("span:not(.sr-only)") };
     });
     let items = [];
     const venueWords = new Set();
@@ -134,10 +134,7 @@
         const shown = yearCounts.get(group) || 0;
         group.hidden = shown === 0;
         if (count) count.textContent = `${shown} 篇`;
-        if (link) {
-          link.hidden = group.hidden;
-          link.setAttribute("aria-label", `${year} 年，${shown} 篇`);
-        }
+        if (link) link.hidden = group.hidden;
         title?.querySelector(".anchor")?.setAttribute("aria-label", `跳转到 ${year} 年`);
         if (linkCount) linkCount.textContent = shown;
       }
