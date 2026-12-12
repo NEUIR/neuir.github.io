@@ -95,7 +95,7 @@ test('year links, counts and sections follow filtered results and reset together
     <nav class="pub-jump"><a href="#pub-year-2026">2026<span>2</span></a><a href="#pub-year-2025">2025<span>1</span></a></nav>
     <div id="paper-results">
       <section data-year-group>
-        <h2 class="pub-year-title" id="pub-year-2026">2026<span>2 篇</span></h2>
+        <h2 class="pub-year-title" id="pub-year-2026">2026 年 <span>2 篇</span><a class="anchor" href="#pub-year-2026" aria-label="2026 年 2 篇"></a></h2>
         <div class="citation"><span class="citation-title">MetaMem</span></div>
         <div class="citation"><span class="citation-title">ToolMaster</span></div>
       </section>
@@ -110,7 +110,9 @@ test('year links, counts and sections follow filtered results and reset together
   const [recent, older] = nav.querySelectorAll('a');
   const [recentGroup, olderGroup] = s.w.document.querySelectorAll('[data-year-group]');
   assert.equal(recent.querySelector('span').textContent, '1');
+  assert.equal(recent.getAttribute('aria-label'), '2026 年，1 篇');
   assert.equal(recentGroup.querySelector('span').textContent, '1 篇');
+  assert.equal(recentGroup.querySelector('.anchor').getAttribute('aria-label'), '跳转到 2026 年');
   assert.equal(older.hidden, true);
   assert.equal(olderGroup.hidden, true);
   s.type('no-such-paper');
@@ -121,6 +123,7 @@ test('year links, counts and sections follow filtered results and reset together
   assert.equal(older.hidden, false);
   assert.equal(olderGroup.hidden, false);
   assert.equal(recent.querySelector('span').textContent, '2');
+  assert.equal(recent.getAttribute('aria-label'), '2026 年，2 篇');
   assert.equal(recentGroup.querySelector('span').textContent, '2 篇');
 });
 test('IME composition is not filtered or cleared until committed, and final events deduplicate',async t=>{

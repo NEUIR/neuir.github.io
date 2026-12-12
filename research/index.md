@@ -23,7 +23,7 @@ nav:
 {% assign paper_years = papers | group_by_exp: "paper", "paper.date | date: '%Y'" %}
 
 <div class="pub-jump" role="navigation" aria-label="按年份跳转">
-  {% for year in paper_years %}<a href="#pub-year-{{ year.name }}">{{ year.name }}<span>{{ year.items.size }}</span></a>{% endfor %}
+  {% for year in paper_years %}<a href="#pub-year-{{ year.name }}" aria-label="{{ year.name }} 年，{{ year.items.size }} 篇">{{ year.name }}<span>{{ year.items.size }}</span></a>{% endfor %}
 </div>
 
 <div id="paper-results">
@@ -31,7 +31,7 @@ nav:
 {% for year in paper_years %}
 {% assign year_papers = year.items | sort: "sort_key" %}
 <section class="pub-year" data-year-group aria-labelledby="pub-year-{{ year.name }}">
-  <h2 class="pub-year-title" id="pub-year-{{ year.name }}">{{ year.name }}<span>{{ year.items.size }} 篇</span></h2>
+  <h2 class="pub-year-title" id="pub-year-{{ year.name }}">{{ year.name }} 年 <span>{{ year.items.size }} 篇</span></h2>
   <div class="pub-list">
     {% for paper in year_papers %}{% include citation.html item=paper style="rich" %}{% endfor %}
   </div>

@@ -15,7 +15,8 @@
     const years = [...root.querySelectorAll("[data-year-group]")].map(group => {
       const title = group.querySelector(".pub-year-title");
       const link = yearLinks.get(title?.id);
-      return { group, link, count: title?.querySelector("span"), linkCount: link?.querySelector("span") };
+      const year = title?.id.replace(/^pub-year-/, "");
+      return { group, link, title, year, count: title?.querySelector("span"), linkCount: link?.querySelector("span") };
     });
     let items = [];
     const venueWords = new Set();
@@ -129,11 +130,15 @@
         }
       }
       groups.forEach(group => { group.hidden = !groupCounts.get(group); });
-      for (const {group, link, count, linkCount} of years) {
+      for (const {group, link, title, year, count, linkCount} of years) {
         const shown = yearCounts.get(group) || 0;
         group.hidden = shown === 0;
         if (count) count.textContent = `${shown} 篇`;
-        if (link) link.hidden = group.hidden;
+        if (link) {
+          link.hidden = group.hidden;
+          link.setAttribute("aria-label", `${year} 年，${shown} 篇`);
+        }
+        title?.querySelector(".anchor")?.setAttribute("aria-label", `跳转到 ${year} 年`);
         if (linkCount) linkCount.textContent = shown;
       }
       if (yearNav) yearNav.hidden = !yearCounts.size;

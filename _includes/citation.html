@@ -8,22 +8,23 @@
 {% assign citation = include.item | default: include %}
 {% endif %}
 
+{% assign citation_title = citation.title | default: "[no title info]" | escape %}
 <div class="citation-container">
   <div class="citation" data-search-category="{{ citation.search_category | escape }}"{% if page.url == "/research/" %}
     data-search-aliases="{{ citation.authors | search_author_aliases | jsonify | escape }}"
     data-search-keywords="{{ citation.keywords | join: ' ' | escape }}"{% endif %}>
     {% if include.style == "rich" %}
     {% assign citation_image = citation.image | default: "images/fallback.svg" %}
-    <div class="citation-image" data-lightbox="{{ citation_image | relative_url }}" role="button" tabindex="0"
-      aria-label="点击放大图片">
+    <a class="citation-image" data-lightbox href="{{ citation_image | relative_url | escape }}"
+      aria-label="放大《{{ citation_title }}》配图">
       <img
-        src="{{ citation_image | relative_url }}"
-        alt="{{ citation.title | default: "citation image" }}"
+        src="{{ citation_image | relative_url | escape }}"
+        alt="{{ citation_title }}"
         loading="lazy"
         decoding="async"
         {% include fallback.html %}
       >
-    </div>
+    </a>
     {% endif %}
 
     <div class="citation-text">
@@ -32,15 +33,15 @@
 
       {% if citation.url %}
         <a href="{{ citation.url | relative_url }}" class="citation-title">
-          {{ citation.title | default: "[no title info]" }}
+          {{ citation_title }}
         </a>
       {% else %}
         <span class="citation-title">
-          {{ citation.title | default: "[no title info]" }}
+          {{ citation_title }}
         </span>
       {% endif %}
 
-      <div class="citation-authors" tabindex="0">
+      <div class="citation-authors">
         {{
         citation.authors
         | join: ","
@@ -81,7 +82,7 @@
       {% endif %}
 
       {% if citation.url %}
-      <a class="citation-more" href="{{ citation.url | relative_url }}">
+      <a class="citation-more" href="{{ citation.url | relative_url }}" aria-label="查看导读《{{ citation_title }}》">
         查看导读<span aria-hidden="true">→</span>
       </a>
       {% endif %}
