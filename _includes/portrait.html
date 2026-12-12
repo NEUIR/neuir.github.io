@@ -1,19 +1,14 @@
-{% if include.lookup %}
-  {% assign member = site.members
-    | where_exp: "member", "member.slug == include.lookup"
-    | first
-  %}
-{% else %}
-  {% assign member = include %}
-{% endif %}
-
+{% assign member = include.item %}
 {% assign type = site.data.types[member.role] %}
 {% assign homepage = member.link | default: "" | strip %}
+{% if homepage == "#" or homepage == "/team/#" or homepage == "/team/#/" %}
+  {% assign homepage = "" %}
+{% endif %}
 {% assign portrait_image = member.image | default: "images/fallback.svg" %}
 {% assign portrait_name = member.name_cn | default: member.name | default: "成员" %}
 
 <div class="portrait-wrapper">
-  {% if homepage != "" and homepage != "#" and homepage != "/team/#" and homepage != "/team/#/" %}
+  {% if homepage != "" %}
     <a
       href="{{ homepage | escape }}"
       class="portrait"
@@ -38,12 +33,7 @@
 
     {% comment %}students show only their name; role label and email stay off their card{% endcomment %}
     {% assign student_roles = "phd,ms,bs,ex,joint" | split: "," %}
-    {% assign show_meta = true %}
-    {% if student_roles contains member.role %}
-      {% assign show_meta = false %}
-    {% endif %}
-
-    {% if show_meta %}
+    {% unless student_roles contains member.role %}
       {% if member.description or type %}
         <span class="portrait-description">
           {{ member.description | default: type.description | escape }}
@@ -55,9 +45,9 @@
           {{ member.affiliation | escape }}
         </span>
       {% endif %}
-    {% endif %}
+    {% endunless %}
 
-  {% if homepage != "" and homepage != "#" and homepage != "/team/#" and homepage != "/team/#/" %}
+  {% if homepage != "" %}
     </a>
   {% else %}
     </div>

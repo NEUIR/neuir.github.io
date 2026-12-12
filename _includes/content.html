@@ -1,10 +1,3 @@
-<!--
-  modify main content of page:
-  - add section breaks
-  - attach section properties
-  - filter out blank sections
--->
-
 {% assign content = include.content %}
 
 {% assign sections = content | split: "<!-- section break -->" | array_filter %}

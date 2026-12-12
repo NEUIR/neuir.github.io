@@ -28,7 +28,7 @@ main > section:last-of-type {
 }
 
 main > section:nth-of-type(odd) {
-  background: var(--background);
+  background: transparent;
 }
 
 main > section:nth-of-type(even) {

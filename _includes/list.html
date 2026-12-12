@@ -5,61 +5,13 @@
   | data_filter: include.filters
 %}
 
-{% assign sorted_data = data | sort: "year" %}
-
-{% if include.data == "projects" %}
-  {% assign sorted_data = data %}
-{% elsif include.data == "members" %}
-  {% assign sorted_data = data | sort_team: site.data.team %}
+{% if include.data == "members" %}
+  {% assign data = data | sort_team: site.data.team %}
 {% elsif include.data == "citations" or include.data == "posts" %}
-  {% assign sorted_data = data | sort: "date" | reverse %}
+  {% assign data = data | sort: "date" | reverse %}
 {% endif %}
 
-{% if include.limit %}
-  {% assign limit_num = include.limit | plus: 0 %}
-  {% assign sorted_data = sorted_data | slice: 0, limit_num %}
-{% endif %}
-
-{% for d in sorted_data %}
-  {% assign style = d.style | default: include.style %}
-
-  {%
-    include {{ include.component | append: ".html" }}
-    item=d
-    affiliation=d.affiliation
-    author=d.author
-    authors=d.authors
-    badges=d.badges
-    buttons=d.buttons
-    caption=d.caption
-    content=d.content
-    date=d.date
-    description=d.description
-    excerpt=d.excerpt
-    height=d.height
-    honor=d.honor
-    icon=d.icon
-    id=d.id
-    image=d.image
-    last_modified_at=d.last_modified_at
-    link=d.link
-    lookup=d.lookup
-    name=d.name
-    name_cn=d.name_cn
-    pinned=d.pinned
-    publisher=d.publisher
-    repo=d.repo
-    resources=d.resources
-    role=d.role
-    slug=d.slug
-    style=style
-    subtitle=d.subtitle
-    tags=d.tags
-    text=d.text
-    title=d.title
-    tooltip=d.tooltip
-    type=d.type
-    url=d.url
-    width=d.width
-  %}
+{% for item in data limit:include.limit %}
+  {% assign style = item.style | default: include.style %}
+  {% include {{ include.component | append: ".html" }} item=item style=style %}
 {% endfor %}

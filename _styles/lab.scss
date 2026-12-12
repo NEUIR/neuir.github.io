@@ -1,18 +1,6 @@
 @use "header";
 
-/* ==========================================================================
-   NEUIR visual refresh
-   Hero, navigation, section rhythm and card system inspired by the THUNLP
-   lab site. Every rule here is an additive override so the upstream template
-   files stay diff-friendly. Uses only broadly supported CSS (flex/grid,
-   CSS vars, clamp, backdrop-filter with -webkit- fallback).
-   ========================================================================== */
-
 /* ---------- page background & rhythm ---------- */
-
-body {
-  background-color: var(--background);
-}
 
 @media (min-width: 900px) {
   body {
@@ -26,14 +14,6 @@ body {
 main > section {
   padding-top: 64px;
   padding-bottom: 64px;
-}
-
-main > section:nth-of-type(odd) {
-  background: transparent;
-}
-
-main > section:nth-of-type(even) {
-  background: var(--background-alt);
 }
 
 /* keep long Chinese paragraphs readable inside the wide container */
@@ -257,8 +237,7 @@ main h1 .icon {
 /* ---------- cards ---------- */
 
 .citation,
-.post-excerpt,
-.card {
+.post-excerpt {
   border: 1px solid var(--card-border);
   border-radius: 16px;
   background: var(--background);
@@ -266,8 +245,7 @@ main h1 .icon {
 }
 
 .citation:hover,
-.post-excerpt:hover,
-.card:hover {
+.post-excerpt:hover {
   transform: translateY(-4px);
   border-color: #0b5cd540;
   box-shadow: var(--shadow-hover);
@@ -328,24 +306,6 @@ main h1 .icon {
   line-height: 1.5;
 }
 
-.highlight-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: 20px;
-  margin-top: 20px;
-}
-
-.highlight-grid > .citation-container {
-  display: flex;
-  min-width: 0;
-}
-
-.highlight-grid .citation {
-  flex: 1;
-  height: 100%;
-  margin: 0;
-}
-
 @media (max-width: 900px) {
   .lab-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -367,10 +327,6 @@ main h1 .icon {
   main > section {
     padding-top: 44px;
     padding-bottom: 44px;
-  }
-
-  .highlight-grid {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .lab-stats b {
@@ -1104,14 +1060,6 @@ section:has(> .paper-page) {
   color: var(--gray);
 }
 
-.lab-projects-note {
-  margin: 22px 0 0;
-  color: var(--gray);
-  font-size: 0.82rem;
-  line-height: 1.7;
-  text-align: left;
-}
-
 @media (max-width: 640px) {
   .lab-partners {
     grid-template-columns: minmax(0, 1fr);
@@ -1338,6 +1286,8 @@ footer > div {
 }
 
 .pub-jump a {
+  min-height: 0;
+  text-transform: none;
   display: inline-flex;
   align-items: baseline;
   gap: 5px;
@@ -1543,11 +1493,6 @@ footer > div {
   }
 }
 
-.pub-jump a {
-  min-height: 0;
-  text-transform: none;
-}
-
 /* ---------- team page ---------- */
 
 .faculty-card {
@@ -1646,6 +1591,8 @@ footer > div {
 }
 
 .member-grid .portrait-name {
+  color: var(--text);
+  transition: color var(--transition);
   font-size: 0.9rem;
   letter-spacing: 0.02em;
 }
@@ -1697,11 +1644,6 @@ footer > div {
   .member-grid .portrait-name {
     font-size: 0.82rem;
   }
-}
-
-.member-grid .portrait-name {
-  color: var(--text);
-  transition: color var(--transition);
 }
 
 .member-grid a.portrait:hover .portrait-name {

@@ -1,12 +1,13 @@
+{% assign project = include.item %}
 <article class="project-entry">
   <a
     class="project-image"
-    data-lightbox href="{{ include.image | relative_url | escape }}"
-    aria-label="点击放大 {{ include.title | escape }} 项目图片"
+    data-lightbox href="{{ project.image | relative_url | escape }}"
+    aria-label="点击放大 {{ project.title | escape }} 项目图片"
   >
     <img
-      src="{{ include.image | relative_url }}"
-      alt="{{ include.title | escape }} 项目预览图"
+      src="{{ project.image | relative_url }}"
+      alt="{{ project.title | escape }} 项目预览图"
       loading="lazy"
       decoding="async"
       {% include fallback.html %}
@@ -15,38 +16,38 @@
 
   <div class="project-content">
     <div class="project-heading">
-      <a class="project-title" href="{{ include.link | escape }}">{{ include.title | escape }}</a>
-      {% if include.subtitle %}
-        <span class="project-subtitle">{{ include.subtitle | escape }}</span>
+      <a class="project-title" href="{{ project.link | escape }}">{{ project.title | escape }}</a>
+      {% if project.subtitle %}
+        <span class="project-subtitle">{{ project.subtitle | escape }}</span>
       {% endif %}
     </div>
 
-    {% if include.description %}
+    {% if project.description %}
       <div class="project-description">
-        {{ include.description | markdownify | remove: "<p>" | remove: "</p>" }}
+        {{ project.description | markdownify | remove: "<p>" | remove: "</p>" }}
       </div>
     {% endif %}
 
-    {% if include.honor or include.badges.size > 0 or include.repo or include.resources.size > 0 %}
-      <div class="project-badges" role="group" aria-label="{{ include.title | escape }} 项目标记">
-        {% if include.honor %}
-          <span class="project-badge project-badge--honor">{{ include.honor | escape }}</span>
+    {% if project.honor or project.badges.size > 0 or project.repo or project.resources.size > 0 %}
+      <div class="project-badges" role="group" aria-label="{{ project.title | escape }} 项目标记">
+        {% if project.honor %}
+          <span class="project-badge project-badge--honor">{{ project.honor | escape }}</span>
         {% endif %}
 
-        {% for badge in include.badges %}
+        {% for badge in project.badges %}
           <span class="project-badge">{{ badge | escape }}</span>
         {% endfor %}
 
-        {% if include.repo %}
+        {% if project.repo %}
           <a
             class="project-shield"
-            href="https://github.com/{{ include.repo | escape }}"
-            aria-label="{{ include.title | escape }} GitHub Stars"
+            href="https://github.com/{{ project.repo | escape }}"
+            aria-label="{{ project.title | escape }} GitHub Stars"
           >
             <img
-              src="https://img.shields.io/github/stars/{{ include.repo | escape }}?style=social&label=Code+Stars"
-              alt="{{ include.title | escape }} GitHub Stars"
-              width="{{ include.item.stars_width | default: 128 }}"
+              src="https://img.shields.io/github/stars/{{ project.repo | escape }}?style=social&label=Code+Stars"
+              alt="{{ project.title | escape }} GitHub Stars"
+              width="{{ project.stars_width | default: 128 }}"
               height="20"
               loading="lazy"
               decoding="async"
@@ -55,15 +56,15 @@
           </a>
         {% endif %}
 
-        {% for resource in include.resources %}
+        {% for resource in project.resources %}
           <a
             class="project-shield"
             href="{{ resource.link | escape }}"
-            aria-label="访问 {{ include.title | escape }} 的 {{ resource.text | escape }}"
+            aria-label="访问 {{ project.title | escape }} 的 {{ resource.text | escape }}"
           >
             <img
               src="{{ resource.image | escape }}"
-              alt="{{ include.title | escape }} {{ resource.text | escape }}"
+              alt="{{ project.title | escape }} {{ resource.text | escape }}"
               width="{{ resource.width }}"
               height="20"
               loading="lazy"

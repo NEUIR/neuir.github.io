@@ -64,15 +64,13 @@
       | sort: "nav.order"
     %}
     {% for page in pages %}
-      {% if page.nav %}
-        <a
-          href="{{ page.dir | relative_url }}"
-          {% if page.nav.tooltip %}data-tooltip="{{ page.nav.tooltip | escape }}"{% endif %}
-          {% if current_url == page.url %}aria-current="page"{% elsif parent_url == page.url %}aria-current="location"{% endif %}
-        >
-          {{ page.title }}
-        </a>
-      {% endif %}
+      <a
+        href="{{ page.dir | relative_url }}"
+        {% if page.nav.tooltip %}data-tooltip="{{ page.nav.tooltip | escape }}"{% endif %}
+        {% if current_url == page.url %}aria-current="page"{% elsif parent_url == page.url %}aria-current="location"{% endif %}
+      >
+        {{ page.title }}
+      </a>
     {% endfor %}
   </nav>
   <noscript><style>

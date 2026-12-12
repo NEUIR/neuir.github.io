@@ -5,12 +5,6 @@
 
 <footer class="background" style="--image: url('{{ image }}'); --image-small: url('{{ small_image }}')" {% if dark==true or dark==false %} data-dark="{{ dark }}"
   {% endif %} data-size="wide">
-  <!--
-    <div>
-      Extra details like contact info or address
-    </div>
-  -->
-
   <div class="footer-text">
     <span>&copy; {{ site.time | date: "%Y" }} {{ site.title }}</span>
     <span class="footer-divider" aria-hidden="true">|</span>

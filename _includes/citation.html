@@ -1,13 +1,4 @@
-{% if include.lookup %}
-{% assign citation = site.data.citations
-| where_exp: "citation",
-"citation.id == include.lookup or citation.title contains include.lookup"
-| first
-%}
-{% else %}
-{% assign citation = include.item | default: include %}
-{% endif %}
-
+{% assign citation = include.item %}
 {% assign citation_title = citation.title | default: "[no title info]" | escape %}
 <div class="citation-container">
   <div class="citation" data-search-category="{{ citation.search_category | escape }}"{% if page.url == "/research/" %}
