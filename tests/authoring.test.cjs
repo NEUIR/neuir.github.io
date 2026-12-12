@@ -16,7 +16,8 @@ async function repository(t) {
   for (const folder of ['scripts', '_plugins', '_data', 'images']) {
     await mkdir(path.join(root, folder));
   }
-  for (const file of ['scripts/add_paper.rb', 'scripts/authoring.rb', '_plugins/paper_slugs.rb', '_data/ccf.yaml', image]) {
+  for (const file of ['scripts/add_paper.rb', 'scripts/add_member.rb', 'scripts/authoring.rb',
+    '_plugins/paper_slugs.rb', '_data/ccf.yaml', image]) {
     await cp(path.join(source, file), path.join(root, file));
   }
   await writeFile(path.join(root, '_data/citations.yaml'), "- title: Existing paper\n  slug: existing-paper\n");
@@ -105,4 +106,36 @@ test('paper authoring rejects ambiguous image sources without changing the catal
   const root = await repository(t);
   await assert.rejects(addPaper(root, 'Conflicting images', '--image', image, '--no-check'), /只选择一项/);
   assert.equal((await data(root, '_data/citations.yaml')).length, 1);
+});
+
+test('CLI validation catches invalid years, contact data and unreachable port numbers', async t => {
+  const root = await repository(t);
+  const member = (...options) => run('ruby', ['scripts/add_member.rb', '--name', 'New Member',
+    '--name-cn', '新成员', '--role', 'ms', '--year', '2026', '--image', image, '--dry-run', ...options], { cwd: root });
+  await assert.rejects(member('--year', '0'), /四位数/);
+  await assert.rejects(member('--email', 'bad-address'), /联系邮箱/);
+  await assert.rejects(member('--homepage', 'https://example.org:65536'), /有效的 HTTP/);
+  const { stdout } = await member('--email', 'new@example.org');
+  assert.match(stdout, /joined_year: 2026/);
+  await assert.rejects(addPaper(root, 'Invalid year', '--year', '22', '--no-check'), /YYYY-MM-DD/);
+});
+
+test('the local form reads chunked JSON and rejects invalid arguments before launching a writer', async () => {
+  const { stdout } = await run('bundle', ['exec', 'ruby', '-rstringio', '-r./scripts/form', '-e', `
+    req = WEBrick::HTTPRequest.new(WEBrick::Config::HTTP)
+    json = JSON.generate(kind: 'member', name: '新成员')
+    headers = ["POST /api/add HTTP/1.1", "Host: localhost", "Transfer-Encoding: chunked", ""]
+    chunks = [json.bytesize.to_s(16), json, "0", "", ""]
+    req.parse(StringIO.new((headers + chunks).join("\\r\\n").b))
+    body = request_body(req)
+    command = add_command(body, nil)
+    begin
+      add_command(body.merge("name" => "bad\\0name"), nil)
+    rescue SiteAuthoring::Error => e
+      puts JSON.generate([command.last, e.message])
+    end
+  `], { cwd: source });
+  const [name, error] = JSON.parse(stdout);
+  assert.equal(name, '新成员');
+  assert.match(error, /无效字符/);
 });

@@ -44,7 +44,7 @@ parser = OptionParser.new do |o|
   o.on('--title TITLE', '论文标题（必填）') { |v| options[:title] = v }
   o.on('--authors LIST', '作者，英文逗号或顿号分隔（必填）') { |v| options[:authors] = v }
   o.on('--venue VENUE', '会议/期刊，可写简写：ACL / EMNLP / KDD / SIGIR / TOIS ...') { |v| options[:venue] = v }
-  o.on('--year YEAR', Integer, '发表年份，生成 date 用（默认 1 月 1 日）') { |v| options[:year] = v }
+  o.on('--year YEAR', '发表年份，生成 date 用（默认 1 月 1 日）') { |v| options[:year] = v }
   o.on('--date DATE', '精确日期 YYYY-MM-DD，覆盖 --year') { |v| options[:date] = v }
   o.on('--link URL', '论文链接（DOI / ACL Anthology / arXiv）') { |v| options[:link] = v }
   o.on('--image PATH', '配图文件（png/jpg/webp），会自动转 webp 并生成缩略图') { |v| options[:image] = v }
@@ -78,8 +78,8 @@ begin
   authors = options.fetch(:authors).split(/[,，、]/).map(&:strip).reject(&:empty?)
   abort '请至少填写一位作者。' if authors.empty?
   venue = canonical_venue(options.fetch(:venue).strip)
-  date_text = options[:date] || format('%04d-01-01', options[:year])
-  unless date_text.match?(/\A\d{4}-\d{2}-\d{2}\z/)
+  date_text = options[:date] || "#{options[:year]}-01-01"
+  unless date_text.match?(/\A[1-9]\d{3}-\d{2}-\d{2}\z/)
     abort '请使用 YYYY-MM-DD 的日期。'
   end
   date = Date.iso8601(date_text)

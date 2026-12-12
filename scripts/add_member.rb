@@ -25,7 +25,7 @@ parser = OptionParser.new do |o|
   o.on('--name NAME', '英文姓名，决定文件名与排序（必填）') { |v| options[:name] = v }
   o.on('--name-cn NAME', '中文姓名（必填）') { |v| options[:name_cn] = v }
   o.on('--role ROLE', 'co / joint / phd / ms（必填）') { |v| options[:role] = v }
-  o.on('--year YEAR', Integer, '入学年份（必填）') { |v| options[:year] = v }
+  o.on('--year YEAR', '入学年份（必填）') { |v| options[:year] = v }
   o.on('--email MAIL', '成员联系邮箱') { |v| options[:email] = v }
   o.on('--image PATH', '头像文件，会裁成 479×479 方图') { |v| options[:image] = v }
   o.on('--status STATUS', 'incoming 表示研0/未入学') { |v| options[:status] = v }
@@ -45,6 +45,9 @@ missing = %i[name name_cn role year].reject { |key| options[key].to_s.strip != '
 abort "缺少必填项：#{missing.join(', ')}\n\n#{parser}" unless missing.empty?
 role = options.fetch(:role).downcase
 abort "身份必须是 #{ROLES.join(' / ')}。" unless ROLES.include?(role)
+abort '请使用四位数的入学或进组年份。' unless options[:year].match?(/\A[1-9]\d{3}\z/)
+email = options[:email].to_s.strip
+abort '请填写有效的联系邮箱。' unless email.empty? || URI::MailTo::EMAIL_REGEXP.match?(email)
 abort '请用 --image 指定头像。' if options[:image].to_s.strip.empty?
 
 name = options.fetch(:name).strip
@@ -67,10 +70,10 @@ begin
       'name_cn' => name_cn,
       'image' => image,
       'role' => role,
-      'joined_year' => options[:year],
+      'joined_year' => options[:year].to_i,
     }
     profile['status'] = options[:status].strip if options[:status]
-    profile['affiliation'] = options[:email].strip if options[:email]
+    profile['affiliation'] = email unless email.empty?
     profile['link'] = SiteAuthoring.web_url(options[:link], '个人主页') if options[:link]
 
     content = YAML.dump(profile) + "---\n"

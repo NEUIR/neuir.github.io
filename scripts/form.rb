@@ -11,10 +11,36 @@ require_relative 'authoring'
 
 HTML = File.join(__dir__, 'form.html')
 MAX_REQUEST_BYTES = 28 * 1024 * 1024
+MAX_IMAGE_BYTES = 20 * 1024 * 1024
+
+def request_body(req)
+  too_large = '文件过大，请压缩图片后再上传。'
+  raise SiteAuthoring::Error, too_large if req['content-length'].to_i > MAX_REQUEST_BYTES
+
+  # Chunked uploads have no Content-Length. Bound the buffer while reading.
+  payload = ''.b
+  req.body do |chunk|
+    raise SiteAuthoring::Error, too_large if payload.bytesize + chunk.bytesize > MAX_REQUEST_BYTES
+
+    payload << chunk
+  end
+  body = JSON.parse(payload)
+  raise SiteAuthoring::Error, '录入请求格式有误。' unless body.is_a?(Hash)
+
+  body
+end
 
 def add_options(args, fields, body)
   fields.each do |key, flag|
-    value = body[key].to_s.strip
+    value = body[key]
+    next if value.nil?
+    unless value.is_a?(String) || (key == 'year' && value.is_a?(Integer))
+      raise SiteAuthoring::Error, "#{key} 字段格式有误。"
+    end
+    value = value.to_s
+    raise SiteAuthoring::Error, "#{key} 字段含有无效字符。" if value.include?("\0")
+
+    value = value.strip
     args.concat(["--#{flag}", value]) unless value.empty?
   end
 end
@@ -26,7 +52,10 @@ def save_upload(upload, folder)
   end
 
   path = File.join(folder, 'upload')
-  File.binwrite(path, Base64.strict_decode64(upload.fetch('dataUrl').split(',', 2).last))
+  bytes = Base64.strict_decode64(upload.fetch('dataUrl').split(',', 2).last)
+  raise SiteAuthoring::Error, '图片超过 20 MB，请压缩后再上传。' if bytes.bytesize > MAX_IMAGE_BYTES
+
+  File.binwrite(path, bytes)
   path
 rescue ArgumentError
   raise SiteAuthoring::Error, '图片读取失败，请重新选择。'
@@ -53,6 +82,8 @@ def add_command(body, image)
   args.concat(['--image', image]) if image
   args
 end
+
+return unless $PROGRAM_NAME == __FILE__
 
 server = nil
 port = Integer(ENV.fetch('PORT', '4567'))
@@ -100,18 +131,19 @@ server.mount_proc('/api/add') do |req, res|
   end
 
   begin
-    if req.content_length.to_i > MAX_REQUEST_BYTES || req.body.to_s.bytesize > MAX_REQUEST_BYTES
-      raise SiteAuthoring::Error, '文件过大，请压缩图片后再上传。'
-    end
-    body = JSON.parse(req.body.to_s)
-    raise SiteAuthoring::Error, '录入请求格式有误。' unless body.is_a?(Hash)
+    body = request_body(req)
 
     Dir.mktmpdir('neuir-upload-') do |folder|
       args = add_command(body, save_upload(body['image'], folder))
       log, status = Open3.capture2e(*args, chdir: SiteAuthoring::ROOT)
+      res.status = 422 unless status.success?
       res.body = JSON.generate(ok: status.success?, log: log)
     end
+  rescue Errno::E2BIG
+    res.status = 422
+    res.body = JSON.generate(ok: false, message: '录入文字过长，请精简后重试。')
   rescue JSON::ParserError, SiteAuthoring::Error => e
+    res.keep_alive = false
     res.status = 422
     res.body = JSON.generate(ok: false, message: e.message)
   end

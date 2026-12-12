@@ -111,7 +111,7 @@ module SiteAuthoring
   def web_url(value, label)
     value = value.to_s.strip
     uri = URI.parse(value)
-    return value if %w[http https].include?(uri.scheme) && uri.host && !uri.userinfo
+    return value if %w[http https].include?(uri.scheme) && uri.host && !uri.userinfo && uri.port.between?(1, 65_535)
 
     raise Error, "#{label}须为有效的 HTTP(S) 网址。"
   rescue URI::InvalidURIError
