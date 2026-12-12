@@ -5,6 +5,11 @@ on:
     branches:
       - main
 
+# Never let a slower build of an older commit overwrite the latest deployment.
+concurrency:
+  group: deploy-gh-pages
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -15,6 +20,9 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@v7
+        with:
+          # jekyll-last-modified-at needs per-file history for articles and the sitemap.
+          fetch-depth: 0
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
