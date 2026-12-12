@@ -121,11 +121,13 @@
         <input required type="text" id="p-venue" list="venues" placeholder="ACL / EMNLP / KDD / TOIS ...">
         <datalist id="venues">
           <option>ACL</option><option>ACL Findings</option><option>EMNLP</option><option>EMNLP Findings</option>
-          <option>NAACL</option><option>COLING</option><option>LREC-COLING</option><option>NeurIPS</option>
+          <option>NAACL</option><option>NAACL Findings</option><option>COLING</option><option>LREC-COLING</option><option>NeurIPS</option>
           <option>ICML</option><option>ICLR</option><option>AAAI</option><option>IJCAI</option>
           <option>ACM MM</option><option>KDD</option><option>KDD D&amp;B</option><option>SIGIR</option>
           <option>WWW</option><option>CIKM</option><option>ICDE</option><option>DASFAA</option>
           <option>ICASSP</option><option>ECML-PKDD</option><option>TOIS</option><option>TKDE</option><option>JCST</option>
+          <option>FCS</option><option>TBD</option><option>ACL-IJCNLP</option><option>NLPCC</option>
+          <option>IJCNN</option><option>ADMA</option><option>arXiv</option>
         </datalist>
       </div>
       <div>
@@ -135,7 +137,7 @@
       <div>
         <label for="p-publication">发表状态</label>
         <select id="p-publication">
-          <option value="">根据日期判断</option>
+          <option value="">根据日期判断，arXiv 默认为预印本</option>
           <option value="published">已发表</option>
           <option value="accepted">已录用</option>
           <option value="preprint">预印本</option>

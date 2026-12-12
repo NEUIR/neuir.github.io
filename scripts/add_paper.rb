@@ -25,37 +25,17 @@ CITATIONS = '_data/citations.yaml'
 NOTES = '_data/paper-notes.yaml'
 NOTE_FIELDS = %w[background approach results highlights].freeze
 
-ALIASES = {
-  'acl' => 'Proceedings of ACL',
-  'acl findings' => 'Proceedings of ACL (Findings)',
-  'acl(findings)' => 'Proceedings of ACL (Findings)',
-  'emnlp' => 'Proceedings of EMNLP',
-  'emnlp findings' => 'Proceedings of EMNLP (Findings)',
-  'kdd' => 'Proceedings of KDD',
-  'kdd d&b' => 'Proceedings of KDD (Datasets and Benchmarks Track)',
-  'sigir' => 'Proceedings of SIGIR',
-  'www' => 'Proceedings of WWW',
-  'neurips' => 'Proceedings of NeurIPS',
-  'nips' => 'Proceedings of NeurIPS',
-  'icml' => 'Proceedings of ICML',
-  'iclr' => 'Proceedings of ICLR',
-  'aaai' => 'Proceedings of AAAI',
-  'ijcai' => 'Proceedings of IJCAI',
-  'mm' => 'Proceedings of ACM MM',
-  'acm mm' => 'Proceedings of ACM MM',
-  'icde' => 'Proceedings of ICDE',
-  'cikm' => 'Proceedings of CIKM',
-  'naacl' => 'Proceedings of NAACL',
-  'naacl findings' => 'Proceedings of NAACL (Findings)',
-  'coling' => 'Proceedings of COLING',
-  'lrec-coling' => 'Proceedings of LREC-COLING',
-  'icassp' => 'Proceedings of ICASSP',
-  'dasfaa' => 'Proceedings of DASFAA',
-  'ecml-pkdd' => 'Proceedings of ECML-PKDD',
-  'tois' => 'Journal of ACM Transactions on Information Systems (TOIS)',
-  'tkde' => 'Journal of IEEE Transactions on Knowledge and Data Engineering (TKDE)',
-  'jcst' => 'Journal of Computer Science and Technology (JCST)'
-}.freeze
+# Reuse the exact labels used for the CCF badges, filters and publication totals.
+def canonical_venue(value)
+  key = value.downcase.gsub(/\s+/, ' ').sub(/(?:\s*\(findings\)| findings)\z/, ' (findings)')
+  key = { 'nips' => 'neurips', 'mm' => 'acm mm', 'kdd d&b' => 'kdd (datasets and benchmarks track)' }.fetch(key, key)
+  publishers = YAML.safe_load(SiteAuthoring.read('_data/ccf.yaml')).values.flatten
+  publishers.find do |publisher|
+    name = publisher.downcase
+    abbreviation = name[/\Ajournal of .+ \(([a-z]+)\)\z/, 1]
+    [name, name.delete_prefix('proceedings of '), name.delete_prefix('journal of '), abbreviation].include?(key)
+  end || value
+end
 
 options = { check: true, dry_run: false }
 
@@ -96,8 +76,7 @@ begin
   title = options.fetch(:title).strip
   authors = options.fetch(:authors).split(/[,，、]/).map(&:strip).reject(&:empty?)
   abort '请至少填写一位作者。' if authors.empty?
-  venue_raw = options.fetch(:venue).strip
-  venue = ALIASES.fetch(venue_raw.downcase, venue_raw)
+  venue = canonical_venue(options.fetch(:venue).strip)
   date_text = options[:date] || format('%04d-01-01', options[:year])
   unless date_text.match?(/\A\d{4}-\d{2}-\d{2}\z/)
     abort '请使用 YYYY-MM-DD 的日期。'
@@ -144,7 +123,9 @@ begin
       'title' => title,
       'slug' => slug,
     }
-    status = options[:status] || ('accepted' if date > Date.today)
+    status = options[:status]
+    status ||= 'preprint' if venue.casecmp?('arXiv')
+    status ||= 'accepted' if date > Date.today
     entry['status'] = status if status
     { desc: 'description', abstract: 'abstract', mark: 'mark' }.each do |option, key|
       value = options[option].to_s.strip

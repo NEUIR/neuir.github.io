@@ -16,7 +16,7 @@ async function repository(t) {
   for (const folder of ['scripts', '_plugins', '_data', 'images']) {
     await mkdir(path.join(root, folder));
   }
-  for (const file of ['scripts/add_paper.rb', 'scripts/authoring.rb', '_plugins/paper_slugs.rb', image]) {
+  for (const file of ['scripts/add_paper.rb', 'scripts/authoring.rb', '_plugins/paper_slugs.rb', '_data/ccf.yaml', image]) {
     await cp(path.join(source, file), path.join(root, file));
   }
   await writeFile(path.join(root, '_data/citations.yaml'), "- title: Existing paper\n  slug: existing-paper\n");
@@ -63,4 +63,27 @@ test('a failed production check restores the citation and reading notes', async 
   await assert.rejects(addPaper(root, 'Rollback check', '--results', 'Should not remain'), /已撤销本次写入/);
   const after = await Promise.all(files.map(file => readFile(path.join(root, file), 'utf8')));
   assert.deepEqual(after, original);
+});
+
+test('venue abbreviations resolve to the exact CCF labels and custom venues remain intact', async t => {
+  const root = await repository(t);
+  const expected = {
+    fcs: 'Journal of Frontiers of Computer Science (FCS)',
+    'NAACL (Findings)': 'Proceedings of NAACL (Findings)',
+    'ACL(Findings)': 'Proceedings of ACL (Findings)',
+    'emnlp findings': 'Proceedings of EMNLP (Findings)',
+    'KDD D&B': 'Proceedings of KDD (Datasets and Benchmarks Track)',
+    'Workshop on IR': 'Workshop on IR',
+  };
+  await Promise.all(Object.keys(expected).map(venue => addPaper(root, venue, '--venue', venue, '--no-check')));
+  const papers = await data(root, '_data/citations.yaml');
+  assert.deepEqual(Object.fromEntries(papers.slice(1).map(paper => [paper.title, paper.publisher])), expected);
+});
+
+test('arXiv defaults to a preprint without overriding an explicit publication status', async t => {
+  const root = await repository(t);
+  await addPaper(root, 'Preprint', '--venue', 'arXiv', '--no-check');
+  await addPaper(root, 'Report', '--venue', 'arXiv', '--status', 'report', '--no-check');
+  const papers = await data(root, '_data/citations.yaml');
+  assert.deepEqual(papers.slice(1).map(paper => paper.status), ['preprint', 'report']);
 });
