@@ -106,7 +106,7 @@ module SiteAuthoring
 
     metadata = JSON.parse(read(IMAGE_METADATA))
     metadata.merge!(JSON.parse(output))
-    stage_write(stage, IMAGE_METADATA, JSON.pretty_generate(metadata) + "\n")
+    stage_write(stage, IMAGE_METADATA, JSON.pretty_generate(metadata.sort.to_h) + "\n")
   end
 
   def web_url(value, label)

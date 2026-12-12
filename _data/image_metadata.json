@@ -115,6 +115,10 @@
     "width": 480,
     "height": 480
   },
+  "images/headshots/xinyao-zhang.webp": {
+    "width": 479,
+    "height": 479
+  },
   "images/headshots/xinze_li.webp": {
     "width": 970,
     "height": 956
@@ -143,6 +147,10 @@
     "width": 1200,
     "height": 1200
   },
+  "images/headshots/yuxuan-ren.webp": {
+    "width": 479,
+    "height": 479
+  },
   "images/headshots/zhenghao_liu.webp": {
     "width": 1280,
     "height": 1280
@@ -162,6 +170,10 @@
   "images/headshots/zhuoyang_wu.webp": {
     "width": 912,
     "height": 912
+  },
+  "images/headshots/zichong-li.webp": {
+    "width": 479,
+    "height": 479
   },
   "images/headshots/zijun_wang.webp": {
     "width": 930,
@@ -211,6 +223,10 @@
     "width": 1080,
     "height": 271
   },
+  "images/posts/2026-07-08-modelbest-neu-lab/header-still.webp": {
+    "width": 750,
+    "height": 94
+  },
   "images/posts/2026-07-08-modelbest-neu-lab/header.gif": {
     "width": 750,
     "height": 94
@@ -222,6 +238,10 @@
   "images/posts/2026-07-08-modelbest-neu-lab/unveiling.webp": {
     "width": 1080,
     "height": 810
+  },
+  "images/posts/2026-12-06-seek/pipeline.webp": {
+    "width": 1400,
+    "height": 776
   },
   "images/projects/acebench.webp": {
     "width": 1672,
@@ -571,6 +591,10 @@
     "width": 1200,
     "height": 750
   },
+  "images/projects/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc.webp": {
+    "width": 1592,
+    "height": 882
+  },
   "images/projects/selfguide.webp": {
     "width": 1200,
     "height": 750
@@ -594,6 +618,10 @@
   "images/projects/taste.webp": {
     "width": 1200,
     "height": 750
+  },
+  "images/projects/teaching-llms-to-learn-tool-trialing-and-execution-through-envir.webp": {
+    "width": 825,
+    "height": 834
   },
   "images/projects/thinknote.webp": {
     "width": 1200,
@@ -739,6 +767,10 @@
     "width": 360,
     "height": 360
   },
+  "images/thumbnails/headshots/xinyao-zhang-360.webp": {
+    "width": 360,
+    "height": 360
+  },
   "images/thumbnails/headshots/xinze_li-360.webp": {
     "width": 360,
     "height": 355
@@ -759,6 +791,10 @@
     "width": 360,
     "height": 360
   },
+  "images/thumbnails/headshots/yuxuan-ren-360.webp": {
+    "width": 360,
+    "height": 360
+  },
   "images/thumbnails/headshots/zhenghao_liu-360.webp": {
     "width": 360,
     "height": 360
@@ -772,6 +808,10 @@
     "height": 360
   },
   "images/thumbnails/headshots/zhuoyang_wu-360.webp": {
+    "width": 360,
+    "height": 360
+  },
+  "images/thumbnails/headshots/zichong-li-360.webp": {
     "width": 360,
     "height": 360
   },
@@ -1943,6 +1983,22 @@
     "width": 960,
     "height": 600
   },
+  "images/thumbnails/projects/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc-320.webp": {
+    "width": 320,
+    "height": 177
+  },
+  "images/thumbnails/projects/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc-480.webp": {
+    "width": 480,
+    "height": 266
+  },
+  "images/thumbnails/projects/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc-640.webp": {
+    "width": 640,
+    "height": 355
+  },
+  "images/thumbnails/projects/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc-960.webp": {
+    "width": 960,
+    "height": 532
+  },
   "images/thumbnails/projects/selfguide-320.webp": {
     "width": 320,
     "height": 200
@@ -2018,6 +2074,18 @@
   "images/thumbnails/projects/taste-640.webp": {
     "width": 640,
     "height": 400
+  },
+  "images/thumbnails/projects/teaching-llms-to-learn-tool-trialing-and-execution-through-envir-320.webp": {
+    "width": 320,
+    "height": 323
+  },
+  "images/thumbnails/projects/teaching-llms-to-learn-tool-trialing-and-execution-through-envir-480.webp": {
+    "width": 480,
+    "height": 485
+  },
+  "images/thumbnails/projects/teaching-llms-to-learn-tool-trialing-and-execution-through-envir-640.webp": {
+    "width": 640,
+    "height": 647
   },
   "images/thumbnails/projects/thinknote-320.webp": {
     "width": 320,
@@ -2198,74 +2266,6 @@
   "images/thumbnails/projects/writing-as-reasoning-960.webp": {
     "width": 960,
     "height": 600
-  },
-  "images/projects/teaching-llms-to-learn-tool-trialing-and-execution-through-envir.webp": {
-    "width": 825,
-    "height": 834
-  },
-  "images/thumbnails/projects/teaching-llms-to-learn-tool-trialing-and-execution-through-envir-320.webp": {
-    "width": 320,
-    "height": 323
-  },
-  "images/thumbnails/projects/teaching-llms-to-learn-tool-trialing-and-execution-through-envir-480.webp": {
-    "width": 480,
-    "height": 485
-  },
-  "images/thumbnails/projects/teaching-llms-to-learn-tool-trialing-and-execution-through-envir-640.webp": {
-    "width": 640,
-    "height": 647
-  },
-  "images/headshots/zichong-li.webp": {
-    "width": 479,
-    "height": 479
-  },
-  "images/thumbnails/headshots/zichong-li-360.webp": {
-    "width": 360,
-    "height": 360
-  },
-  "images/headshots/xinyao-zhang.webp": {
-    "width": 479,
-    "height": 479
-  },
-  "images/thumbnails/headshots/xinyao-zhang-360.webp": {
-    "width": 360,
-    "height": 360
-  },
-  "images/headshots/yuxuan-ren.webp": {
-    "width": 479,
-    "height": 479
-  },
-  "images/thumbnails/headshots/yuxuan-ren-360.webp": {
-    "width": 360,
-    "height": 360
-  },
-  "images/projects/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc.webp": {
-    "width": 1592,
-    "height": 882
-  },
-  "images/thumbnails/projects/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc-320.webp": {
-    "width": 320,
-    "height": 177
-  },
-  "images/thumbnails/projects/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc-480.webp": {
-    "width": 480,
-    "height": 266
-  },
-  "images/thumbnails/projects/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc-640.webp": {
-    "width": 640,
-    "height": 355
-  },
-  "images/thumbnails/projects/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc-960.webp": {
-    "width": 960,
-    "height": 532
-  },
-  "images/posts/2026-07-08-modelbest-neu-lab/header-still.webp": {
-    "width": 750,
-    "height": 94
-  },
-  "images/posts/2026-12-06-seek/pipeline.webp": {
-    "width": 1400,
-    "height": 776
   },
   "images/videos/staffdeck.webp": {
     "width": 960,

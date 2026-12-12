@@ -2,6 +2,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const sharp = require('sharp');
+const thumbnails = require('./thumbnails.cjs');
 const subsetFont = require('subset-font');
 const {createFont,woff2} = require('fonteditor-core');
 const {createHash} = require('node:crypto');
@@ -107,7 +108,7 @@ const copy = async (source, target) => {
 
   const imageRoot = path.join(root,'images');
   const metadataPath = path.join(root, '_data/image_metadata.json');
-  // Refresh registered previews without recreating sizes retired from the site.
+  const metadata = {};
   const registered = require('node:fs').existsSync(metadataPath)
     ? JSON.parse(await fs.readFile(metadataPath, 'utf8')) : {};
   // Keep the original banner's first frame for readers who prefer less motion.
@@ -116,18 +117,7 @@ const copy = async (source, target) => {
   for (const folder of ['headshots','projects']) {
     for (const file of await fs.readdir(path.join(imageRoot,folder))) {
       if (!/\.(webp|jpg|png|jpeg)$/i.test(file)) continue;
-      const source = path.join(imageRoot,folder,file);
-      const meta = await sharp(source).metadata();
-      if (meta.pages && meta.pages > 1) continue;
-      const sizes = folder==='headshots' ? [360] : [320,480,640,960];
-      for (const width of sizes) {
-        if (meta.width <= width) continue;
-        const preview = `images/thumbnails/${folder}/${path.parse(file).name}-${width}.webp`;
-        if (registered[`images/${folder}/${file}`] && !registered[preview]) continue;
-        const target = path.join(root, preview);
-        await fs.mkdir(path.dirname(target),{recursive:true});
-        await sharp(source).resize({width,withoutEnlargement:true}).webp({quality:85,effort:6}).toFile(target);
-      }
+      Object.assign(metadata, await thumbnails(root, `images/${folder}/${file}`, { registered }));
     }
   }
   await sharp(path.join(imageRoot,'logo.webp')).resize(32,32).png().toFile(path.join(imageRoot,'favicon-32.png'));
@@ -138,18 +128,20 @@ const copy = async (source, target) => {
     await fs.mkdir(path.dirname(target),{recursive:true});
     await sharp(path.join(imageRoot,'school.webp')).resize({width,withoutEnlargement:true}).webp({quality:70,effort:6}).toFile(target);
   }
-  const metadata = {};
   const walk = async directory => {
-    for (const entry of (await fs.readdir(directory,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name))) {
+    for (const entry of await fs.readdir(directory,{withFileTypes:true})) {
       const file = path.join(directory,entry.name);
       if (entry.isDirectory()) await walk(file);
       else if (/\.(webp|png|jpe?g|gif|svg)$/i.test(entry.name)) {
+        const key = path.relative(root, file).split(path.sep).join('/');
+        if (metadata[key]) continue;
         const image = await sharp(file).metadata();
-        metadata[path.relative(root,file).split(path.sep).join('/')] = {width:image.width,height:image.height};
+        metadata[key] = {width:image.width,height:image.height};
       }
     }
   };
   await walk(imageRoot);
-  await fs.writeFile(metadataPath,JSON.stringify(metadata,null,2)+'\n');
+  const ordered = Object.fromEntries(Object.keys(metadata).sort().map(key => [key, metadata[key]]));
+  await fs.writeFile(metadataPath, JSON.stringify(ordered, null, 2) + '\n');
   console.log('Prepared local vendor libraries, fonts, icons, thumbnails, and favicons.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
