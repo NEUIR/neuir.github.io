@@ -6,7 +6,7 @@
 {
   const onLoad = () => {
     // make sure Tippy library available
-    if (typeof tippy === "undefined") return;
+    if (typeof tippy !== "function" || !window.Popper) return;
 
     // get elements with non-empty tooltips
     const elements = [...document.querySelectorAll("[data-tooltip]")].filter(
