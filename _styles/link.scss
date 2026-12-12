@@ -29,3 +29,8 @@ section p a:hover,
 section li a:hover {
   background-size: 100% 1px;
 }
+
+.recovery-links a {
+  white-space: nowrap;
+  text-decoration: underline;
+}
