@@ -45,7 +45,6 @@ module Jekyll
         conference = publisher.delete_suffix(" (Findings)")
         rank = ranks.index { |list| list.include?(conference) } ||
                ranks.index { |list| list.include?(publisher) } || ranks.size
-        citation["ccf_rank"] = rank
         citation["ccf_level"] = CCF_LEVELS[rank]
         status = citation.fetch("status", "published")
         label = STATUS_LABELS.fetch(status)
