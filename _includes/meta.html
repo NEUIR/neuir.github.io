@@ -1,99 +1,83 @@
-{% assign filename = page.path | split: "/" | last %}
-{% if page.name and page.name != filename %}
-  {% assign page_title = page.name %}
-{% elsif page.title %}
-  {% assign page_title = page.title %}
-{% else %}
-  {% assign page_title = site.title %}
-{% endif %}
+{%- assign page_title = page.title | default: site.title -%}
+{%- assign fulltitle = page_title -%}
+{%- if page_title != site.title -%}
+  {%- assign fulltitle = page_title | append: " | " | append: site.title -%}
+{%- endif -%}
 
-{% assign title_parts = "" | split: "," %}
-{% if page_title %}
-  {% assign title_parts = title_parts | push: page_title %}
-{% endif %}
-{% if site.title and site.title != page_title %}
-  {% assign title_parts = title_parts | push: site.title %}
-{% endif %}
-{% assign fulltitle = title_parts | join: " | " %}
+{%- assign description = page.description -%}
+{%- if page.collection == "posts" -%}
+  {%- assign excerpt = page.excerpt | strip_html | normalize_whitespace | truncate: 160 -%}
+  {%- assign description = description | default: excerpt -%}
+  {%- assign author = page.author | default: site.author -%}
+  {%- assign published = page.date | date_to_xmlschema -%}
+  {%- assign updated = page.last_modified_at | default: page.date | date_to_xmlschema -%}
+{%- endif -%}
+{%- unless description and description != "" -%}
+  {%- assign description = site.subtitle | append: ". " | append: site.description -%}
+{%- endunless -%}
 
-{% assign subtitle = site.subtitle %}
-
-{% assign description = page.description | default: site.description %}
-{% if site.subtitle %}
-  {% capture description -%}
-    {{ site.subtitle }}. {{ description }}
-  {%- endcapture %}
-{% endif %}
-{% assign url = page.url | absolute_url %}
-
-{% assign icon = "images/favicon-32.png" | relative_url %}
-
-{% assign jpg = "images/share.jpg" | file_exists %}
-{% assign png = "images/share.png" | file_exists %}
-{% assign share_source = jpg | default: png | default: site.header %}
-{% assign share = share_source | absolute_url %}
-
-{% assign published = page.date | date_to_xmlschema %}
-{% assign updated = page.last_modified_at | date_to_xmlschema %}
-
-{% assign feed = "feed.xml" | absolute_url %}
+{%- assign url = page.url | absolute_url -%}
+{%- assign icon = "images/favicon-32.png" | relative_url -%}
+{%- assign jpg = "images/share.jpg" | file_exists -%}
+{%- assign png = "images/share.png" | file_exists -%}
+{%- assign share = page.image | default: page.citation.image | default: jpg | default: png | default: site.header | absolute_url -%}
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% if page.noindex %}<meta name="robots" content="noindex,follow">{% endif %}
 
-<title>{{ fulltitle }}</title>
-
+<title>{{ fulltitle | escape }}</title>
 <link rel="icon" href="{{ icon }}">
 <link rel="apple-touch-icon" href="{{ "/images/apple-touch-icon.png" | relative_url }}">
-<link rel="canonical" href="{{ url }}">
+<link rel="canonical" href="{{ url | escape }}">
+<link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | absolute_url }}" title="{{ site.title | escape }}">
 
 <meta name="title" content="{{ fulltitle | escape }}">
-<meta name="description" content="{{ description | escape }}">
-
+<meta name="description" content="{{ description | escape_once }}">
 <meta property="og:title" content="{{ fulltitle | escape }}">
 <meta property="og:site_name" content="{{ site.title | escape }}">
-<meta property="og:description" content="{{ description | escape }}">
+<meta property="og:description" content="{{ description | escape_once }}">
 <meta property="og:url" content="{{ url | escape }}">
 <meta property="og:image" content="{{ share | escape }}">
 <meta property="og:locale" content="zh_CN">
 
 <meta name="twitter:title" content="{{ fulltitle | escape }}">
-<meta name="twitter:description" content="{{ description | escape }}">
+<meta name="twitter:description" content="{{ description | escape_once }}">
 <meta name="twitter:url" content="{{ url | escape }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{{ share | escape }}">
 
-{% if page.author %}
-  <meta name="author" content="{{ page.author }}">
+{% if page.collection == "posts" %}
+  <meta name="author" content="{{ author | escape }}">
   <meta property="og:type" content="article">
-  <meta property="og:updated_time" content="{{ updated }}">
   <meta property="article:published_time" content="{{ published }}">
   <meta property="article:modified_time" content="{{ updated }}">
-  <meta name="revised" content="{{ updated }}">
 {% else %}
   <meta property="og:type" content="website">
 {% endif %}
 
-<script type="application/ld+json">
+{% capture structured_data -%}
   {
     "@context": "https://schema.org",
-    {% if page.author %}
+    {% if page.collection == "posts" %}
       "@type": "BlogPosting",
-      "author": { "@type": "Person", "name": {{ page.author | default: page_title | jsonify }} },
+      "author": { "@type": {{ page.author_type | default: "Organization" | jsonify }}, "name": {{ author | jsonify }} },
       "datePublished": "{{ published }}",
       "dateModified": "{{ updated }}",
-    {% else %}
+    {% elsif page.url == "/" %}
       "@type": "WebSite",
+    {% else %}
+      "@type": "WebPage",
     {% endif %}
     "name": {{ fulltitle | jsonify }},
     "description": {{ description | jsonify }},
-    "headline": {{ fulltitle | jsonify }},
+    "headline": {{ page_title | jsonify }},
+    "image": {{ share | jsonify }},
     "publisher": {
       "@type": "Organization",
-      "logo": { "@type": "ImageObject", "url": {{ icon | absolute_url | jsonify }} }
+      "name": {{ site.title | jsonify }},
+      "logo": { "@type": "ImageObject", "url": {{ "/images/logo.webp" | absolute_url | jsonify }} }
     },
     "url": {{ url | jsonify }}
   }
-</script>
-
-<link rel="alternate" type="application/rss+xml" href="{{ feed }}">
+{%- endcapture %}
+<script type="application/ld+json">{{ structured_data | replace: '<', '\u003c' }}</script>

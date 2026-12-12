@@ -1,5 +1,7 @@
 # site properties and page defaults
 title: NEU-ModelBest数据智能联合实验室
+author: NEU-ModelBest数据智能联合实验室
+timezone: Asia/Shanghai
 subtitle: NEU-ModelBest Data Intelligence Joint Lab
 description: 'NEU-ModelBest数据智能联合实验室依托东北大学计算机科学与工程学院计算机科学系建设，由东北大学与面壁智能共建，刘正皓副教授牵头，于戈教授、谷峪教授共同指导。实验室围绕语义相关性建模、多模态文档理解与内外源知识协同的检索增强生成开展研究，在 TREC-COVID 文档检索评测中排名第一，提出首个端到端文档 RAG 框架 VisRAG，联合研发 MiniCPM 检索增强组件，开源 UltraRAG、StaffDeck 等项目。'
 url: https://neuir.github.io

@@ -33,7 +33,7 @@ test('paper badges, searchable categories and published statistics share one cla
 test('list and detail templates preserve literal model tokens, quotes and abstract breaks', () => {
   const { JSDOM } = require('jsdom');
   const paper = {
-    title: 'Learning <CLS> & "quotes"', authors: ['Example <Researcher>'],
+    title: 'Learning <CLS> & "quotes" </script>', authors: ['Example <Researcher>'],
     date: '2025-01-01', publisher: 'Proceedings of ACL (Findings)',
     description: 'Using <CLS> & <SEP>.', abstract: 'Use <CLS>.\n\nRead <SEP>.',
     image: 'images/projects/example.webp', link: 'https://example.org/?paper=demo&lang=en'
@@ -53,6 +53,11 @@ test('list and detail templates preserve literal model tokens, quotes and abstra
   assert.equal(list.querySelector('.citation-image img').alt, paper.title);
   assert.equal(list.querySelector('.citation-image').getAttribute('href'), '/' + paper.image);
   assert.equal(detail.querySelector('.paper-title').textContent.trim(), paper.title);
+  assert.equal(detail.querySelector('.post-breadcrumb [aria-current]').textContent, paper.title);
+  assert.ok(detail.title.startsWith(paper.title));
+  const data = JSON.parse(detail.querySelector('script[type="application/ld+json"]').textContent);
+  assert.equal(data.headline, paper.title);
+  assert.ok(data.image.endsWith(paper.image));
   assert.equal(detail.querySelector('.paper-note-block p').textContent.trim(), paper.abstract);
   assert.equal(detail.querySelectorAll('.paper-note-block p br').length, 2);
   assert.equal(detail.querySelector('.paper-action-primary').href, paper.link);
