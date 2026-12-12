@@ -6,5 +6,3 @@ role: ms
 joined_year: 2024
 affiliation: 2471995@stu.neu.edu.cn
 ---
-
-This is Shaohua Duan's Personal Page.

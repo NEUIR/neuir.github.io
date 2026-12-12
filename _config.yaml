@@ -31,18 +31,13 @@ defaults:
       path: ""
     values:
       layout: default
-  # markdown files in /_members
-  - scope:
-      type: "members"
-    values:
-      layout: member
   # markdown files in /_posts
   - scope:
       type: "posts"
     values:
       layout: post
 collections:
-  # generate page for each member
+  # Member records populate the team page and publication search.
   members:
     output: false
   # generate page for each post

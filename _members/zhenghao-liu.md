@@ -6,5 +6,3 @@ role: pi
 link: https://edwardzh.github.io
 affiliation: liuzhenghao@mail.neu.edu.cn
 ---
-
-This is Zhenghao Liu's Personal Page.

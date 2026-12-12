@@ -7,5 +7,3 @@ enrollment_year: 2026
 link: https://doradai28.github.io/
 affiliation: daix1@mails.neu.edu.cn
 ---
-
-This is Xin Dai's Personal Page.

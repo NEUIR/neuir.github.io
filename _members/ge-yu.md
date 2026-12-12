@@ -7,5 +7,3 @@ link: https://faculty.neu.edu.cn/yuge/
 affiliation: yuge@mail.neu.edu.cn
 description: Professor
 ---
-
-This is Ge Yu's Personal Page.

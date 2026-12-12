@@ -6,5 +6,3 @@ role: ms
 joined_year: 2026
 affiliation: zijunw385@gmail.com
 ---
-
-This is Zijun Wang's Personal Page.

@@ -7,5 +7,3 @@ link: https://neugy123.github.io/
 affiliation: guyu@mail.neu.edu.cn
 description: Professor
 ---
-
-This is Yu Gu's Personal Page.

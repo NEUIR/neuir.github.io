@@ -7,5 +7,3 @@ joined_year: 2027
 status: incoming
 affiliation: zhangxy28@mails.neu.edu.cn
 ---
-
-This is Xinyao Zhang's Personal Page.

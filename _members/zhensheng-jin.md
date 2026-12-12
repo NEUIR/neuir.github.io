@@ -6,5 +6,3 @@ role: ms
 joined_year: 2025
 affiliation: jinzhensheng60@gmail.com
 ---
-
-This is Zhensheng Jin's Personal Page.

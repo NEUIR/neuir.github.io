@@ -7,5 +7,3 @@ joined_year: 2024
 link: https://xinhaidong.top
 affiliation: xinhaidong@stumail.neu.edu.cn
 ---
-
-This is Haidong Xin's Personal Page.

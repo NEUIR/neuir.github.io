@@ -7,5 +7,3 @@ link: https://nlp.csai.tsinghua.edu.cn/~lzy/
 affiliation: liuzy@tsinghua.edu.cn
 description: Professor
 ---
-
-This is Zhiyuan Liu's Personal Page.

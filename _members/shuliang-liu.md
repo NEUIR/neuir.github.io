@@ -7,5 +7,3 @@ joined_year: 2024
 link: https://lifelsl.github.io/
 affiliation: liushuliang@stumail.neu.edu.cn
 ---
-
-This is Shuliang Liu's Personal Page.

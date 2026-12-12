@@ -7,5 +7,3 @@ joined_year: 2024
 link: https://scholar.google.com/citations?user=oqpo72EAAAAJ
 affiliation: wuzhuoyang@stumail.neu.edu.cn
 ---
-
-This is Zhuoyang Wu's Personal Page.

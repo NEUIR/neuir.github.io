@@ -6,5 +6,3 @@ role: ms
 joined_year: 2025
 affiliation: Zhl2147483647@outlook.com
 ---
-
-This is Haolin Zhang's Personal Page.

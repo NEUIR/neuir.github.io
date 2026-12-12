@@ -7,5 +7,3 @@ joined_year: 2027
 status: incoming
 affiliation: lzc20232649@gmail.com
 ---
-
-This is Zichong Li's Personal Page.

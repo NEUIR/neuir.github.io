@@ -6,5 +6,3 @@ role: ms
 joined_year: 2024
 affiliation: mignonmiyoung@gmail.com
 ---
-
-This is Mingyan Wu's Personal Page.

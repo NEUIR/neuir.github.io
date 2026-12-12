@@ -6,5 +6,3 @@ role: ms
 joined_year: 2025
 affiliation: lonelyspark@outlook.com
 ---
-
-This is Bo Sun's Personal Page.
