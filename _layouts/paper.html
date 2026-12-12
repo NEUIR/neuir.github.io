@@ -8,14 +8,14 @@ layout: default
 {% include breadcrumb.html section="论文发表" section_url="/research/" current=page.title %}
 
 <article class="paper-page">
-  <h1 class="paper-title">{{ page.title }}</h1>
+  <h1 class="paper-title">{{ page.title | escape }}</h1>
 
   <p class="paper-authors">
-    {{ citation.authors | join: ", " }}
+    {{ citation.authors | join: ", " | escape }}
   </p>
 
   <p class="paper-meta">
-    <span>{{ citation.publisher | default: "预印本" }}</span>
+    <span>{{ citation.publisher | default: "预印本" | escape }}</span>
     {% if citation.date %}<span>{{ citation.date | date: "%Y" }}</span>{% endif %}
     {% if citation.status_label %}<span>{{ citation.status_label }}</span>{% endif %}
     {% if citation.ccf_level %}
@@ -24,7 +24,7 @@ layout: default
   </p>
 
   {% if citation.description %}
-  <p class="paper-summary">{{ citation.description }}</p>
+  <p class="paper-summary">{{ citation.description | escape }}</p>
   {% endif %}
 
   {% if note.background or note.approach or note.results or note.highlights %}
@@ -32,28 +32,28 @@ layout: default
     {% if note.background %}
     <div class="paper-note-block">
       <h2><span class="paper-note-index">01</span>研究背景</h2>
-      <p>{{ note.background }}</p>
+      <p>{{ note.background | escape | newline_to_br }}</p>
     </div>
     {% endif %}
 
     {% if note.approach %}
     <div class="paper-note-block">
       <h2><span class="paper-note-index">02</span>研究内容</h2>
-      <p>{{ note.approach }}</p>
+      <p>{{ note.approach | escape | newline_to_br }}</p>
     </div>
     {% endif %}
 
     {% if note.results %}
     <div class="paper-note-block">
       <h2><span class="paper-note-index">03</span>实验结果</h2>
-      <p>{{ note.results }}</p>
+      <p>{{ note.results | escape | newline_to_br }}</p>
     </div>
     {% endif %}
 
     {% if note.highlights %}
     <div class="paper-note-block">
       <h2><span class="paper-note-index">04</span>亮点</h2>
-      <p>{{ note.highlights }}</p>
+      <p>{{ note.highlights | escape | newline_to_br }}</p>
     </div>
     {% endif %}
   </div>
@@ -61,21 +61,21 @@ layout: default
   <div class="paper-note">
     <div class="paper-note-block">
       <h2><span class="paper-note-index">01</span>论文摘要</h2>
-      <p>{{ citation.abstract }}</p>
+      <p>{{ citation.abstract | escape | newline_to_br }}</p>
     </div>
   </div>
   {% endif %}
 
   <div class="paper-actions">
     {% if citation.link %}
-    <a class="paper-action paper-action-primary" href="{{ citation.link }}" target="_blank" rel="noopener">
+    <a class="paper-action paper-action-primary" href="{{ citation.link | escape }}" target="_blank" rel="noopener">
       论文原文 →
     </a>
     {% endif %}
     {% for button in citation.buttons %}
       {% if button.link %}
-      <a class="paper-action" href="{{ button.link }}" target="_blank" rel="noopener">
-        {{ button.text | default: "代码" }}
+      <a class="paper-action" href="{{ button.link | escape }}" target="_blank" rel="noopener">
+        {{ button.text | default: "代码" | escape }}
       </a>
       {% endif %}
     {% endfor %}
