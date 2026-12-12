@@ -2526,5 +2526,29 @@
   "images/thumbnails/projects/seek-steering-llm-reasoning-for-rag-via-internal-reasoning-sketc-960.webp": {
     "width": 960,
     "height": 532
+  },
+  "images/posts/2026-07-08-modelbest-neu-lab/header-still.webp": {
+    "width": 750,
+    "height": 94
+  },
+  "images/posts/2026-12-06-seek/pipeline.webp": {
+    "width": 1400,
+    "height": 776
+  },
+  "images/videos/staffdeck.jpg": {
+    "width": 1280,
+    "height": 720
+  },
+  "images/videos/staffdeck.webp": {
+    "width": 960,
+    "height": 540
+  },
+  "images/videos/ultrarag.jpg": {
+    "width": 1280,
+    "height": 720
+  },
+  "images/videos/ultrarag.webp": {
+    "width": 960,
+    "height": 540
   }
 }

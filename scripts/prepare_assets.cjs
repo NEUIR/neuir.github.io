@@ -108,6 +108,9 @@ const copy = async (source, target) => {
   await fs.writeFile(path.join(root,'_data/asset_hashes.json'),JSON.stringify(assetHashes,null,2)+'\n');
 
   const imageRoot = path.join(root,'images');
+  // Keep the original banner's first frame for readers who prefer less motion.
+  const banner = path.join(imageRoot, 'posts/2026-07-08-modelbest-neu-lab/header.gif');
+  await sharp(banner, { pages: 1 }).webp({ lossless: true }).toFile(banner.replace('.gif', '-still.webp'));
   for (const folder of ['headshots','projects']) {
     for (const file of await fs.readdir(path.join(imageRoot,folder))) {
       if (!/\.(webp|jpg|png|jpeg)$/i.test(file)) continue;

@@ -47,6 +47,23 @@ test('publication previews use the grid width and broken srcset images fall back
   assert.equal(grid.onerror, null);
 });
 
+test('news figures describe their content and opt in to animation only without reduced motion', t => {
+  const post = '_posts/2026-07-08-modelbest-neu-lab.md';
+  const site = fixture(t, ['_includes/figure.html', '_includes/fallback.html']);
+  site.write('index.md', fs.readFileSync(post));
+  site.build();
+  const dom = new JSDOM(site.read('index.html'));
+  t.after(() => dom.window.close());
+  const { document } = dom.window;
+  const animation = document.querySelector('picture source');
+  const still = document.querySelector('picture img');
+  assert.equal(animation.media, '(prefers-reduced-motion: no-preference)');
+  assert.match(animation.srcset, /\/header\.gif$/);
+  assert.match(still.src, /\/header-still\.webp$/);
+  for (const path of [animation.srcset, still.src]) assert.ok(fs.existsSync(path.slice('/lab/'.length)));
+  for (const image of document.images) assert.match(image.alt, /\p{Script=Han}/u);
+});
+
 test('compiled CSS, JS modules and the 404 script are fingerprinted across incremental builds', t => {
   const site = fixture(t, [
     '_plugins/asset_versions.rb', '_plugins/file.rb', '_includes/styles.html', '_includes/scripts.html',

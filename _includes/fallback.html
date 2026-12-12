@@ -1,1 +1,1 @@
-onerror="this.onerror = null; this.src = '{{ "images/fallback.svg" | relative_url }}'; this.removeAttribute('srcset');"
+onerror="this.onerror = null; {% if include.animation %}this.parentElement.querySelector('source')?.remove(); {% endif %}this.src = '{{ "images/fallback.svg" | relative_url }}'; this.removeAttribute('srcset');"

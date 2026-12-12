@@ -8,7 +8,9 @@ pinned: true
 
 {%
   include figure.html
-  image="images/posts/2026-07-08-modelbest-neu-lab/header.gif"
+  image="images/posts/2026-07-08-modelbest-neu-lab/header-still.webp"
+  animation="images/posts/2026-07-08-modelbest-neu-lab/header.gif"
+  alt="面壁智能，智周万物 · AGI FOR LIVES"
 %}
 
 近日，面壁智能与东北大学计算机科学与工程学院在沈阳正式签署产学研战略合作框架协议，双方共建“数据智能联合实验室”。
@@ -38,11 +40,13 @@ pinned: true
 {%
   include figure.html
   image="images/posts/2026-07-08-modelbest-neu-lab/channels.webp"
+  alt="面壁智能商务联系邮箱 business@modelbest.cn，官网、GitHub 和 Hugging Face 社区二维码及各平台账号"
 %}
 
 {%
   include figure.html
   image="images/posts/2026-07-08-modelbest-neu-lab/follow.webp"
+  alt="扫码关注面壁智能微信公众号"
 %}
 
 **原文链接：** [面壁智能联合东北大学：共建数据智能联合实验室](https://mp.weixin.qq.com/s/XipNMVNO3yo9aFjg3BxE8A)

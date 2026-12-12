@@ -1,26 +1,32 @@
+{% assign figure_alt = include.alt | default: include.caption | strip_html | escape %}
 <figure class="figure">
   {% if include.link %}
     <a
-      href="{{ include.link | relative_url }}"
+      href="{{ include.link | relative_url | escape }}"
       class="figure-image"
-      aria-label="{{ include.caption | default: "figure link" }}"
+      aria-label="{{ figure_alt | default: "查看原图" }}"
     >
   {% else %}
     <span class="figure-image">
   {% endif %}
+    {% if include.animation %}
+      <picture class="figure-image">
+        <source media="(prefers-reduced-motion: no-preference)" srcset="{{ include.animation | relative_url | escape }}">
+    {% endif %}
     <img
-      src="{{ include.image | relative_url }}"
+      src="{{ include.image | relative_url | escape }}"
       {% if include.width %}width="{{ include.width }}"{% endif %}
       {% if include.height %}height="{{ include.height }}"{% endif %}
       style="
         max-width: 100%;
         height: auto;
       "
-      alt="{{ include.caption | default: "figure image" }}"
+      alt="{{ figure_alt }}"
       loading="lazy"
       decoding="async"
-      {% include fallback.html %}
+      {% include fallback.html animation=include.animation %}
     >
+    {% if include.animation %}</picture>{% endif %}
   {% if include.link %}
     </a>
   {% else %}
