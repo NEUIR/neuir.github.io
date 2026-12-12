@@ -57,6 +57,8 @@
 
   <nav id="primary-navigation" aria-label="主导航">
     {% assign current_url = page.url %}
+    {% if page.collection == "posts" %}{% assign parent_url = "/news/" %}
+    {% elsif page.citation %}{% assign parent_url = "/research/" %}{% endif %}
     {% assign pages = site.pages
       | where_exp: "page", "page.nav"
       | sort: "nav.order"
@@ -66,7 +68,7 @@
         <a
           href="{{ page.dir | relative_url }}"
           data-tooltip="{{ page.nav.tooltip }}"
-          {% if current_url == page.url %}aria-current="page"{% endif %}
+          {% if current_url == page.url %}aria-current="page"{% elsif parent_url == page.url %}aria-current="location"{% endif %}
         >
           {{ page.title }}
         </a>
@@ -76,12 +78,13 @@
   <noscript><style>
     .nav-toggle { display: none !important; }
     #primary-navigation { display: flex !important; }
-    @media (max-width: 700px) {
-      header:not([data-big]) { position: relative !important; }
+    @media (max-width: 60rem) {
+      header:not([data-big]) { position: relative !important; flex-wrap: wrap; }
       header:not([data-big]) #primary-navigation {
         position: static;
         flex-flow: row wrap;
         width: 100%;
+        justify-content: center;
         max-height: none;
         box-shadow: none;
       }

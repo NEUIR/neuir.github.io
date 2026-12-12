@@ -1,23 +1,34 @@
 {
   document.addEventListener("DOMContentLoaded", () => {
     const toggle = document.querySelector(".nav-toggle");
-    const header = document.querySelector("header");
-    if (!toggle || !header) return;
-    const setExpanded = expanded => {
-      if (toggle.getAttribute("aria-expanded") === String(expanded)) return;
-      toggle.setAttribute("aria-expanded", String(expanded));
-      document.dispatchEvent(new CustomEvent("navigationtoggle", { detail: { expanded } }));
+    const nav = document.getElementById("primary-navigation");
+    if (!toggle || !nav) return;
+
+    const expanded = () => toggle.getAttribute("aria-expanded") === "true";
+    const setExpanded = value => {
+      if (expanded() === value) return;
+      toggle.setAttribute("aria-expanded", String(value));
+      document.dispatchEvent(new CustomEvent("navigationtoggle", { detail: { expanded: value } }));
     };
     const close = () => setExpanded(false);
-    toggle.addEventListener("click", () => setExpanded(toggle.getAttribute("aria-expanded") !== "true"));
-    document.addEventListener("click", (event) => {
-      if (!header.contains(event.target) || event.target.closest("nav a")) close();
+    toggle.addEventListener("click", () => setExpanded(!expanded()));
+    document.addEventListener("click", event => {
+      if (!toggle.contains(event.target)) close();
     });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+    document.addEventListener("focusin", event => {
+      if (!toggle.contains(event.target) && !nav.contains(event.target)) close();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && expanded()) {
         close();
         toggle.focus();
       }
     });
+
+    // Reset the drawer when crossing the CSS breakpoint or restoring a cached page.
+    window.addEventListener("resize", () => {
+      if (expanded() && getComputedStyle(toggle).display === "none") close();
+    });
+    window.addEventListener("pagehide", close);
   });
 }

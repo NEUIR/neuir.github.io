@@ -28,3 +28,11 @@
     vertical-align: middle;
   }
 }
+
+// In flex headings an absolute link would cover the year.
+:is(.pub-year-title, .news-year-title) > .anchor {
+  position: static;
+  align-self: center;
+  margin: 0;
+  flex-shrink: 0;
+}
