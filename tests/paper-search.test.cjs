@@ -29,14 +29,14 @@ test('query metacharacters remain literal and long URL queries are bounded',()=>
 });
 
 const papers = [
-  {title:'MetaMem: Memory for Retrieval',authors:'Haidong Xin, Zhenghao Liu',details:'ACL 2026 CCF-A',group:'conference',aliases:{'辛海东':'Haidong Xin'}},
-  {title:'Legal Memory',authors:'Xin Dai',details:'ACM 2025 CCF-B',group:'conference',aliases:{'戴鑫':'Xin Dai'}},
-  {title:'Knowledge Intensive Agents',authors:'Haidong Xin',details:'AI Open 2026',group:'journal',aliases:{'辛海东':'Haidong Xin'}}
+  {title:'MetaMem: Memory for Retrieval',authors:'Haidong Xin, Zhenghao Liu',details:'ACL 2026 CCF-A',year:2026,category:'会议 conference 已发表 published',aliases:{'辛海东':'Haidong Xin'}},
+  {title:'Legal Memory',authors:'Xin Dai',details:'ACM 2025 CCF-B',year:2025,category:'会议 conference 已录用 accepted',aliases:{'戴鑫':'Xin Dai'}},
+  {title:'Knowledge Intensive Agents',authors:'Haidong Xin',details:'AI Open 2026',year:2026,category:'期刊 journal 已发表 published',aliases:{'辛海东':'Haidong Xin'}}
 ];
 const fixture = `<div class="search-box"><input class="search-input" type="search" disabled><button disabled><i class="icon"></i></button></div>
-<div class="search-info" role="status"></div><div id="paper-results">${['conference','journal'].map(group=>
-  `<div data-search-group="${group}"><h2>${group}</h2>${papers.filter(p=>p.group===group).map(p=>
-    `<div class="citation-container"><div class="citation" data-search-aliases='${JSON.stringify(p.aliases)}'><div class="citation-text"><a class="citation-title">${p.title}</a><div class="citation-authors">${p.authors}</div><div class="citation-details">${p.details}</div></div></div></div>`
+<div class="search-info" role="status"></div><div id="paper-results">${[2026,2025].map(year=>
+  `<div data-year-group><h2 class="pub-year-title" id="pub-year-${year}">${year} 年 <span></span></h2>${papers.filter(p=>p.year===year).map(p=>
+    `<div class="citation-container"><div class="citation" data-search-category="${p.category}" data-search-aliases='${JSON.stringify(p.aliases)}'><div class="citation-text"><a class="citation-title">${p.title}</a><div class="citation-authors">${p.authors}</div><div class="citation-details">${p.details}</div></div></div></div>`
   ).join('')}</div>`).join('')}</div>`;
 async function setup({query='',mark=false,markup=fixture}={}) {
   const errors=[];
@@ -57,16 +57,22 @@ async function setup({query='',mark=false,markup=fixture}={}) {
   const wait=()=>new Promise(r=>w.setTimeout(r,190));
   return {dom,w,input,visible,key,type,wait,events,errors};
 }
-test('Chinese aliases, categories, empty groups and visible-name highlights work',async t=>{
+test('Chinese aliases, publication status and category filters work across year sections',async t=>{
   const s=await setup({query:'辛海东',mark:true});t.after(()=>s.dom.window.close());
   assert.equal(s.input.disabled,false);
   assert.equal(s.visible().length,2);
   assert.ok([...s.w.document.querySelectorAll('mark')].some(e=>e.textContent==='Haidong Xin'));
   s.type('期刊 2026');s.key('Enter');
   assert.equal(s.visible().length,1);
-  assert.equal(s.w.document.querySelector('[data-search-group=conference]').hidden,true);
-  assert.equal(s.w.document.querySelector('[data-search-group=journal]').hidden,false);
+  assert.equal(s.visible()[0].querySelector('.citation-title').textContent, 'Knowledge Intensive Agents');
+  const [recent, previous] = s.w.document.querySelectorAll('[data-year-group]');
+  assert.equal(previous.hidden, true);
+  assert.equal(recent.hidden, false);
   assert.ok(!s.w.document.querySelector('mark')?.textContent.includes('Haidong'));
+  s.type('会议 已录用');s.key('Enter');
+  assert.equal(s.visible().length, 1);
+  assert.equal(previous.hidden, false);
+  assert.equal(recent.hidden, true);
 });
 test('known venue acronyms match complete words without losing partial title searches', async t => {
   const venues = ['ACL (Findings)', 'ACL-IJCNLP', 'NAACL', 'EACL (Findings)', 'CCL'];
