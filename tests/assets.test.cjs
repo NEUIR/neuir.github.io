@@ -66,10 +66,9 @@ test('news figures describe their content and opt in to animation only without r
 
 test('compiled CSS, JS modules and the 404 script are fingerprinted across incremental builds', t => {
   const site = fixture(t, [
-    '_plugins/asset_versions.rb', '_plugins/file.rb', '_includes/styles.html', '_includes/scripts.html',
+    '_config.yaml', '_plugins/asset_versions.rb', '_plugins/file.rb', '_includes/styles.html', '_includes/scripts.html',
     'assets/js/site.js', 'assets/js/search.js', '_scripts/site-search.js', '_scripts/search-core.js',
   ]);
-  site.write('_config.yml', 'include: [_scripts]\nsass:\n  sass_dir: _styles\n');
   const page = '---\n---\n{% include styles.html %}{% include scripts.html %}';
   site.write('research/index.html', page);
   site.write('404.html', page);
@@ -91,6 +90,7 @@ test('compiled CSS, JS modules and the 404 script are fingerprinted across incre
   }
 
   const initial = verify();
+  assert.throws(() => site.read('_scripts/dark-mode.js'), {code: 'ENOENT'});
   site.write('research/index.html', page + '<p>Content update</p>');
   assert.deepEqual(verify(), initial);
 

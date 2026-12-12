@@ -71,10 +71,11 @@ theme: null
 sass:
   sass_dir: _styles
   style: compressed
+  sourcemap: development
 
-# force jekyll to include certain files/folders
+# Only the 404 form uses a standalone script. Other modules are bundled in assets/js.
 include:
-  - _scripts
+  - _scripts/site-search.js
 
 # force jekyll to exclude certain files/folders
 exclude:

@@ -22,7 +22,7 @@ for script in _scripts/*.js; do
   node --check "$script"
 done
 npm test
-JEKYLL_ENV=production bundle exec jekyll build --destination "$site"
+JEKYLL_ENV=production bundle exec jekyll build --disable-disk-cache --destination "$site"
 bundle exec ruby scripts/check_site.rb "$site"
 node --check "$site/assets/js/site.js"
 node --check "$site/assets/js/search.js"
