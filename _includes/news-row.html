@@ -1,9 +1,4 @@
-{% assign post = site.posts
-  | where_exp: "post", "post.slug == include.lookup"
-  | first
-  | default: include
-%}
-
+{% assign post = include.item %}
 {% assign excerpt = post.content
   | default: ""
   | regex_scan: "<!-- excerpt start -->(.*)<!-- excerpt end -->", true
@@ -14,12 +9,6 @@
   | truncate: 120
 %}
 
-{% assign search = post.content
-  | strip_html
-  | strip_newlines
-  | regex_strip
-%}
-
 <a class="news-row" href="{{ post.url | relative_url }}">
   <time class="news-row-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m.%d" }}</time>
   <div class="news-row-body">
@@ -27,8 +16,8 @@
       {% if post.pinned %}
         <span class="post-pinned-icon" title="置顶" role="img" aria-label="置顶">{% include icon.html icon="fa-solid fa-thumbtack" %}</span>
       {% endif %}
-      {{ post.title }}
+      {{ post.title | escape }}
     </h3>
-    <p class="news-row-summary" data-search="{{ search }}">{{ excerpt }}</p>
+    <p class="news-row-summary">{{ excerpt | escape_once }}</p>
   </div>
 </a>

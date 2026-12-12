@@ -3,7 +3,7 @@
     {% if include.post.previous %}
       {% include icon.html icon="fa-solid fa-angle-left" %}上一篇<br>
       <a href="{{ include.post.previous.url | relative_url }}">
-        {{ include.post.previous.title }}
+        {{ include.post.previous.title | escape }}
       </a>
     {% endif %}
   </span>
@@ -11,7 +11,7 @@
     {% if include.post.next %}
       下一篇 {% include icon.html icon="fa-solid fa-angle-right" %}<br>
       <a href="{{ include.post.next.url | relative_url }}">
-        {{ include.post.next.title }}
+        {{ include.post.next.title | escape }}
       </a>
     {% endif %}
   </span>

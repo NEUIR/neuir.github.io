@@ -9,9 +9,9 @@ nav:
 {% assign news_years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
 {% for year in news_years %}
 <section class="news-year" aria-labelledby="news-year-{{ year.name }}">
-  <h2 class="news-year-title" id="news-year-{{ year.name }}">{{ year.name }} 年<span>{{ year.items.size }} 条</span></h2>
+  <h2 class="news-year-title" id="news-year-{{ year.name }}">{{ year.name }} 年 <span>{{ year.items.size }} 条</span></h2>
   <div class="news-list">
-    {% for post in year.items %}{% include news-row.html lookup=post.slug %}{% endfor %}
+    {% for post in year.items %}{% include news-row.html item=post %}{% endfor %}
   </div>
 </section>
 {% endfor %}

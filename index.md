@@ -60,24 +60,29 @@ NEU-ModelBest 数据智能联合实验室由东北大学与面壁智能于 2026 
 
 实验室历年承担国家自然科学基金面上项目、青年项目以及国防重点课题、中国科协青年人才托举工程、中国博士后科学基金等国家级项目 5 项，以及阿里巴巴、面壁智能、智源、沈阳自动化研究所等校企与院所合作项目 7 项，覆盖检索增强智能体、多模态文档理解、低比特模型架构与企业数字员工等方向。
 
-{% include button.html text="查看全部承研项目 →" link="grants" style="link" %}
+{% include button.html text="查看全部承研项目 →" link="/grants/" style="link" %}
 
 <!-- section break -->
 
 ## 最新动态
 
-{% assign news_pinned = site.posts | where: "pinned", true | sort: "date" | reverse %}
-{% assign news_rest = site.posts | where_exp: "p", "p.pinned != true" | sort: "date" | reverse %}
+{% assign pinned = site.posts | where: "pinned", true | first %}
+{% assign news_rest = site.posts | where_exp: "item", "item.url != pinned.url" %}
+{% assign visible_count = 3 %}
+{% if pinned %}
+  {% include post-excerpt.html item=pinned %}
+  {% assign visible_count = 2 %}
+{% endif %}
+{% for post in news_rest limit:visible_count %}{% include post-excerpt.html item=post %}{% endfor %}
 
-{% for post in news_pinned limit:1 %}{% include post-excerpt.html lookup=post.slug %}{% endfor %}
-{% for post in news_rest limit:2 %}{% include post-excerpt.html lookup=post.slug %}{% endfor %}
-
+{% if news_rest.size > visible_count %}
 <details class="lab-more">
-<summary>展开更早的动态</summary>
-{% for post in news_rest offset:2 limit:6 %}{% include post-excerpt.html lookup=post.slug %}{% endfor %}
+<summary>更早的动态</summary>
+{% for post in news_rest offset:visible_count limit:6 %}{% include post-excerpt.html item=post %}{% endfor %}
 </details>
+{% endif %}
 
-{% include button.html text="查看全部动态 →" link="news" style="link" %}
+{% include button.html text="查看全部动态 →" link="/news/" style="link" %}
 
 <!-- section break -->
 

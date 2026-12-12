@@ -9,29 +9,23 @@
     {% else %}
       <span data-tooltip="作者">
         {% include icon.html icon="fa-solid fa-feather-pointed" %}
-        <span>{{ include.author }}</span>
+        <span>{{ include.author | escape }}</span>
       </span>
     {% endif %}
   {% endif %}
 
   {% assign published = include.published | date: "%Y年%-m月%-d日" %}
-  {% assign updated = include.updated | date: "%Y年%-m月%-d日" %}
 
   {% if published %}
     <span data-tooltip="发布日期">
       {% include icon.html icon="fa-regular fa-calendar" %}
-      <span>{{ published }}</span>
+      <time datetime="{{ include.published | date_to_xmlschema }}">{{ published }}</time>
     </span>
   {% endif %}
-
-  <!-- {% if updated and updated != "" and updated != published %}
-    <span data-tooltip="更新日期">
-      {% include icon.html icon="fa-solid fa-clock-rotate-left" %}
-      <span>{{ updated }}</span>
-    </span>
-  {% endif %} -->
 </div>
 
-{% if include.tags %}
-  {% include tags.html tags=include.tags link="blog" %}
+{% if include.tags.size > 0 %}
+  <div class="tags">
+    {% for tag in include.tags %}<span class="tag">{{ tag | escape }}</span>{% endfor %}
+  </div>
 {% endif %}
