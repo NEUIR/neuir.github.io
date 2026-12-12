@@ -54,4 +54,6 @@ bash scripts/validate.sh
 
 ## 外部服务
 
-抽查 35 个公开外链，31 个返回 200。清华 NLP 的[联合指导招生](https://nlp.csai.tsinghua.edu.cn/joint-trainings/2)、[孙茂松主页](https://nlp.csai.tsinghua.edu.cn/staff/sms/)、[刘知远主页](https://nlp.csai.tsinghua.edu.cn/~lzy/)和[公开课](https://nlp.csai.tsinghua.edu.cn/summer_class/)两次检查均返回网关 502。保留原地址，加入我们页面仍提供邮件联系入口。线上四份奖学金附件均返回 200。未批量验证论文出版社、Google Scholar 和微信链接，未验证新版本的线上统计入库。
+自动抽查 35 个公开外链，31 个返回 200，清华 NLP 的 4 个链接在本地两次检查中均返回 502。经人工核对，[联合指导招生](https://nlp.csai.tsinghua.edu.cn/joint-trainings/2)、[孙茂松主页](https://nlp.csai.tsinghua.edu.cn/staff/sms/)和[刘知远主页](https://nlp.csai.tsinghua.edu.cn/~lzy/)均可正常访问，保留原地址。2024 年 7 月 2 日的动态已改用[大模型公开课新地址](https://nlp.csai.tsinghua.edu.cn/courses)，并在浏览器中核对了课程主题和主讲人。
+
+线上四份奖学金附件均返回 200。未批量验证论文出版社、Google Scholar 和微信链接，未验证新版本的线上统计入库。
