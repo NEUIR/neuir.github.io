@@ -1869,7 +1869,7 @@
   publisher: Proceedings of KDD (Datasets and Benchmarks Track)
   title: 'CC-OCR v2: Fine-Grained Attribution of LMM Failures in Real-World Visual Document Understanding'
   mark: kdd2027
-  status: accepted
+  status: published
   description: >-
     在真实拍摄条件下评测文档理解，并用十个细粒度文档因素把多模态模型的失败归因到具体文档类型与采集条件，而不只是一个总分。
   abstract: >-
@@ -1891,7 +1891,7 @@
   publisher: Proceedings of KDD (Datasets and Benchmarks Track)
   title: 'HiEviDR-Bench: A Benchmark for Hierarchical Evidence Aggregation in Deep Research'
   mark: kdd2027
-  status: accepted
+  status: published
   description: >-
     用显式证据图监督深度研究中的分层证据聚合，从报告质量、证据可溯源、引用准确、论断核验与答案正确五个维度定位失败环节。
   abstract: >-
@@ -1957,7 +1957,7 @@
   title: 'Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration
     in LLM Agent Execution'
   slug: empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla
-  status: accepted
+  status: published
   description: 面向长程 Agent 执行构建端云协同评测基准 EC²-Bench，从任务完成度、资源使用与隐私暴露三个维度系统比较四种协同模式。
   abstract: Edge-cloud collaboration combines the lower inference overhead and greater
     data locality of edge-side execution with the stronger capabilities of cloud-hosted
@@ -2000,7 +2000,7 @@
   title: 'SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented
     Generation'
   slug: spark-adaptive-parametric-knowledge-participation-for-faithful-r
-  status: accepted
+  status: published
   description: 冻结骨干 LLM，用轻量参与策略逐层调制 FFN 介导的参数知识贡献，让模型在知识冲突时更忠实地利用检索证据。
   abstract: Retrieval-augmented generation (RAG) enhances the faithfulness of large
     language models (LLMs) by incorporating external knowledge into the generation
