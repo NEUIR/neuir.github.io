@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark="false">
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  
+<script id="site-analytics-config" type="application/json">
+{"measurementId":"G-MSPTXQ8JYC","hosts":["neuir.github.io"],"production":true,"vitalsPath":"/assets/vendor/web-vitals.js?v=bc7a1a0cc6e0"}
+</script>
+
+
+  <meta name="msvalidate.01" content="72800B99BA25F3B0009154F1A5B5BC7B">
+<meta name="google-site-verification" content="3QwvtSnijNkBxDkHtEfZIU_4Pgm9e7gRnk3vpVym7uY">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>实验室两篇论文被 ICLR 2027 录用：EC²-Bench 与 SPARK | NEU-ModelBest数据智能联合实验室</title>
+<link rel="icon" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="canonical" href="https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html">
+<link rel="alternate" type="application/atom+xml" href="https://neuir.github.io/feed.xml" title="NEU-ModelBest数据智能联合实验室">
+
+<meta name="title" content="实验室两篇论文被 ICLR 2027 录用：EC²-Bench 与 SPARK | NEU-ModelBest数据智能联合实验室">
+<meta name="description" content="近日，实验室两篇论文被 ICLR 录用，分别面向端云协同的 Agent 执行与忠实检索增强生成（RAG）。论文由东北大学与清华大学、面壁智能的研究者共同完成。">
+<meta property="og:title" content="实验室两篇论文被 ICLR 2027 录用：EC²-Bench 与 SPARK | NEU-ModelBest数据智能联合实验室">
+<meta property="og:site_name" content="NEU-ModelBest数据智能联合实验室">
+<meta property="og:description" content="近日，实验室两篇论文被 ICLR 录用，分别面向端云协同的 Agent 执行与忠实检索增强生成（RAG）。论文由东北大学与清华大学、面壁智能的研究者共同完成。">
+<meta property="og:url" content="https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html">
+<meta property="og:image" content="https://neuir.github.io/images/school.webp">
+<meta property="og:locale" content="zh_CN">
+
+<meta name="twitter:title" content="实验室两篇论文被 ICLR 2027 录用：EC²-Bench 与 SPARK | NEU-ModelBest数据智能联合实验室">
+<meta name="twitter:description" content="近日，实验室两篇论文被 ICLR 录用，分别面向端云协同的 Agent 执行与忠实检索增强生成（RAG）。论文由东北大学与清华大学、面壁智能的研究者共同完成。">
+<meta name="twitter:url" content="https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://neuir.github.io/images/school.webp">
+
+
+  <meta name="author" content="NEU-ModelBest数据智能联合实验室">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-19T00:00:00+08:00">
+  <meta property="article:modified_time" content="2026-12-19T10:13:50+08:00">
+
+
+
+<script type="application/ld+json">{
+    "@context": "https://schema.org",
+    
+      "@type": "BlogPosting",
+      "author": { "@type": "Organization", "name": "NEU-ModelBest数据智能联合实验室" },
+      "datePublished": "2026-12-19T00:00:00+08:00",
+      "dateModified": "2026-12-19T10:13:50+08:00",
+    
+    "name": "实验室两篇论文被 ICLR 2027 录用：EC²-Bench 与 SPARK | NEU-ModelBest数据智能联合实验室",
+    "description": "近日，实验室两篇论文被 ICLR 录用，分别面向端云协同的 Agent 执行与忠实检索增强生成（RAG）。论文由东北大学与清华大学、面壁智能的研究者共同完成。",
+    "headline": "实验室两篇论文被 ICLR 2027 录用：EC²-Bench 与 SPARK",
+    "image": "https://neuir.github.io/images/school.webp",
+    "publisher": {
+      "@type": "Organization",
+      "name": "NEU-ModelBest数据智能联合实验室",
+      "logo": { "@type": "ImageObject", "url": "https://neuir.github.io/images/logo.webp" }
+    },
+    "url": "https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html"
+  }</script>
+
+  <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2?v=b0a8ad37ac45" as="font" type="font/woff2" crossorigin>
+
+
+
+  <link href="/assets/css/site.css?v=2bf5fa91c17b" rel="stylesheet">
+
+  <script>
+  // Restore the theme before painting without a blocking network request.
+  try {
+    document.documentElement.dataset.dark = window.localStorage.getItem("dark-mode") === "true" ? "true" : "false";
+  } catch {
+    document.documentElement.dataset.dark = "false";
+  }
+</script>
+
+<script src="/assets/js/site.js?v=31f57ad00d27" defer></script>
+
+
+
+</head>
+
+  <body>
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    
+
+
+
+
+
+
+
+
+<header class="background" style="--image: url('/images/thumbnails/backgrounds/school-1920.webp'); --image-small: url('/images/thumbnails/backgrounds/school-960.webp')" data-dark="true">
+  <a href="/" class="home" data-tooltip="首页">
+    
+      <span class="logo">
+        
+          <img src="/images/logo-160.webp" alt="" width="500" height="500" decoding="async" loading="eager" srcset="/images/logo-160.webp 160w, /images/logo-320.webp 320w" sizes="(max-width: 640px) 32px, 40px">
+        
+      </span>
+    
+    
+      <span class="title-text">
+        
+          <span class="title"><span>NEU-ModelBest</span>数据智能联合实验室</span>
+        
+        
+          <span class="subtitle">NEU-ModelBest Data Intelligence Joint Lab</span>
+        
+      </span>
+    
+  </a>
+
+  
+
+  <button class="nav-toggle" type="button" aria-label="显示或隐藏导航" aria-expanded="false" aria-controls="primary-navigation"></button>
+
+  <nav id="primary-navigation" aria-label="主导航">
+    
+    
+    
+    
+      <a href="/research/">
+        论文发表
+      </a>
+    
+      <a href="/grants/">
+        承研项目
+      </a>
+    
+      <a href="/patents/">
+        专利与获奖
+      </a>
+    
+      <a href="/team/">
+        团队成员
+      </a>
+    
+      <a href="/projects/">
+        开源项目
+      </a>
+    
+      <a href="/news/" aria-current="location">
+        最新动态
+      </a>
+    
+      <a href="/contact/">
+        加入我们
+      </a>
+    
+  </nav>
+  <noscript><style>
+    .nav-toggle { display: none !important; }
+    #primary-navigation { display: flex !important; }
+    @media (max-width: 60rem) {
+      header:not([data-big]) { position: relative !important; flex-wrap: wrap; }
+      header:not([data-big]) #primary-navigation {
+        position: static;
+        flex-flow: row wrap;
+        width: 100%;
+        justify-content: center;
+        max-height: none;
+        box-shadow: none;
+      }
+    }
+  </style></noscript>
+</header>
+
+    <main id="main-content" tabindex="-1">
+      
+
+
+
+
+  
+  
+  
+
+  <section class="background" data-size="1">
+    <!--
+  background: ;
+  dark: ;
+  size: 1;
+-->
+
+
+<nav class="post-breadcrumb" aria-label="面包屑导航">
+  <a href="/">首页</a>
+  <i class="icon fa-solid fa-angle-right" aria-hidden="true"></i>
+  
+    <a href="/news/">最新动态</a>
+    <i class="icon fa-solid fa-angle-right" aria-hidden="true"></i>
+  
+  <span aria-current="page">实验室两篇论文被 ICLR 2027 录用：EC²-Bench 与 SPARK</span>
+</nav>
+
+
+<h1>实验室两篇论文被 ICLR 2027 录用：EC²-Bench 与 SPARK</h1>
+
+<div class="post-info">
+  
+
+  
+
+  
+    <span data-tooltip="发布日期">
+      <i class="icon fa-regular fa-calendar" aria-hidden="true"></i>
+      <time datetime="2026-12-19T00:00:00+08:00">2026年12月19日</time>
+    </span>
+  
+</div>
+  </section>
+
+  
+  
+  
+
+  <section class="background" data-size="page">
+    <!--
+  background: ;
+  dark: ;
+  size: ;
+-->
+
+
+<div class="post-body">
+<p>近日，实验室两篇论文被 <strong>ICLR</strong> 录用，分别面向端云协同的 Agent 执行与忠实检索增强生成（RAG）。论文由东北大学与清华大学、面壁智能的研究者共同完成。</p>
+
+<p>ICLR（International Conference on Learning Representations）是机器学习与表示学习领域的顶级国际会议，属 CCF 推荐 A 类会议，历年录用的工作涵盖大模型推理、检索增强生成、智能体与表示学习等方向。</p>
+
+<h2 id="ec-bench长程-agent-的端云协同基准">EC²-Bench：长程 Agent 的端云协同基准</h2>
+
+<p>边缘侧推理开销低、数据留在本地，但模型能力有限；云端模型能力更强，却要把数据传上云、付出调用成本，并带来隐私暴露。随着 Agent 进入长程任务，云参与不再是”每个查询决定一次”，而是穿插在整段执行轨迹之中；这种轨迹级的影响，此前缺乏系统研究。</p>
+
+<p>EC²-Bench 提供了一套面向长程 Agent 执行的端云协同评测基准：</p>
+
+<ul>
+  <li>
+<strong>任务与评测</strong>：128 个可执行的数字工作区 Agent 任务，覆盖邮件、日历、文档等多步交互；沿任务完成度、资源使用（云端 token 与成本、边缘算力）、隐私暴露三个维度统一评测，其中 100 个任务带细粒度敏感信息标注。</li>
+  <li>
+<strong>四种协同模式</strong>：查询级路由、逐步路由、边缘控制的云委托（Delegation）、边缘控制的云顾问（Advisory）。</li>
+</ul>
+
+<figure class="figure">
+  
+    <span class="figure-image">
+  
+    
+    <img src="/images/projects/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla.webp" style="
+        max-width: 100%;
+        height: auto;
+      " alt="EC²-Bench：任务示例、协同轨迹、四种协同模式与三个研究问题。" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" width="1080" height="608">
+    
+  
+    </span>
+  
+  
+    <figcaption class="figure-caption">
+      EC²-Bench：任务示例、协同轨迹、四种协同模式与三个研究问题。
+
+    </figcaption>
+  
+</figure>
+
+<p>基于该基准，研究得到三条发现：</p>
+
+<ul>
+  <li>
+<strong>协同取得平衡</strong>：以 Qwen3.5-2B 为边缘模型，逐步路由把任务完成度从 12.75 提升到 39.97，而云端成本仅为纯云执行的 22.7%。</li>
+  <li>
+<strong>边缘越强，越接近纯云</strong>：最佳协同配置的完成度从 2B 的 39.97 提升到 Qwen3.7-Plus 的 76.84，接近纯云 GLM-5.3 的 82.70；策略间完成度差距从 25.22% 收窄到 3.67%，但隐私暴露差距仍达 66.23%——能力趋同，并不等于隐私趋同。</li>
+  <li>
+<strong>协同重心上移</strong>：边缘能力增强后，偏好从外部路由、直接上云，转向边缘主导的协同；云调用决策与指令遵循，是决定协同效果的关键边缘能力。</li>
+</ul>
+
+<p><strong>标题</strong>：Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution</p>
+
+<p><strong>作者</strong>：Pengcheng Huang, Zhenghao Liu, Shixin Ren, Shi Yu, Sijia Yao, Yukun Yan, Chaojun Xiao, Maosong Sun</p>
+
+<p>预印本见 <a href="https://arxiv.org/abs/2610.17816">arXiv:2610.17816</a>，代码见 <a href="https://github.com/OpenBMB/EC2-Bench">github.com/OpenBMB/EC2-Bench</a>。</p>
+
+<h2 id="spark让参数知识按需参与的忠实-rag">SPARK：让参数知识按需参与的忠实 RAG</h2>
+
+<p>检索上下文与参数知识发生冲突时，模型往往抱住不一致的内部知识不放，没能忠实利用检索到的证据。已有方法通过编辑参数知识来消解冲突，但定位和修改编码在参数中的知识十分困难，还可能损伤骨干模型的通用能力。</p>
+
+<p>SPARK 把参数知识控制建模为一个潜在参与策略学习问题：<strong>骨干 LLM 全程冻结</strong>，由一个轻量参与策略逐层调制 FFN 介导的参数知识贡献；策略以忠实度导向的奖励优化，在生成过程中细粒度控制参数知识的参与程度。</p>
+
+<figure class="figure">
+  
+    <span class="figure-image">
+  
+    
+    <img src="/images/projects/spark-adaptive-parametric-knowledge-participation-for-faithful-r.webp" style="
+        max-width: 100%;
+        height: auto;
+      " alt="SPARK：左侧为自适应 FFN 参与参数化，右侧为忠实度引导的参与策略优化。" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" width="1080" height="331">
+    
+  
+    </span>
+  
+  
+    <figcaption class="figure-caption">
+      SPARK：左侧为自适应 FFN 参与参数化，右侧为忠实度引导的参与策略优化。
+
+    </figcaption>
+  
+</figure>
+
+<ul>
+  <li>
+<strong>实验设置</strong>：六个 MRQA 数据集（HotpotQA、SearchQA、NewsQA、NQ、TriviaQA、SQuAD）与域外 ConfiQA（问答、多跳推理、多冲突）；骨干覆盖 Qwen3-0.6B/1.7B/8B 与 Llama-3.2-1B/3B、Llama-3.1-8B。</li>
+  <li>
+<strong>主要结果</strong>：两类数据上均优于对比方法，MRQA 平均分领先最强基线 3.49%；只引入 0.01% 以内的额外可训练参数，骨干完全冻结；MMLU 上通用能力基本持平。</li>
+</ul>
+
+<p><strong>标题</strong>：SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation</p>
+
+<p><strong>作者</strong>：Ruochang Li, Pengcheng Huang, Zhenghao Liu, Yukun Yan, Huiyuan Xie, Yu Gu, Ge Yu, Maosong Sun</p>
+
+<p>预印本见 <a href="https://arxiv.org/abs/2606.27786">arXiv:2606.27786</a>，代码见 <a href="https://github.com/OpenBMB/SPARK">github.com/OpenBMB/SPARK</a>。</p>
+
+<p>两篇工作分别从”Agent 在哪里执行”和”知识从哪里来”两个角度，探索大模型在真实场景中的落地方式。</p>
+
+<div class="citation-container">
+  <div class="citation" data-search-category="会议 会议论文 conference 已录用 accepted">
+    
+    
+    <a class="citation-image" data-lightbox="" href="/images/projects/spark-adaptive-parametric-knowledge-participation-for-faithful-r.webp" aria-label="放大《SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation》配图">
+      <img src="/images/thumbnails/projects/spark-adaptive-parametric-knowledge-participation-for-faithful-r-320.webp" alt="SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" width="1080" height="331" srcset="/images/thumbnails/projects/spark-adaptive-parametric-knowledge-participation-for-faithful-r-320.webp 320w, /images/thumbnails/projects/spark-adaptive-parametric-knowledge-participation-for-faithful-r-480.webp 480w, /images/thumbnails/projects/spark-adaptive-parametric-knowledge-participation-for-faithful-r-640.webp 640w, /images/thumbnails/projects/spark-adaptive-parametric-knowledge-participation-for-faithful-r-960.webp 960w" sizes="(max-width: 880px) min(calc(100vw - 120px), 456.8px), 168px">
+    </a>
+    
+
+    <div class="citation-text">
+      
+      
+
+      
+        <a href="/papers/spark-adaptive-parametric-knowledge-participation-for-faithful-r/" class="citation-title">
+          SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation
+        </a>
+      
+
+      <div class="citation-authors">
+        Ruochang Li, Pengcheng Huang, Zhenghao Liu, Yukun Yan, Huiyuan Xie, Yu Gu, Ge Yu, Maosong Sun
+
+      </div>
+
+      <div class="citation-details">
+        <span class="citation-publisher">Proceedings of ICLR</span>
+         · 
+        <span class="citation-date">2027</span>
+        
+           · <span>已录用</span>
+        
+        
+          <span class="ccf-badge ccf-a">CCF-A</span>
+        
+      </div>
+
+      
+      
+      <div class="citation-description">
+        冻结骨干 LLM，用轻量参与策略逐层调制 FFN 介导的参数知识贡献，让模型在知识冲突时更忠实地利用检索证据。
+
+      </div>
+      
+
+      
+      <a class="citation-more" href="/papers/spark-adaptive-parametric-knowledge-participation-for-faithful-r/" aria-label="查看导读《SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation》">
+        查看导读<span aria-hidden="true">→</span>
+      </a>
+      
+
+      
+
+      
+      
+    </div>
+  </div>
+</div>
+
+<div class="citation-container">
+  <div class="citation" data-search-category="会议 会议论文 conference 已录用 accepted">
+    
+    
+    <a class="citation-image" data-lightbox="" href="/images/projects/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla.webp" aria-label="放大《Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution》配图">
+      <img src="/images/thumbnails/projects/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla-320.webp" alt="Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" width="1080" height="608" srcset="/images/thumbnails/projects/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla-320.webp 320w, /images/thumbnails/projects/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla-480.webp 480w, /images/thumbnails/projects/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla-640.webp 640w, /images/thumbnails/projects/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla-960.webp 960w" sizes="(max-width: 880px) min(calc(100vw - 120px), 248.68px), 168px">
+    </a>
+    
+
+    <div class="citation-text">
+      
+      
+
+      
+        <a href="/papers/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla/" class="citation-title">
+          Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution
+        </a>
+      
+
+      <div class="citation-authors">
+        Pengcheng Huang, Zhenghao Liu, Shixin Ren, Shi Yu, Sijia Yao, Yukun Yan, Chaojun Xiao, Maosong Sun
+
+      </div>
+
+      <div class="citation-details">
+        <span class="citation-publisher">Proceedings of ICLR</span>
+         · 
+        <span class="citation-date">2027</span>
+        
+           · <span>已录用</span>
+        
+        
+          <span class="ccf-badge ccf-a">CCF-A</span>
+        
+      </div>
+
+      
+      
+      <div class="citation-description">
+        面向长程 Agent 执行构建端云协同评测基准 EC²-Bench，从任务完成度、资源使用与隐私暴露三个维度系统比较四种协同模式。
+
+      </div>
+      
+
+      
+      <a class="citation-more" href="/papers/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla/" aria-label="查看导读《Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution》">
+        查看导读<span aria-hidden="true">→</span>
+      </a>
+      
+
+      
+
+      
+      
+    </div>
+  </div>
+</div>
+
+<p>完整解读见<a href="https://mp.weixin.qq.com/s/Eyjg1qfjvCQzY06oTZsb-A">公众号原文</a>。</p>
+
+</div>
+  </section>
+
+  
+  
+  
+
+  <section class="background" data-size="page">
+    <!--
+  background: ;
+  dark: ;
+  size: ;
+-->
+
+
+<div class="post-nav">
+  <span>
+    
+      <i class="icon fa-solid fa-angle-left" aria-hidden="true"></i>上一篇<br>
+      <a href="/2026/12/11/scholarships.html">
+        祝贺实验室同学荣获国家奖学金与命名奖学金
+      </a>
+    
+  </span>
+  <span>
+    
+  </span>
+</div>
+  </section>
+
+
+    </main>
+    
+
+
+
+
+<footer class="background" style="--image: url('/images/school-footer.webp'); --image-small: url('/images/school-footer.webp')" data-dark="true" data-size="wide">
+  <div class="footer-text">
+    <span>© 2026 NEU-ModelBest数据智能联合实验室</span>
+    <span class="footer-divider" aria-hidden="true">|</span>
+    <span>辽宁省沈阳市浑南区创新路 195 号</span>
+    <span class="footer-divider" aria-hidden="true">|</span>
+    <span>邮编：110169</span>
+  </div>
+
+  <input type="checkbox" class="dark-toggle" data-tooltip="深色模式" aria-label="切换深色模式" oninput="onDarkToggleChange(event)">
+</footer>
+
+  </body>
+</html>

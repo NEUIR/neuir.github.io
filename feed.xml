@@ -1,4 +1,210 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://neuir.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://neuir.github.io/" rel="alternate" type="text/html" /><updated>2026-12-12T20:22:08+08:00</updated><id>https://neuir.github.io/feed.xml</id><title type="html">NEU-ModelBest数据智能联合实验室</title><subtitle>NEU-ModelBest数据智能联合实验室依托东北大学计算机科学与工程学院计算机科学系建设，由东北大学与面壁智能共建，刘正皓副教授牵头，于戈教授、谷峪教授共同指导。实验室围绕语义相关性建模、多模态文档理解与内外源知识协同的检索增强生成开展研究，在 TREC-COVID 文档检索评测中排名第一，提出首个端到端文档 RAG 框架 VisRAG，联合研发 MiniCPM 检索增强组件，开源 UltraRAG、StaffDeck 等项目。</subtitle><author><name>NEU-ModelBest数据智能联合实验室</name></author><entry><title type="html">祝贺实验室同学荣获国家奖学金与命名奖学金</title><link href="https://neuir.github.io/2026/12/11/scholarships.html" rel="alternate" type="text/html" title="祝贺实验室同学荣获国家奖学金与命名奖学金" /><published>2026-12-11T00:00:00+08:00</published><updated>2026-12-11T16:32:48+08:00</updated><id>https://neuir.github.io/2026/12/11/scholarships</id><content type="html" xml:base="https://neuir.github.io/2026/12/11/scholarships.html"><![CDATA[<p>近日，实验室博士研究生<strong>黄鹏程</strong>、硕士研究生<strong>辛海东</strong>荣获<strong>2026 年研究生国家奖学金</strong>，硕士研究生<strong>季伊凡</strong>荣获<strong>2025–2026 学年苏州工业园区奖学金</strong>。热烈祝贺！</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://neuir.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://neuir.github.io/" rel="alternate" type="text/html" /><updated>2026-12-19T10:14:36+08:00</updated><id>https://neuir.github.io/feed.xml</id><title type="html">NEU-ModelBest数据智能联合实验室</title><subtitle>NEU-ModelBest数据智能联合实验室依托东北大学计算机科学与工程学院计算机科学系建设，由东北大学与面壁智能共建，刘正皓副教授牵头，于戈教授、谷峪教授共同指导。实验室围绕语义相关性建模、多模态文档理解与内外源知识协同的检索增强生成开展研究，在 TREC-COVID 文档检索评测中排名第一，提出首个端到端文档 RAG 框架 VisRAG，联合研发 MiniCPM 检索增强组件，开源 UltraRAG、StaffDeck 等项目。</subtitle><author><name>NEU-ModelBest数据智能联合实验室</name></author><entry><title type="html">实验室两篇论文被 ICLR 2027 录用：EC²-Bench 与 SPARK</title><link href="https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html" rel="alternate" type="text/html" title="实验室两篇论文被 ICLR 2027 录用：EC²-Bench 与 SPARK" /><published>2026-12-19T00:00:00+08:00</published><updated>2026-12-19T10:13:50+08:00</updated><id>https://neuir.github.io/2026/12/19/iclr2027-ec2-spark</id><content type="html" xml:base="https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html"><![CDATA[<p>近日，实验室两篇论文被 <strong>ICLR</strong> 录用，分别面向端云协同的 Agent 执行与忠实检索增强生成（RAG）。论文由东北大学与清华大学、面壁智能的研究者共同完成。</p>
+
+<p>ICLR（International Conference on Learning Representations）是机器学习与表示学习领域的顶级国际会议，属 CCF 推荐 A 类会议，历年录用的工作涵盖大模型推理、检索增强生成、智能体与表示学习等方向。</p>
+
+<h2 id="ec-bench长程-agent-的端云协同基准">EC²-Bench：长程 Agent 的端云协同基准</h2>
+
+<p>边缘侧推理开销低、数据留在本地，但模型能力有限；云端模型能力更强，却要把数据传上云、付出调用成本，并带来隐私暴露。随着 Agent 进入长程任务，云参与不再是”每个查询决定一次”，而是穿插在整段执行轨迹之中；这种轨迹级的影响，此前缺乏系统研究。</p>
+
+<p>EC²-Bench 提供了一套面向长程 Agent 执行的端云协同评测基准：</p>
+
+<ul>
+  <li><strong>任务与评测</strong>：128 个可执行的数字工作区 Agent 任务，覆盖邮件、日历、文档等多步交互；沿任务完成度、资源使用（云端 token 与成本、边缘算力）、隐私暴露三个维度统一评测，其中 100 个任务带细粒度敏感信息标注。</li>
+  <li><strong>四种协同模式</strong>：查询级路由、逐步路由、边缘控制的云委托（Delegation）、边缘控制的云顾问（Advisory）。</li>
+</ul>
+
+<figure class="figure">
+  
+    <span class="figure-image">
+  
+    
+    <img src="/images/projects/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla.webp" style="
+        max-width: 100%;
+        height: auto;
+      " alt="EC²-Bench：任务示例、协同轨迹、四种协同模式与三个研究问题。" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
+    
+  
+    </span>
+  
+  
+    <figcaption class="figure-caption">
+      EC²-Bench：任务示例、协同轨迹、四种协同模式与三个研究问题。
+
+    </figcaption>
+  
+</figure>
+
+<p>基于该基准，研究得到三条发现：</p>
+
+<ul>
+  <li><strong>协同取得平衡</strong>：以 Qwen3.5-2B 为边缘模型，逐步路由把任务完成度从 12.75 提升到 39.97，而云端成本仅为纯云执行的 22.7%。</li>
+  <li><strong>边缘越强，越接近纯云</strong>：最佳协同配置的完成度从 2B 的 39.97 提升到 Qwen3.7-Plus 的 76.84，接近纯云 GLM-5.3 的 82.70；策略间完成度差距从 25.22% 收窄到 3.67%，但隐私暴露差距仍达 66.23%——能力趋同，并不等于隐私趋同。</li>
+  <li><strong>协同重心上移</strong>：边缘能力增强后，偏好从外部路由、直接上云，转向边缘主导的协同；云调用决策与指令遵循，是决定协同效果的关键边缘能力。</li>
+</ul>
+
+<p><strong>标题</strong>：Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution</p>
+
+<p><strong>作者</strong>：Pengcheng Huang, Zhenghao Liu, Shixin Ren, Shi Yu, Sijia Yao, Yukun Yan, Chaojun Xiao, Maosong Sun</p>
+
+<p>预印本见 <a href="https://arxiv.org/abs/2610.17816">arXiv:2610.17816</a>，代码见 <a href="https://github.com/OpenBMB/EC2-Bench">github.com/OpenBMB/EC2-Bench</a>。</p>
+
+<h2 id="spark让参数知识按需参与的忠实-rag">SPARK：让参数知识按需参与的忠实 RAG</h2>
+
+<p>检索上下文与参数知识发生冲突时，模型往往抱住不一致的内部知识不放，没能忠实利用检索到的证据。已有方法通过编辑参数知识来消解冲突，但定位和修改编码在参数中的知识十分困难，还可能损伤骨干模型的通用能力。</p>
+
+<p>SPARK 把参数知识控制建模为一个潜在参与策略学习问题：<strong>骨干 LLM 全程冻结</strong>，由一个轻量参与策略逐层调制 FFN 介导的参数知识贡献；策略以忠实度导向的奖励优化，在生成过程中细粒度控制参数知识的参与程度。</p>
+
+<figure class="figure">
+  
+    <span class="figure-image">
+  
+    
+    <img src="/images/projects/spark-adaptive-parametric-knowledge-participation-for-faithful-r.webp" style="
+        max-width: 100%;
+        height: auto;
+      " alt="SPARK：左侧为自适应 FFN 参与参数化，右侧为忠实度引导的参与策略优化。" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
+    
+  
+    </span>
+  
+  
+    <figcaption class="figure-caption">
+      SPARK：左侧为自适应 FFN 参与参数化，右侧为忠实度引导的参与策略优化。
+
+    </figcaption>
+  
+</figure>
+
+<ul>
+  <li><strong>实验设置</strong>：六个 MRQA 数据集（HotpotQA、SearchQA、NewsQA、NQ、TriviaQA、SQuAD）与域外 ConfiQA（问答、多跳推理、多冲突）；骨干覆盖 Qwen3-0.6B/1.7B/8B 与 Llama-3.2-1B/3B、Llama-3.1-8B。</li>
+  <li><strong>主要结果</strong>：两类数据上均优于对比方法，MRQA 平均分领先最强基线 3.49%；只引入 0.01% 以内的额外可训练参数，骨干完全冻结；MMLU 上通用能力基本持平。</li>
+</ul>
+
+<p><strong>标题</strong>：SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation</p>
+
+<p><strong>作者</strong>：Ruochang Li, Pengcheng Huang, Zhenghao Liu, Yukun Yan, Huiyuan Xie, Yu Gu, Ge Yu, Maosong Sun</p>
+
+<p>预印本见 <a href="https://arxiv.org/abs/2606.27786">arXiv:2606.27786</a>，代码见 <a href="https://github.com/OpenBMB/SPARK">github.com/OpenBMB/SPARK</a>。</p>
+
+<p>两篇工作分别从”Agent 在哪里执行”和”知识从哪里来”两个角度，探索大模型在真实场景中的落地方式。</p>
+
+<div class="citation-container">
+  <div class="citation" data-search-category="会议 会议论文 conference 已录用 accepted">
+    
+    
+    <a class="citation-image" data-lightbox="" href="/images/projects/spark-adaptive-parametric-knowledge-participation-for-faithful-r.webp" aria-label="放大《SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation》配图">
+      <img src="/images/projects/spark-adaptive-parametric-knowledge-participation-for-faithful-r.webp" alt="SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
+    </a>
+    
+
+    <div class="citation-text">
+      
+      
+
+      
+        <a href="/papers/spark-adaptive-parametric-knowledge-participation-for-faithful-r/" class="citation-title">
+          SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation
+        </a>
+      
+
+      <div class="citation-authors">
+        Ruochang Li, Pengcheng Huang, Zhenghao Liu, Yukun Yan, Huiyuan Xie, Yu Gu, Ge Yu, Maosong Sun
+
+      </div>
+
+      <div class="citation-details">
+        <span class="citation-publisher">Proceedings of ICLR</span>
+        &nbsp;·&nbsp;
+        <span class="citation-date">2027</span>
+        
+          &nbsp;·&nbsp;<span>已录用</span>
+        
+        
+          <span class="ccf-badge ccf-a">CCF-A</span>
+        
+      </div>
+
+      
+      
+      <div class="citation-description">
+        冻结骨干 LLM，用轻量参与策略逐层调制 FFN 介导的参数知识贡献，让模型在知识冲突时更忠实地利用检索证据。
+
+      </div>
+      
+
+      
+      <a class="citation-more" href="/papers/spark-adaptive-parametric-knowledge-participation-for-faithful-r/" aria-label="查看导读《SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation》">
+        查看导读<span aria-hidden="true">→</span>
+      </a>
+      
+
+      
+
+      
+      
+    </div>
+  </div>
+</div>
+
+<div class="citation-container">
+  <div class="citation" data-search-category="会议 会议论文 conference 已录用 accepted">
+    
+    
+    <a class="citation-image" data-lightbox="" href="/images/projects/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla.webp" aria-label="放大《Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution》配图">
+      <img src="/images/projects/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla.webp" alt="Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
+    </a>
+    
+
+    <div class="citation-text">
+      
+      
+
+      
+        <a href="/papers/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla/" class="citation-title">
+          Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution
+        </a>
+      
+
+      <div class="citation-authors">
+        Pengcheng Huang, Zhenghao Liu, Shixin Ren, Shi Yu, Sijia Yao, Yukun Yan, Chaojun Xiao, Maosong Sun
+
+      </div>
+
+      <div class="citation-details">
+        <span class="citation-publisher">Proceedings of ICLR</span>
+        &nbsp;·&nbsp;
+        <span class="citation-date">2027</span>
+        
+          &nbsp;·&nbsp;<span>已录用</span>
+        
+        
+          <span class="ccf-badge ccf-a">CCF-A</span>
+        
+      </div>
+
+      
+      
+      <div class="citation-description">
+        面向长程 Agent 执行构建端云协同评测基准 EC²-Bench，从任务完成度、资源使用与隐私暴露三个维度系统比较四种协同模式。
+
+      </div>
+      
+
+      
+      <a class="citation-more" href="/papers/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla/" aria-label="查看导读《Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution》">
+        查看导读<span aria-hidden="true">→</span>
+      </a>
+      
+
+      
+
+      
+      
+    </div>
+  </div>
+</div>
+
+<p>完整解读见<a href="https://mp.weixin.qq.com/s/Eyjg1qfjvCQzY06oTZsb-A">公众号原文</a>。</p>]]></content><author><name>NEU-ModelBest数据智能联合实验室</name></author><summary type="html"><![CDATA[近日，实验室两篇论文被 ICLR 录用，分别面向端云协同的 Agent 执行与忠实检索增强生成（RAG）。论文由东北大学与清华大学、面壁智能的研究者共同完成。]]></summary></entry><entry><title type="html">祝贺实验室同学荣获国家奖学金与命名奖学金</title><link href="https://neuir.github.io/2026/12/11/scholarships.html" rel="alternate" type="text/html" title="祝贺实验室同学荣获国家奖学金与命名奖学金" /><published>2026-12-11T00:00:00+08:00</published><updated>2026-12-11T16:32:48+08:00</updated><id>https://neuir.github.io/2026/12/11/scholarships</id><content type="html" xml:base="https://neuir.github.io/2026/12/11/scholarships.html"><![CDATA[<p>近日，实验室博士研究生<strong>黄鹏程</strong>、硕士研究生<strong>辛海东</strong>荣获<strong>2026 年研究生国家奖学金</strong>，硕士研究生<strong>季伊凡</strong>荣获<strong>2025–2026 学年苏州工业园区奖学金</strong>。热烈祝贺！</p>
 
 <p>根据学院<a href="/files/awards/2026/scholarship-evaluation-policy-2025.pdf">《研究生奖学金评定实施方案（试行）》</a>，研究生国家奖学金与命名奖学金面向学习成绩优异、科研能力显著、发展潜力突出的研究生。评选坚持公平、公正、公开的原则，综合考察思想政治与日常表现、学习科研等情况，经学生申请、学院评审和结果公示等程序进行。</p>
 
@@ -832,748 +1038,4 @@
   
 </figure>
 
-<p><strong>原文链接：</strong> <a href="https://mp.weixin.qq.com/s/XipNMVNO3yo9aFjg3BxE8A">面壁智能联合东北大学：共建数据智能联合实验室</a></p>]]></content><author><name>面壁智能</name></author><summary type="html"><![CDATA[近日，面壁智能与东北大学计算机科学与工程学院在沈阳正式签署产学研战略合作框架协议，双方共建“数据智能联合实验室”。]]></summary></entry><entry><title type="html">实验室 13 篇论文被 ACL 2026 录用</title><link href="https://neuir.github.io/2026/04/06/post.html" rel="alternate" type="text/html" title="实验室 13 篇论文被 ACL 2026 录用" /><published>2026-04-06T00:00:00+08:00</published><updated>2026-11-30T22:42:12+08:00</updated><id>https://neuir.github.io/2026/04/06/post</id><content type="html" xml:base="https://neuir.github.io/2026/04/06/post.html"><![CDATA[<p>实验室共有 13 篇论文被第 64 届计算语言学协会年会（ACL 2026）录用，其中主会 7 篇、Findings 6 篇。</p>
-
-<p>ACL 年会是自然语言处理领域历史最久、影响力最大的学术会议（CCF-A 类），第 64 届于 2026 年 7 月 2 日至 7 日在美国加利福尼亚州圣迭戈举行。加上本届，实验室在 ACL 主会与 Findings 累计发表论文 28 篇。</p>
-
-<p>本届录用的 13 篇论文可以分成五组：</p>
-
-<ul>
-  <li><strong>检索增强的可信与记忆</strong>：CheckRLM 检验检索增强推理中”知识”与”思考”是否一致，定位并纠正推理链里的事实性错误；MetaMem 让模型的元记忆随交互演化，提升长程知识利用能力。</li>
-  <li><strong>长上下文与推理效率</strong>：Chunks as Arms 把长上下文分块当作多臂老虎机的”臂”来采样偏好数据；HqeKV 对长上下文推理的 KV cache 做混合量化与淘汰；两篇长链推理蒸馏工作分别从错误感知自反思与自适应前缀对齐入手，让学生模型更稳地习得长思维链。</li>
-  <li><strong>扩散语言模型</strong>：一篇实证分析掩码扩散模型不同解码策略下的偏差来源，一篇揭示其”注意力漂浮”机制，一篇提出语义感知的自适应解码以降低迭代去噪开销。</li>
-  <li><strong>文档与法律理解</strong>：UNIKIE-Bench 评测多模态大模型在真实文档关键信息抽取上的能力，LexRel 构建中文民事案件的法律关系抽取基准。</li>
-  <li><strong>语言即工具</strong>：Lang2Act 让视觉 RAG 通过自涌现的语言工具链完成细粒度视觉推理，摆脱固定的预定义流程；另有分组投票式评判策略缓解 LLM-as-a-Judge 的判断偏好偏差。</li>
-</ul>
-
-<h2 id="主会论文">主会论文</h2>
-
-<div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference 已发表 published">
-    
-    
-    <a class="citation-image" data-lightbox="" href="/images/projects/lexrel.webp" aria-label="放大《LexRel: Benchmarking Legal Relation Extraction for Chinese Civil Cases》配图">
-      <img src="/images/projects/lexrel.webp" alt="LexRel: Benchmarking Legal Relation Extraction for Chinese Civil Cases" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
-    </a>
-    
-
-    <div class="citation-text">
-      
-      
-
-      
-        <a href="/papers/lexrel-benchmarking-legal-relation-extraction-for-chinese-civil/" class="citation-title">
-          LexRel: Benchmarking Legal Relation Extraction for Chinese Civil Cases
-        </a>
-      
-
-      <div class="citation-authors">
-        Yida Cai, Ranjuexiao Hu, Huiyuan Xie, Chenyang Li, Yun Liu, Yuxiao Ye, Zhenghao Liu, Weixing Shen, Zhiyuan Liu
-
-      </div>
-
-      <div class="citation-details">
-        <span class="citation-publisher">Proceedings of ACL</span>
-        &nbsp;·&nbsp;
-        <span class="citation-date">2026</span>
-        
-        
-          <span class="ccf-badge ccf-a">CCF-A</span>
-        
-      </div>
-
-      
-      
-      <div class="citation-description">
-        构建 LexRel 基准，面向中文民事案件做法律关系抽取，填补法律 AI 在该任务上的数据空白。
-
-      </div>
-      
-
-      
-      <a class="citation-more" href="/papers/lexrel-benchmarking-legal-relation-extraction-for-chinese-civil/" aria-label="查看导读《LexRel: Benchmarking Legal Relation Extraction for Chinese Civil Cases》">
-        查看导读<span aria-hidden="true">→</span>
-      </a>
-      
-
-      
-
-      
-      
-    </div>
-  </div>
-</div>
-
-<div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference 已发表 published">
-    
-    
-    <a class="citation-image" data-lightbox="" href="/images/projects/palign.webp" aria-label="放大《Long-Chain Reasoning Distillation via Adaptive Prefix Alignment》配图">
-      <img src="/images/projects/palign.webp" alt="Long-Chain Reasoning Distillation via Adaptive Prefix Alignment" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
-    </a>
-    
-
-    <div class="citation-text">
-      
-      
-
-      
-        <a href="/papers/long-chain-reasoning-distillation-via-adaptive-prefix-alignment/" class="citation-title">
-          Long-Chain Reasoning Distillation via Adaptive Prefix Alignment
-        </a>
-      
-
-      <div class="citation-authors">
-        Zhenghao Liu, Zhuoyang Wu, Xinze Li, Yukun Yan, Shuo Wang, Zulong Chen, Yu Gu, Ge Yu, Maosong Sun
-
-      </div>
-
-      <div class="citation-details">
-        <span class="citation-publisher">Proceedings of ACL</span>
-        &nbsp;·&nbsp;
-        <span class="citation-date">2026</span>
-        
-        
-          <span class="ccf-badge ccf-a">CCF-A</span>
-        
-      </div>
-
-      
-      
-      <div class="citation-description">
-        用自适应前缀对齐改进长链推理蒸馏，缓解师生模型前缀分布不一致导致的蒸馏损失。
-
-      </div>
-      
-
-      
-      <a class="citation-more" href="/papers/long-chain-reasoning-distillation-via-adaptive-prefix-alignment/" aria-label="查看导读《Long-Chain Reasoning Distillation via Adaptive Prefix Alignment》">
-        查看导读<span aria-hidden="true">→</span>
-      </a>
-      
-
-      
-
-      
-      
-    </div>
-  </div>
-</div>
-
-<div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference 已发表 published">
-    
-    
-    <a class="citation-image" data-lightbox="" href="/images/projects/ada-dlm.webp" aria-label="放大《Towards Efficient and Effective Diffusion Language Model Inference via Semantic-Aware Adaptive Denoising》配图">
-      <img src="/images/projects/ada-dlm.webp" alt="Towards Efficient and Effective Diffusion Language Model Inference via Semantic-Aware Adaptive Denoising" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
-    </a>
-    
-
-    <div class="citation-text">
-      
-      
-
-      
-        <a href="/papers/towards-efficient-and-effective-diffusion-language-model-inferen/" class="citation-title">
-          Towards Efficient and Effective Diffusion Language Model Inference via Semantic-Aware Adaptive Denoising
-        </a>
-      
-
-      <div class="citation-authors">
-        Fan Li, Yu Gu, Zhigang Wang, Fangling Leng, Zhenghao Liu, Ge Yu
-
-      </div>
-
-      <div class="citation-details">
-        <span class="citation-publisher">Proceedings of ACL</span>
-        &nbsp;·&nbsp;
-        <span class="citation-date">2026</span>
-        
-        
-          <span class="ccf-badge ccf-a">CCF-A</span>
-        
-      </div>
-
-      
-      
-      <div class="citation-description">
-        提出语义感知的自适应解码策略，降低扩散语言模型迭代去噪的推理开销。
-
-      </div>
-      
-
-      
-      <a class="citation-more" href="/papers/towards-efficient-and-effective-diffusion-language-model-inferen/" aria-label="查看导读《Towards Efficient and Effective Diffusion Language Model Inference via Semantic-Aware Adaptive Denoising》">
-        查看导读<span aria-hidden="true">→</span>
-      </a>
-      
-
-      
-
-      
-      
-    </div>
-  </div>
-</div>
-
-<div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference 已发表 published">
-    
-    
-    <a class="citation-image" data-lightbox="" href="/images/projects/uncode.webp" aria-label="放大《Empirical Analysis of Decoding Biases in Masked Diffusion Models》配图">
-      <img src="/images/projects/uncode.webp" alt="Empirical Analysis of Decoding Biases in Masked Diffusion Models" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
-    </a>
-    
-
-    <div class="citation-text">
-      
-      
-
-      
-        <a href="/papers/empirical-analysis-of-decoding-biases-in-masked-diffusion-models/" class="citation-title">
-          Empirical Analysis of Decoding Biases in Masked Diffusion Models
-        </a>
-      
-
-      <div class="citation-authors">
-        Pengcheng Huang, Tianming Liu, Zhenghao Liu, Yukun Yan, Shuo Wang, Tong Xiao, Zulong Chen, Maosong Sun
-
-      </div>
-
-      <div class="citation-details">
-        <span class="citation-publisher">Proceedings of ACL</span>
-        &nbsp;·&nbsp;
-        <span class="citation-date">2026</span>
-        
-        
-          <span class="ccf-badge ccf-a">CCF-A</span>
-        
-      </div>
-
-      
-      
-      <div class="citation-description">
-        实证分析掩码扩散模型在不同解码策略下的偏差来源，为这类非自回归生成模型给出更稳健的解码方案。
-
-      </div>
-      
-
-      
-      <a class="citation-more" href="/papers/empirical-analysis-of-decoding-biases-in-masked-diffusion-models/" aria-label="查看导读《Empirical Analysis of Decoding Biases in Masked Diffusion Models》">
-        查看导读<span aria-hidden="true">→</span>
-      </a>
-      
-
-      
-
-      
-      
-    </div>
-  </div>
-</div>
-
-<div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference 已发表 published">
-    
-    
-    <a class="citation-image" data-lightbox="" href="/images/projects/unikiebench.webp" aria-label="放大《UNIKIE-BENCH: Benchmarking Large Multimodal Models for Key Information Extraction in Visual Documents》配图">
-      <img src="/images/projects/unikiebench.webp" alt="UNIKIE-BENCH: Benchmarking Large Multimodal Models for Key Information Extraction in Visual Documents" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
-    </a>
-    
-
-    <div class="citation-text">
-      
-      
-
-      
-        <a href="/papers/unikie-bench-benchmarking-large-multimodal-models-for-key-inform/" class="citation-title">
-          UNIKIE-BENCH: Benchmarking Large Multimodal Models for Key Information Extraction in Visual Documents
-        </a>
-      
-
-      <div class="citation-authors">
-        Yifan Ji, Zhipeng Xu, Zhenghao Liu, Zulong Chen, Qian Zhang, Zhibo Yang, Junyang Lin, Yu Gu, Ge Yu, Maosong Sun
-
-      </div>
-
-      <div class="citation-details">
-        <span class="citation-publisher">Proceedings of ACL</span>
-        &nbsp;·&nbsp;
-        <span class="citation-date">2026</span>
-        
-        
-          <span class="ccf-badge ccf-a">CCF-A</span>
-        
-      </div>
-
-      
-      
-      <div class="citation-description">
-        构建 UNIKIE-Bench，系统评测多模态大模型在真实文档关键信息抽取任务上的能力。
-
-      </div>
-      
-
-      
-      <a class="citation-more" href="/papers/unikie-bench-benchmarking-large-multimodal-models-for-key-inform/" aria-label="查看导读《UNIKIE-BENCH: Benchmarking Large Multimodal Models for Key Information Extraction in Visual Documents》">
-        查看导读<span aria-hidden="true">→</span>
-      </a>
-      
-
-      
-
-      
-      
-    </div>
-  </div>
-</div>
-
-<div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference 已发表 published">
-    
-    
-    <a class="citation-image" data-lightbox="" href="/images/projects/longmabpo.webp" aria-label="放大《Chunks as Arms: Multi-Armed Bandit-Guided Sampling for Long-Context LLM Preference Optimization》配图">
-      <img src="/images/projects/longmabpo.webp" alt="Chunks as Arms: Multi-Armed Bandit-Guided Sampling for Long-Context LLM Preference Optimization" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
-    </a>
-    
-
-    <div class="citation-text">
-      
-      
-
-      
-        <a href="/papers/chunks-as-arms-multi-armed-bandit-guided-sampling-for-long-conte/" class="citation-title">
-          Chunks as Arms: Multi-Armed Bandit-Guided Sampling for Long-Context LLM Preference Optimization
-        </a>
-      
-
-      <div class="citation-authors">
-        Shaohua Duan, Pengcheng Huang, Xinze Li, Zhenghao Liu, Xiaoyuan Yi, Yukun Yan, Shuo Wang, Yu Gu, Ge Yu, Maosong Sun
-
-      </div>
-
-      <div class="citation-details">
-        <span class="citation-publisher">Proceedings of ACL</span>
-        &nbsp;·&nbsp;
-        <span class="citation-date">2026</span>
-        
-        
-          <span class="ccf-badge ccf-a">CCF-A</span>
-        
-      </div>
-
-      
-      
-      <div class="citation-description">
-        把长上下文分块视为多臂老虎机中的“臂”，用 bandit 采样构造偏好数据，优化长上下文 LLM 的对齐效果。
-
-      </div>
-      
-
-      
-      <a class="citation-more" href="/papers/chunks-as-arms-multi-armed-bandit-guided-sampling-for-long-conte/" aria-label="查看导读《Chunks as Arms: Multi-Armed Bandit-Guided Sampling for Long-Context LLM Preference Optimization》">
-        查看导读<span aria-hidden="true">→</span>
-      </a>
-      
-
-      
-
-      
-      
-    </div>
-  </div>
-</div>
-
-<div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference 已发表 published">
-    
-    
-    <a class="citation-image" data-lightbox="" href="/images/projects/checkrlm.webp" aria-label="放大《CheckRLM: Effective Knowledge-Thought Coherence Checking in Retrieval-Augmented Reasoning》配图">
-      <img src="/images/projects/checkrlm.webp" alt="CheckRLM: Effective Knowledge-Thought Coherence Checking in Retrieval-Augmented Reasoning" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
-    </a>
-    
-
-    <div class="citation-text">
-      
-      
-
-      
-        <a href="/papers/checkrlm-effective-knowledge-thought-coherence-checking-in-retri/" class="citation-title">
-          CheckRLM: Effective Knowledge-Thought Coherence Checking in Retrieval-Augmented Reasoning
-        </a>
-      
-
-      <div class="citation-authors">
-        Dingling Xu, Ruobing Wang, Qingfei Zhao, Yukun Yan, Zhichun Wang, Daren Zha, Shi Yu, Zhenghao Liu, Shuo Wang, Xu Han, Maosong Sun
-
-      </div>
-
-      <div class="citation-details">
-        <span class="citation-publisher">Proceedings of ACL</span>
-        &nbsp;·&nbsp;
-        <span class="citation-date">2026</span>
-        
-        
-          <span class="ccf-badge ccf-a">CCF-A</span>
-        
-      </div>
-
-      
-      
-      <div class="citation-description">
-        提出 CheckRLM，检验推理语言模型中知识与推理链的一致性，定位并纠正推理过程中的事实性错误。
-
-      </div>
-      
-
-      
-      <a class="citation-more" href="/papers/checkrlm-effective-knowledge-thought-coherence-checking-in-retri/" aria-label="查看导读《CheckRLM: Effective Knowledge-Thought Coherence Checking in Retrieval-Augmented Reasoning》">
-        查看导读<span aria-hidden="true">→</span>
-      </a>
-      
-
-      
-
-      
-      
-    </div>
-  </div>
-</div>
-
-<h2 id="findings-论文">Findings 论文</h2>
-
-<div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference 已发表 published">
-    
-    
-    <a class="citation-image" data-lightbox="" href="/images/projects/lang2act.webp" aria-label="放大《Lang2Act: Fine-Grained Visual Reasoning through Self-Emergent Linguistic Toolchains》配图">
-      <img src="/images/projects/lang2act.webp" alt="Lang2Act: Fine-Grained Visual Reasoning through Self-Emergent Linguistic Toolchains" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
-    </a>
-    
-
-    <div class="citation-text">
-      
-      
-
-      
-        <a href="/papers/lang2act-fine-grained-visual-reasoning-through-self-emergent-lin/" class="citation-title">
-          Lang2Act: Fine-Grained Visual Reasoning through Self-Emergent Linguistic Toolchains
-        </a>
-      
-
-      <div class="citation-authors">
-        Yuqi Xiong, Chunyi Peng, Zhipeng Xu, Zhenghao Liu, Zulong Chen, Yukun Yan, Shuo Wang, Yu Gu, Ge Yu
-
-      </div>
-
-      <div class="citation-details">
-        <span class="citation-publisher">Proceedings of ACL (Findings)</span>
-        &nbsp;·&nbsp;
-        <span class="citation-date">2026</span>
-        
-        
-          <span class="ccf-badge ccf-a">CCF-A</span>
-        
-      </div>
-
-      
-      
-      <div class="citation-description">
-        提出 Lang2Act，让视觉 RAG 通过自涌现的语言工具链完成细粒度视觉推理，摆脱固定的预定义流程。
-
-      </div>
-      
-
-      
-      <a class="citation-more" href="/papers/lang2act-fine-grained-visual-reasoning-through-self-emergent-lin/" aria-label="查看导读《Lang2Act: Fine-Grained Visual Reasoning through Self-Emergent Linguistic Toolchains》">
-        查看导读<span aria-hidden="true">→</span>
-      </a>
-      
-
-      
-
-      
-      
-    </div>
-  </div>
-</div>
-
-<div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference 已发表 published">
-    
-    
-    <a class="citation-image" data-lightbox="" href="/images/projects/dai2026revealing.webp" aria-label="放大《Revealing the Attention Floating Mechanism in Masked Diffusion Models》配图">
-      <img src="/images/projects/dai2026revealing.webp" alt="Revealing the Attention Floating Mechanism in Masked Diffusion Models" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
-    </a>
-    
-
-    <div class="citation-text">
-      
-      
-
-      
-        <a href="/papers/revealing-the-attention-floating-mechanism-in-masked-diffusion-m/" class="citation-title">
-          Revealing the Attention Floating Mechanism in Masked Diffusion Models
-        </a>
-      
-
-      <div class="citation-authors">
-        Xin Dai, Pengcheng Huang, Zhenghao Liu, Shuo Wang, Yukun Yan, Chaojun Xiao, Yu Gu, Ge Yu, Maosong Sun
-
-      </div>
-
-      <div class="citation-details">
-        <span class="citation-publisher">Proceedings of ACL (Findings)</span>
-        &nbsp;·&nbsp;
-        <span class="citation-date">2026</span>
-        
-        
-          <span class="ccf-badge ccf-a">CCF-A</span>
-        
-      </div>
-
-      
-      
-      <div class="citation-description">
-        揭示掩码扩散模型中的“注意力漂浮”机制，解释其双向注意力与去噪过程的行为特性。
-
-      </div>
-      
-
-      
-      <a class="citation-more" href="/papers/revealing-the-attention-floating-mechanism-in-masked-diffusion-m/" aria-label="查看导读《Revealing the Attention Floating Mechanism in Masked Diffusion Models》">
-        查看导读<span aria-hidden="true">→</span>
-      </a>
-      
-
-      
-
-      
-      
-    </div>
-  </div>
-</div>
-
-<div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference 已发表 published">
-    
-    
-    <a class="citation-image" data-lightbox="" href="/images/projects/metamem.webp" aria-label="放大《MetaMem: Evolving Meta-Memory for Knowledge Utilization through Self-Reflective Symbolic Optimization》配图">
-      <img src="/images/projects/metamem.webp" alt="MetaMem: Evolving Meta-Memory for Knowledge Utilization through Self-Reflective Symbolic Optimization" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
-    </a>
-    
-
-    <div class="citation-text">
-      
-      
-
-      
-        <a href="/papers/metamem-evolving-meta-memory-for-knowledge-utilization-through-s/" class="citation-title">
-          MetaMem: Evolving Meta-Memory for Knowledge Utilization through Self-Reflective Symbolic Optimization
-        </a>
-      
-
-      <div class="citation-authors">
-        Haidong Xin, Xinze Li, Zhenghao Liu, Yukun Yan, Shuo Wang, Cheng Yang, Yu Gu, Ge Yu, Maosong Sun
-
-      </div>
-
-      <div class="citation-details">
-        <span class="citation-publisher">Proceedings of ACL (Findings)</span>
-        &nbsp;·&nbsp;
-        <span class="citation-date">2026</span>
-        
-        
-          <span class="ccf-badge ccf-a">CCF-A</span>
-        
-      </div>
-
-      
-      
-      <div class="citation-description">
-        提出 MetaMem，用自我反思与符号优化让大模型的元记忆随交互不断演化，提升长程知识利用能力。
-
-      </div>
-      
-
-      
-      <a class="citation-more" href="/papers/metamem-evolving-meta-memory-for-knowledge-utilization-through-s/" aria-label="查看导读《MetaMem: Evolving Meta-Memory for Knowledge Utilization through Self-Reflective Symbolic Optimization》">
-        查看导读<span aria-hidden="true">→</span>
-      </a>
-      
-
-      
-
-      
-      
-    </div>
-  </div>
-</div>
-
-<div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference 已发表 published">
-    
-    
-    <a class="citation-image" data-lightbox="" href="/images/projects/hqekv.webp" aria-label="放大《HqeKV: Towards Hybrid Quantization and Eviction for KV Cache in Long-Context LLM Inference》配图">
-      <img src="/images/projects/hqekv.webp" alt="HqeKV: Towards Hybrid Quantization and Eviction for KV Cache in Long-Context LLM Inference" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
-    </a>
-    
-
-    <div class="citation-text">
-      
-      
-
-      
-        <a href="/papers/hqekv-towards-hybrid-quantization-and-eviction-for-kv-cache-in-l/" class="citation-title">
-          HqeKV: Towards Hybrid Quantization and Eviction for KV Cache in Long-Context LLM Inference
-        </a>
-      
-
-      <div class="citation-authors">
-        He Wang, Yu Gu, Fangfang Li, Zhigang Wang, Zhenghao Liu, Ning Wang, Xiaohua Li, Ge Yu
-
-      </div>
-
-      <div class="citation-details">
-        <span class="citation-publisher">Proceedings of ACL (Findings)</span>
-        &nbsp;·&nbsp;
-        <span class="citation-date">2026</span>
-        
-        
-          <span class="ccf-badge ccf-a">CCF-A</span>
-        
-      </div>
-
-      
-      
-      <div class="citation-description">
-        提出 HqeKV，对长上下文推理中的 KV cache 做混合量化与淘汰，在显存受限时仍保持推理效果。
-
-      </div>
-      
-
-      
-      <a class="citation-more" href="/papers/hqekv-towards-hybrid-quantization-and-eviction-for-kv-cache-in-l/" aria-label="查看导读《HqeKV: Towards Hybrid Quantization and Eviction for KV Cache in Long-Context LLM Inference》">
-        查看导读<span aria-hidden="true">→</span>
-      </a>
-      
-
-      
-
-      
-      
-    </div>
-  </div>
-</div>
-
-<div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference 已发表 published">
-    
-    
-    <a class="citation-image" data-lightbox="" href="/images/projects/orion.webp" aria-label="放大《Enhancing Long-Chain Reasoning Distillation through Error-Aware Self-Reflection》配图">
-      <img src="/images/projects/orion.webp" alt="Enhancing Long-Chain Reasoning Distillation through Error-Aware Self-Reflection" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
-    </a>
-    
-
-    <div class="citation-text">
-      
-      
-
-      
-        <a href="/papers/enhancing-long-chain-reasoning-distillation-through-error-aware/" class="citation-title">
-          Enhancing Long-Chain Reasoning Distillation through Error-Aware Self-Reflection
-        </a>
-      
-
-      <div class="citation-authors">
-        Zhuoyang Wu, Xinze Li, Zhenghao Liu, Yukun Yan, Zhiyuan Liu, Minghe Yu, Cheng Yang, Yu Gu, Ge Yu, Maosong Sun
-
-      </div>
-
-      <div class="citation-details">
-        <span class="citation-publisher">Proceedings of ACL (Findings)</span>
-        &nbsp;·&nbsp;
-        <span class="citation-date">2026</span>
-        
-        
-          <span class="ccf-badge ccf-a">CCF-A</span>
-        
-      </div>
-
-      
-      
-      <div class="citation-description">
-        通过错误感知的自我反思增强长链推理蒸馏，让学生模型更稳定地习得长思维链能力。
-
-      </div>
-      
-
-      
-      <a class="citation-more" href="/papers/enhancing-long-chain-reasoning-distillation-through-error-aware/" aria-label="查看导读《Enhancing Long-Chain Reasoning Distillation through Error-Aware Self-Reflection》">
-        查看导读<span aria-hidden="true">→</span>
-      </a>
-      
-
-      
-
-      
-      
-    </div>
-  </div>
-</div>
-
-<div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference 已发表 published">
-    
-    
-    <a class="citation-image" data-lightbox="" href="/images/projects/genii.webp" aria-label="放大《Mitigating Judgment Preference Bias in Large Language Models through Group-Based Polling》配图">
-      <img src="/images/projects/genii.webp" alt="Mitigating Judgment Preference Bias in Large Language Models through Group-Based Polling" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
-    </a>
-    
-
-    <div class="citation-text">
-      
-      
-
-      
-        <a href="/papers/mitigating-judgment-preference-bias-in-large-language-models-thr/" class="citation-title">
-          Mitigating Judgment Preference Bias in Large Language Models through Group-Based Polling
-        </a>
-      
-
-      <div class="citation-authors">
-        Shuliang Liu, Zhipeng Xu, Zhenghao Liu, Yukun Yan, Minghe Yu, Yu Gu, Chong Chen, Huiyuan Xie, Ge Yu
-
-      </div>
-
-      <div class="citation-details">
-        <span class="citation-publisher">Proceedings of ACL (Findings)</span>
-        &nbsp;·&nbsp;
-        <span class="citation-date">2026</span>
-        
-        
-          <span class="ccf-badge ccf-a">CCF-A</span>
-        
-      </div>
-
-      
-      
-      <div class="citation-description">
-        提出分组投票式评判策略，缓解 LLM-as-a-Judge 中普遍存在的判断偏好偏差。
-
-      </div>
-      
-
-      
-      <a class="citation-more" href="/papers/mitigating-judgment-preference-bias-in-large-language-models-thr/" aria-label="查看导读《Mitigating Judgment Preference Bias in Large Language Models through Group-Based Polling》">
-        查看导读<span aria-hidden="true">→</span>
-      </a>
-      
-
-      
-
-      
-      
-    </div>
-  </div>
-</div>]]></content><author><name>NEU-ModelBest数据智能联合实验室</name></author><summary type="html"><![CDATA[实验室共有 13 篇论文被第 64 届计算语言学协会年会（ACL 2026）录用，其中主会 7 篇、Findings 6 篇。]]></summary></entry></feed>
+<p><strong>原文链接：</strong> <a href="https://mp.weixin.qq.com/s/XipNMVNO3yo9aFjg3BxE8A">面壁智能联合东北大学：共建数据智能联合实验室</a></p>]]></content><author><name>面壁智能</name></author><summary type="html"><![CDATA[近日，面壁智能与东北大学计算机科学与工程学院在沈阳正式签署产学研战略合作框架协议，双方共建“数据智能联合实验室”。]]></summary></entry></feed>

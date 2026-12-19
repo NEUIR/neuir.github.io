@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-dark="false">
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  
+<script id="site-analytics-config" type="application/json">
+{"measurementId":"G-MSPTXQ8JYC","hosts":["neuir.github.io"],"production":true,"vitalsPath":"/assets/vendor/web-vitals.js?v=bc7a1a0cc6e0"}
+</script>
+
+
+  <meta name="msvalidate.01" content="72800B99BA25F3B0009154F1A5B5BC7B">
+<meta name="google-site-verification" content="3QwvtSnijNkBxDkHtEfZIU_4Pgm9e7gRnk3vpVym7uY">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution | NEU-ModelBest数据智能联合实验室</title>
+<link rel="icon" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="canonical" href="https://neuir.github.io/papers/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla/">
+<link rel="alternate" type="application/atom+xml" href="https://neuir.github.io/feed.xml" title="NEU-ModelBest数据智能联合实验室">
+
+<meta name="title" content="Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution | NEU-ModelBest数据智能联合实验室">
+<meta name="description" content="面向长程 Agent 执行构建端云协同评测基准 EC²-Bench，从任务完成度、资源使用与隐私暴露三个维度系统比较四种协同模式。">
+<meta property="og:title" content="Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution | NEU-ModelBest数据智能联合实验室">
+<meta property="og:site_name" content="NEU-ModelBest数据智能联合实验室">
+<meta property="og:description" content="面向长程 Agent 执行构建端云协同评测基准 EC²-Bench，从任务完成度、资源使用与隐私暴露三个维度系统比较四种协同模式。">
+<meta property="og:url" content="https://neuir.github.io/papers/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla/">
+<meta property="og:image" content="https://neuir.github.io/images/projects/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla.webp">
+<meta property="og:locale" content="zh_CN">
+
+<meta name="twitter:title" content="Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution | NEU-ModelBest数据智能联合实验室">
+<meta name="twitter:description" content="面向长程 Agent 执行构建端云协同评测基准 EC²-Bench，从任务完成度、资源使用与隐私暴露三个维度系统比较四种协同模式。">
+<meta name="twitter:url" content="https://neuir.github.io/papers/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://neuir.github.io/images/projects/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla.webp">
+
+
+  <meta property="og:type" content="website">
+
+
+
+<script type="application/ld+json">{
+    "@context": "https://schema.org",
+    
+      "@type": "WebPage",
+    
+    "name": "Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution | NEU-ModelBest数据智能联合实验室",
+    "description": "面向长程 Agent 执行构建端云协同评测基准 EC²-Bench，从任务完成度、资源使用与隐私暴露三个维度系统比较四种协同模式。",
+    "headline": "Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution",
+    "image": "https://neuir.github.io/images/projects/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla.webp",
+    "publisher": {
+      "@type": "Organization",
+      "name": "NEU-ModelBest数据智能联合实验室",
+      "logo": { "@type": "ImageObject", "url": "https://neuir.github.io/images/logo.webp" }
+    },
+    "url": "https://neuir.github.io/papers/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla/"
+  }</script>
+
+  <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2?v=b0a8ad37ac45" as="font" type="font/woff2" crossorigin>
+
+
+
+  <link href="/assets/css/site.css?v=2bf5fa91c17b" rel="stylesheet">
+
+  <script>
+  // Restore the theme before painting without a blocking network request.
+  try {
+    document.documentElement.dataset.dark = window.localStorage.getItem("dark-mode") === "true" ? "true" : "false";
+  } catch {
+    document.documentElement.dataset.dark = "false";
+  }
+</script>
+
+<script src="/assets/js/site.js?v=31f57ad00d27" defer></script>
+
+
+
+</head>
+
+  <body>
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    
+
+
+
+
+
+
+
+
+<header class="background" style="--image: url('/images/thumbnails/backgrounds/school-1920.webp'); --image-small: url('/images/thumbnails/backgrounds/school-960.webp')" data-dark="true">
+  <a href="/" class="home" data-tooltip="首页">
+    
+      <span class="logo">
+        
+          <img src="/images/logo-160.webp" alt="" width="500" height="500" decoding="async" loading="eager" srcset="/images/logo-160.webp 160w, /images/logo-320.webp 320w" sizes="(max-width: 640px) 32px, 40px">
+        
+      </span>
+    
+    
+      <span class="title-text">
+        
+          <span class="title"><span>NEU-ModelBest</span>数据智能联合实验室</span>
+        
+        
+          <span class="subtitle">NEU-ModelBest Data Intelligence Joint Lab</span>
+        
+      </span>
+    
+  </a>
+
+  
+
+  <button class="nav-toggle" type="button" aria-label="显示或隐藏导航" aria-expanded="false" aria-controls="primary-navigation"></button>
+
+  <nav id="primary-navigation" aria-label="主导航">
+    
+    
+    
+    
+      <a href="/research/" aria-current="location">
+        论文发表
+      </a>
+    
+      <a href="/grants/">
+        承研项目
+      </a>
+    
+      <a href="/patents/">
+        专利与获奖
+      </a>
+    
+      <a href="/team/">
+        团队成员
+      </a>
+    
+      <a href="/projects/">
+        开源项目
+      </a>
+    
+      <a href="/news/">
+        最新动态
+      </a>
+    
+      <a href="/contact/">
+        加入我们
+      </a>
+    
+  </nav>
+  <noscript><style>
+    .nav-toggle { display: none !important; }
+    #primary-navigation { display: flex !important; }
+    @media (max-width: 60rem) {
+      header:not([data-big]) { position: relative !important; flex-wrap: wrap; }
+      header:not([data-big]) #primary-navigation {
+        position: static;
+        flex-flow: row wrap;
+        width: 100%;
+        justify-content: center;
+        max-height: none;
+        box-shadow: none;
+      }
+    }
+  </style></noscript>
+</header>
+
+    <main id="main-content" tabindex="-1">
+      
+
+
+
+
+  
+  
+  
+
+  <section class="background" data-size="page">
+    <nav class="post-breadcrumb" aria-label="面包屑导航">
+  <a href="/">首页</a>
+  <i class="icon fa-solid fa-angle-right" aria-hidden="true"></i>
+  
+    <a href="/research/">论文发表</a>
+    <i class="icon fa-solid fa-angle-right" aria-hidden="true"></i>
+  
+  <span aria-current="page">Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution</span>
+</nav>
+
+
+<article class="paper-page">
+  <h1 class="paper-title">Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution</h1>
+
+  <p class="paper-authors">
+    Pengcheng Huang, Zhenghao Liu, Shixin Ren, Shi Yu, Sijia Yao, Yukun Yan, Chaojun Xiao, Maosong Sun
+  </p>
+
+  <p class="paper-meta">
+    <span>Proceedings of ICLR</span>
+    <span>2027</span>
+    <span>已录用</span>
+    
+      <span class="ccf-badge ccf-a">CCF-A</span>
+    
+  </p>
+
+  
+  <p class="paper-summary">面向长程 Agent 执行构建端云协同评测基准 EC²-Bench，从任务完成度、资源使用与隐私暴露三个维度系统比较四种协同模式。</p>
+  
+
+  
+  <div class="paper-note">
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">01</span>研究背景</h2>
+      <p>边缘侧推理开销低、数据留在本地，但模型能力有限；云端模型能力更强，却要把数据传上云、付出调用成本并带来隐私暴露。随着 Agent 进入长程任务，云参与不再是每个查询决定一次，而是穿插在整段执行轨迹之中，这种轨迹级影响此前缺乏系统研究。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">02</span>研究内容</h2>
+      <p>构建 EC²-Bench：包含 128 个可执行的数字工作区 Agent 任务，覆盖邮件、日历、文档等多步交互，其中 100 个任务带细粒度敏感信息标注；沿任务完成度、资源使用（云端 token 与成本、边缘算力）、隐私暴露三个维度统一评测，并比较查询级路由、逐步路由、边缘控制的云委托、边缘控制的云顾问四种协同模式。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">03</span>实验结果</h2>
+      <p>以 Qwen3.5-2B 为边缘模型，逐步路由把任务完成度从 12.75 提升到 39.97，而云端成本仅为纯云执行的 22.7%；边缘模型换成 Qwen3.7-Plus 后最佳协同完成度达 76.84，接近纯云 GLM-5.3 的 82.70，策略间完成度差距从 25.22% 收窄到 3.67%，但隐私暴露差距仍达 66.23%。</p>
+    </div>
+    
+
+    
+    <div class="paper-note-block">
+      <h2>
+<span class="paper-note-index">04</span>亮点</h2>
+      <p>系统刻画长程 Agent 执行中的端云协同；统一评测任务完成度、资源使用与隐私暴露；发现边缘能力增强后协同重心上移，云调用决策与指令遵循是决定协同效果的关键边缘能力。</p>
+    </div>
+    
+  </div>
+  
+
+  <div class="paper-actions">
+    
+    <a class="paper-action paper-action-primary" href="https://arxiv.org/abs/2610.17816" target="_blank" rel="noopener">
+      论文原文 →
+    </a>
+    
+    
+    <a class="paper-action paper-action-ghost" data-paper-return href="/research/">← 返回论文列表</a>
+  </div>
+</article>
+  </section>
+
+
+    </main>
+    
+
+
+
+
+<footer class="background" style="--image: url('/images/school-footer.webp'); --image-small: url('/images/school-footer.webp')" data-dark="true" data-size="wide">
+  <div class="footer-text">
+    <span>© 2026 NEU-ModelBest数据智能联合实验室</span>
+    <span class="footer-divider" aria-hidden="true">|</span>
+    <span>辽宁省沈阳市浑南区创新路 195 号</span>
+    <span class="footer-divider" aria-hidden="true">|</span>
+    <span>邮编：110169</span>
+  </div>
+
+  <input type="checkbox" class="dark-toggle" data-tooltip="深色模式" aria-label="切换深色模式" oninput="onDarkToggleChange(event)">
+</footer>
+
+  </body>
+</html>
