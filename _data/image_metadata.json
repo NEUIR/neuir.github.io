@@ -375,6 +375,10 @@
     "width": 1200,
     "height": 750
   },
+  "images/projects/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla.webp": {
+    "width": 1080,
+    "height": 608
+  },
   "images/projects/entity-retrieval.webp": {
     "width": 1202,
     "height": 532
@@ -602,6 +606,10 @@
   "images/projects/single.webp": {
     "width": 1200,
     "height": 750
+  },
+  "images/projects/spark-adaptive-parametric-knowledge-participation-for-faithful-r.webp": {
+    "width": 1080,
+    "height": 331
   },
   "images/projects/staffdeck.webp": {
     "width": 1600,
@@ -1226,6 +1234,22 @@
   "images/thumbnails/projects/edrm-640.webp": {
     "width": 640,
     "height": 400
+  },
+  "images/thumbnails/projects/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla-320.webp": {
+    "width": 320,
+    "height": 180
+  },
+  "images/thumbnails/projects/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla-480.webp": {
+    "width": 480,
+    "height": 270
+  },
+  "images/thumbnails/projects/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla-640.webp": {
+    "width": 640,
+    "height": 360
+  },
+  "images/thumbnails/projects/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla-960.webp": {
+    "width": 960,
+    "height": 540
   },
   "images/thumbnails/projects/entity-retrieval-320.webp": {
     "width": 320,
@@ -2022,6 +2046,22 @@
   "images/thumbnails/projects/single-640.webp": {
     "width": 640,
     "height": 400
+  },
+  "images/thumbnails/projects/spark-adaptive-parametric-knowledge-participation-for-faithful-r-320.webp": {
+    "width": 320,
+    "height": 98
+  },
+  "images/thumbnails/projects/spark-adaptive-parametric-knowledge-participation-for-faithful-r-480.webp": {
+    "width": 480,
+    "height": 147
+  },
+  "images/thumbnails/projects/spark-adaptive-parametric-knowledge-participation-for-faithful-r-640.webp": {
+    "width": 640,
+    "height": 196
+  },
+  "images/thumbnails/projects/spark-adaptive-parametric-knowledge-participation-for-faithful-r-960.webp": {
+    "width": 960,
+    "height": 294
   },
   "images/thumbnails/projects/staffdeck-320.webp": {
     "width": 320,

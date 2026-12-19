@@ -1940,3 +1940,86 @@
   status: published
   description: 让大模型先给问题画一张带空槽的推理草图，再沿草图逐槽检索填空，避免多轮检索反复查同一个侧面。
   mark: fcs2026
+
+- authors:
+  - Pengcheng Huang
+  - Zhenghao Liu
+  - Shixin Ren
+  - Shi Yu
+  - Sijia Yao
+  - Yukun Yan
+  - Chaojun Xiao
+  - Maosong Sun
+  date: '2027-01-01'
+  image: images/projects/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla.webp
+  link: https://arxiv.org/abs/2610.17816
+  publisher: Proceedings of ICLR
+  title: 'Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration
+    in LLM Agent Execution'
+  slug: empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla
+  status: accepted
+  description: 面向长程 Agent 执行构建端云协同评测基准 EC²-Bench，从任务完成度、资源使用与隐私暴露三个维度系统比较四种协同模式。
+  abstract: Edge-cloud collaboration combines the lower inference overhead and greater
+    data locality of edge-side execution with the stronger capabilities of cloud-hosted
+    models. However, as LLM agents increasingly operate in long-horizon scenarios,
+    cloud participation becomes interleaved throughout execution rather than a one-shot
+    decision for each query. Such interleaved participation introduces trajectory-level
+    effects that remain insufficiently understood. To address this gap, we introduce
+    EC2-Bench, a benchmark for evaluating edge-cloud collaboration in long-horizon
+    agent execution. It provides executable digital-workspace agent tasks and a unified
+    evaluation framework covering task performance, resource usage, and privacy exposure.
+    Using this benchmark, we empirically study diverse forms of edge-cloud collaboration.
+    Our study reveals three findings. First, collaboration achieves a favorable balance
+    among task performance, resource usage, and privacy exposure compared with edge-only
+    and cloud-only execution. Second, as edge models become stronger, collaborative
+    execution approaches cloud-only performance, and performance differences across
+    strategies shrink, while privacy exposure remains strongly strategy-dependent.
+    Third, stronger edge capability shifts preferred collaboration from externally
+    controlled cloud participation and direct cloud execution toward more edge-controlled
+    collaboration. Further analyses identify cloud-invocation decision-making and
+    instruction following as important edge-side abilities for effective collaboration.
+    These findings provide a systematic understanding of edge-cloud collaboration
+    in long-horizon agent execution and insights for designing future edge agents
+    that effectively collaborate with cloud models. Code and resources are available
+    at https://github.com/OpenBMB/EC2-Bench.
+  mark: iclr2027
+
+- authors:
+  - Ruochang Li
+  - Pengcheng Huang
+  - Zhenghao Liu
+  - Yukun Yan
+  - Huiyuan Xie
+  - Yu Gu
+  - Ge Yu
+  - Maosong Sun
+  date: '2027-01-01'
+  image: images/projects/spark-adaptive-parametric-knowledge-participation-for-faithful-r.webp
+  link: https://arxiv.org/abs/2606.27786
+  publisher: Proceedings of ICLR
+  title: 'SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented
+    Generation'
+  slug: spark-adaptive-parametric-knowledge-participation-for-faithful-r
+  status: accepted
+  description: 冻结骨干 LLM，用轻量参与策略逐层调制 FFN 介导的参数知识贡献，让模型在知识冲突时更忠实地利用检索证据。
+  abstract: Retrieval-augmented generation (RAG) enhances the faithfulness of large
+    language models (LLMs) by incorporating external knowledge into the generation
+    process. However, conflicts between retrieved context and parametric knowledge
+    can cause LLMs to rely on inconsistent internal knowledge, hindering their ability
+    to faithfully leverage retrieved evidence. Existing approaches mitigate this issue
+    by editing parametric knowledge to resolve such conflicts. However, locating and
+    modifying knowledge encoded in model parameters is challenging and may inadvertently
+    compromise the backbone LLM's capabilities. In this paper, we introduce SPARK,
+    a novel framework that formulates parametric knowledge control as a latent participation
+    policy learning problem, enabling LLMs to adaptively regulate the contribution
+    of parametric knowledge during generation. Specifically, SPARK introduces a lightweight
+    participation policy that dynamically modulates the contribution of FFN-mediated
+    parametric knowledge while keeping the backbone LLM frozen. The participation
+    policy is optimized with a faithfulness-oriented reward, enabling fine-grained
+    control over parametric knowledge participation during generation. Extensive experiments
+    on six datasets validate the effectiveness of SPARK, which introduces and optimizes
+    only 0.01% additional trainable parameters while keeping the backbone LLM fully
+    frozen, thereby preserving its general capabilities and achieving more faithful
+    generation than competitive baselines. All datasets and code are available at
+    https://github.com/OpenBMB/SPARK.
+  mark: iclr2027
