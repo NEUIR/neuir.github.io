@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://neuir.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://neuir.github.io/" rel="alternate" type="text/html" /><updated>2026-12-19T10:14:36+08:00</updated><id>https://neuir.github.io/feed.xml</id><title type="html">NEU-ModelBest数据智能联合实验室</title><subtitle>NEU-ModelBest数据智能联合实验室依托东北大学计算机科学与工程学院计算机科学系建设，由东北大学与面壁智能共建，刘正皓副教授牵头，于戈教授、谷峪教授共同指导。实验室围绕语义相关性建模、多模态文档理解与内外源知识协同的检索增强生成开展研究，在 TREC-COVID 文档检索评测中排名第一，提出首个端到端文档 RAG 框架 VisRAG，联合研发 MiniCPM 检索增强组件，开源 UltraRAG、StaffDeck 等项目。</subtitle><author><name>NEU-ModelBest数据智能联合实验室</name></author><entry><title type="html">实验室两篇论文被 ICLR 2027 录用：EC²-Bench 与 SPARK</title><link href="https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html" rel="alternate" type="text/html" title="实验室两篇论文被 ICLR 2027 录用：EC²-Bench 与 SPARK" /><published>2026-12-19T00:00:00+08:00</published><updated>2026-12-19T10:13:50+08:00</updated><id>https://neuir.github.io/2026/12/19/iclr2027-ec2-spark</id><content type="html" xml:base="https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html"><![CDATA[<p>近日，实验室两篇论文被 <strong>ICLR</strong> 录用，分别面向端云协同的 Agent 执行与忠实检索增强生成（RAG）。论文由东北大学与清华大学、面壁智能的研究者共同完成。</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://neuir.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://neuir.github.io/" rel="alternate" type="text/html" /><updated>2026-12-19T10:22:25+08:00</updated><id>https://neuir.github.io/feed.xml</id><title type="html">NEU-ModelBest数据智能联合实验室</title><subtitle>NEU-ModelBest数据智能联合实验室依托东北大学计算机科学与工程学院计算机科学系建设，由东北大学与面壁智能共建，刘正皓副教授牵头，于戈教授、谷峪教授共同指导。实验室围绕语义相关性建模、多模态文档理解与内外源知识协同的检索增强生成开展研究，在 TREC-COVID 文档检索评测中排名第一，提出首个端到端文档 RAG 框架 VisRAG，联合研发 MiniCPM 检索增强组件，开源 UltraRAG、StaffDeck 等项目。</subtitle><author><name>NEU-ModelBest数据智能联合实验室</name></author><entry><title type="html">实验室两篇论文被 ICLR 2027 录用：EC²-Bench 与 SPARK</title><link href="https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html" rel="alternate" type="text/html" title="实验室两篇论文被 ICLR 2027 录用：EC²-Bench 与 SPARK" /><published>2026-12-19T00:00:00+08:00</published><updated>2026-12-19T10:13:50+08:00</updated><id>https://neuir.github.io/2026/12/19/iclr2027-ec2-spark</id><content type="html" xml:base="https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html"><![CDATA[<p>近日，实验室两篇论文被 <strong>ICLR</strong> 录用，分别面向端云协同的 Agent 执行与忠实检索增强生成（RAG）。论文由东北大学与清华大学、面壁智能的研究者共同完成。</p>
 
 <p>ICLR（International Conference on Learning Representations）是机器学习与表示学习领域的顶级国际会议，属 CCF 推荐 A 类会议，历年录用的工作涵盖大模型推理、检索增强生成、智能体与表示学习等方向。</p>
 
@@ -89,7 +89,7 @@
 <p>两篇工作分别从”Agent 在哪里执行”和”知识从哪里来”两个角度，探索大模型在真实场景中的落地方式。</p>
 
 <div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference 已录用 accepted">
+  <div class="citation" data-search-category="会议 会议论文 conference 已发表 published">
     
     
     <a class="citation-image" data-lightbox="" href="/images/projects/spark-adaptive-parametric-knowledge-participation-for-faithful-r.webp" aria-label="放大《SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation》配图">
@@ -116,8 +116,6 @@
         <span class="citation-publisher">Proceedings of ICLR</span>
         &nbsp;·&nbsp;
         <span class="citation-date">2027</span>
-        
-          &nbsp;·&nbsp;<span>已录用</span>
         
         
           <span class="ccf-badge ccf-a">CCF-A</span>
@@ -147,7 +145,7 @@
 </div>
 
 <div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference 已录用 accepted">
+  <div class="citation" data-search-category="会议 会议论文 conference 已发表 published">
     
     
     <a class="citation-image" data-lightbox="" href="/images/projects/empowering-edge-agents-a-systematic-analysis-of-edge-cloud-colla.webp" aria-label="放大《Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution》配图">
@@ -174,8 +172,6 @@
         <span class="citation-publisher">Proceedings of ICLR</span>
         &nbsp;·&nbsp;
         <span class="citation-date">2027</span>
-        
-          &nbsp;·&nbsp;<span>已录用</span>
         
         
           <span class="ccf-badge ccf-a">CCF-A</span>
@@ -341,7 +337,7 @@
 <p><strong>HiEviDR-Bench: A Benchmark for Hierarchical Evidence Aggregation in Deep Research</strong> 关注深度研究（deep research）中的证据聚合过程。现有基准大多只评价最终报告或答案，看不出中间环节的证据选得对不对、跨源链接是否成立。HiEviDR-Bench 为每个样本标注显式证据图，刻画从证据选择、跨源链接到中间论断与最终结论的分层聚合，并给出报告质量、证据可溯源、引用准确率、论断核验、答案正确五个维度的评测与渐进式门控的错误定位机制。在 2000 个人工校验问题、16 个多模态大模型上的实验显示：多数系统报告写得不错，但引用准确、论断构建与答案正确明显掉分，瓶颈集中在证据识别与中间论断构建。</p>
 
 <div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference 已录用 accepted">
+  <div class="citation" data-search-category="会议 会议论文 conference 已发表 published">
     
     
     <a class="citation-image" data-lightbox="" href="/images/projects/cc-ocr-v2-fine-grained-attribution-of-lmm-failures-in-real-world.webp" aria-label="放大《CC-OCR v2: Fine-Grained Attribution of LMM Failures in Real-World Visual Document Understanding》配图">
@@ -368,8 +364,6 @@
         <span class="citation-publisher">Proceedings of KDD (Datasets and Benchmarks Track)</span>
         &nbsp;·&nbsp;
         <span class="citation-date">2027</span>
-        
-          &nbsp;·&nbsp;<span>已录用</span>
         
         
           <span class="ccf-badge ccf-a">CCF-A</span>
@@ -399,7 +393,7 @@
 </div>
 
 <div class="citation-container">
-  <div class="citation" data-search-category="会议 会议论文 conference 已录用 accepted">
+  <div class="citation" data-search-category="会议 会议论文 conference 已发表 published">
     
     
     <a class="citation-image" data-lightbox="" href="/images/projects/hievidr-bench-a-benchmark-for-hierarchical-evidence-aggregation.webp" aria-label="放大《HiEviDR-Bench: A Benchmark for Hierarchical Evidence Aggregation in Deep Research》配图">
@@ -426,8 +420,6 @@
         <span class="citation-publisher">Proceedings of KDD (Datasets and Benchmarks Track)</span>
         &nbsp;·&nbsp;
         <span class="citation-date">2027</span>
-        
-          &nbsp;·&nbsp;<span>已录用</span>
         
         
           <span class="ccf-badge ccf-a">CCF-A</span>
