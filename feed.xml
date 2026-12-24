@@ -1,4 +1,155 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://neuir.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://neuir.github.io/" rel="alternate" type="text/html" /><updated>2026-12-19T10:22:25+08:00</updated><id>https://neuir.github.io/feed.xml</id><title type="html">NEU-ModelBest数据智能联合实验室</title><subtitle>NEU-ModelBest数据智能联合实验室依托东北大学计算机科学与工程学院计算机科学系建设，由东北大学与面壁智能共建，刘正皓副教授牵头，于戈教授、谷峪教授共同指导。实验室围绕语义相关性建模、多模态文档理解与内外源知识协同的检索增强生成开展研究，在 TREC-COVID 文档检索评测中排名第一，提出首个端到端文档 RAG 框架 VisRAG，联合研发 MiniCPM 检索增强组件，开源 UltraRAG、StaffDeck 等项目。</subtitle><author><name>NEU-ModelBest数据智能联合实验室</name></author><entry><title type="html">实验室两篇论文被 ICLR 2027 录用：EC²-Bench 与 SPARK</title><link href="https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html" rel="alternate" type="text/html" title="实验室两篇论文被 ICLR 2027 录用：EC²-Bench 与 SPARK" /><published>2026-12-19T00:00:00+08:00</published><updated>2026-12-19T10:13:50+08:00</updated><id>https://neuir.github.io/2026/12/19/iclr2027-ec2-spark</id><content type="html" xml:base="https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html"><![CDATA[<p>近日，实验室两篇论文被 <strong>ICLR</strong> 录用，分别面向端云协同的 Agent 执行与忠实检索增强生成（RAG）。论文由东北大学与清华大学、面壁智能的研究者共同完成。</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://neuir.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://neuir.github.io/" rel="alternate" type="text/html" /><updated>2026-12-24T23:50:32+08:00</updated><id>https://neuir.github.io/feed.xml</id><title type="html">NEU-ModelBest数据智能联合实验室</title><subtitle>NEU-ModelBest数据智能联合实验室依托东北大学计算机科学与工程学院计算机科学系建设，由东北大学与面壁智能共建，刘正皓副教授牵头，于戈教授、谷峪教授共同指导。实验室围绕语义相关性建模、多模态文档理解与内外源知识协同的检索增强生成开展研究，在 TREC-COVID 文档检索评测中排名第一，提出首个端到端文档 RAG 框架 VisRAG，联合研发 MiniCPM 检索增强组件，开源 UltraRAG、StaffDeck 等项目。</subtitle><author><name>NEU-ModelBest数据智能联合实验室</name></author><entry><title type="html">祝贺徐志鹏学位论文获评东北大学优秀硕士学位论文</title><link href="https://neuir.github.io/2026/12/24/xu-zhipeng-thesis-award.html" rel="alternate" type="text/html" title="祝贺徐志鹏学位论文获评东北大学优秀硕士学位论文" /><published>2026-12-24T00:00:00+08:00</published><updated>2026-12-24T23:49:47+08:00</updated><id>https://neuir.github.io/2026/12/24/xu-zhipeng-thesis-award</id><content type="html" xml:base="https://neuir.github.io/2026/12/24/xu-zhipeng-thesis-award.html"><![CDATA[<p>近日，东北大学公布 2026 年优秀博士、硕士学位论文评选结果，实验室硕士研究生<strong>徐志鹏</strong>的学位论文《面向高效知识获取与利用的检索增强问答系统研究与实现》获评<strong>东北大学优秀硕士学位论文（实践成果）</strong>，指导教师为刘正皓副教授。热烈祝贺！</p>
+
+<figure class="figure">
+  
+    <span class="figure-image">
+  
+    
+    <img src="/images/posts/2026-12-24-xzp-thesis-award/award-list.webp" width="740" height="125" style="
+        max-width: 100%;
+        height: auto;
+      " alt="东北大学 2026 年优秀硕士学位论文评选公示名单（附件 6，序号 69）。" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
+    
+  
+    </span>
+  
+  
+    <figcaption class="figure-caption">
+      东北大学 2026 年优秀硕士学位论文评选公示名单（附件 6，序号 69）。
+
+    </figcaption>
+  
+</figure>
+
+<h2 id="研究背景检索增强问答要解决什么问题">研究背景：检索增强问答要解决什么问题</h2>
+
+<p>检索增强生成（RAG）通过接入外部知识库补充背景信息、更新模型的参数知识，用以降低大模型幻觉、提升回答的真实性与实时性。现有系统仍存在两方面不足：</p>
+
+<ul>
+  <li><strong>实时性与噪声的矛盾</strong>：专有数据库存在滞后性，RAG 系统缺乏实时性；而引入在线搜索引擎的 RAG 在带入网络知识的同时也带入网页噪声，反而损害问答性能。</li>
+  <li><strong>知识利用不充分</strong>：大模型在现有 RAG 中常被视为被动的信息接受者，仅依据检索内容推理，忽略自身参数知识；模型在检索增强过程中如何利用外界信息，仍缺乏清晰建模。</li>
+</ul>
+
+<p>代表性方法也各有局限：Self-RAG 训练端到端模型自主判断检索内容是否相关，但会严重破坏泛化能力，域外性能甚至低于直接问答；Corrective-RAG（CRAG）做更细粒度的相关性判断与检索重排并引入网络搜索，网页噪声也拖累了最终结果。</p>
+
+<h2 id="研究路线">研究路线</h2>
+
+<p>论文围绕三个递进的研究点展开：优化基于网页的知识获取流程、强化大模型的知识分析与理解能力、构建开放领域检索增强问答原型系统。</p>
+
+<figure class="figure">
+  
+    <span class="figure-image">
+  
+    
+    <img src="/images/posts/2026-12-24-xzp-thesis-award/research-roadmap.webp" width="1080" height="466" style="
+        max-width: 100%;
+        height: auto;
+      " alt="论文研究路线：三个研究点由研究问题、研究内容到方法实现递进展开。" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
+    
+  
+    </span>
+  
+  
+    <figcaption class="figure-caption">
+      论文研究路线：三个研究点由研究问题、研究内容到方法实现递进展开。
+
+    </figcaption>
+  
+</figure>
+
+<h2 id="研究点一基于神经网络的网页关键内容获取neuscraper">研究点一：基于神经网络的网页关键内容获取（NeuScraper）</h2>
+
+<p>网页日趋复杂且缺乏完全标准化，基于规则的抽取方法需要不断更新底层代码来适配页面布局，也容易被非规范结构误导。论文提出基于神经网络的网页关键内容获取方法：<strong>整合 HTML 语义与布局信息，沿 HTML DOM 树结构对网页文本序列建模</strong>，使用浅层神经网络标记网页中的主要内容。</p>
+
+<figure class="figure">
+  
+    <span class="figure-image">
+  
+    
+    <img src="/images/posts/2026-12-24-xzp-thesis-award/neuscraper.webp" width="764" height="788" style="
+        max-width: 100%;
+        height: auto;
+      " alt="NeuScraper：沿 HTML DOM 树建模网页文本序列，由浅层神经网络标记关键内容。" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
+    
+  
+    </span>
+  
+  
+    <figcaption class="figure-caption">
+      NeuScraper：沿 HTML DOM 树建模网页文本序列，由浅层神经网络标记关键内容。
+
+    </figcaption>
+  
+</figure>
+
+<p>实验表明，该方法在微软网页内容提取排行榜上处于最先进水平；使用该方法处理网络数据用于模型预训练，模型质量最佳。相关工作整理为 <strong>ACL 2024</strong> 主会论文，徐志鹏为第一作者，开源仓库获 200 余个 Star。</p>
+
+<h2 id="研究点二基于认知理论的大模型知识整合与利用thinknote">研究点二：基于认知理论的大模型知识整合与利用（THINKNOTE）</h2>
+
+<p>针对模型被动接受检索信息的问题，论文引入建构主义认知学习理论，把人类”同化—适应”的认知过程显式建模为一条智能体工作流。</p>
+
+<figure class="figure">
+  
+    <span class="figure-image">
+  
+    
+    <img src="/images/posts/2026-12-24-xzp-thesis-award/thinknote-workflow.webp" width="1080" height="301" style="
+        max-width: 100%;
+        height: auto;
+      " alt="THINKNOTE 三智能体工作流：AgentQ 自我审查 → AgentKA 知识同化 → AgentTA 思维适应。" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
+    
+  
+    </span>
+  
+  
+    <figcaption class="figure-caption">
+      THINKNOTE 三智能体工作流：AgentQ 自我审查 → AgentKA 知识同化 → AgentTA 思维适应。
+
+    </figcaption>
+  
+</figure>
+
+<p>以”歌曲《Missing My Baby》表演者的配偶是谁”为例，系统先拆解出”需确定表演者及其配偶”，再从检索内容中定位表演者 Selena，最终综合得出其配偶为 Chris Pérez。</p>
+
+<figure class="figure">
+  
+    <span class="figure-image">
+  
+    
+    <img src="/images/posts/2026-12-24-xzp-thesis-award/thinknote-results.webp" width="1080" height="759" style="
+        max-width: 100%;
+        height: auto;
+      " alt="THINKNOTE 在多个知识密集型问答基准上与各基线的整体性能对比。" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
+    
+  
+    </span>
+  
+  
+    <figcaption class="figure-caption">
+      THINKNOTE 在多个知识密集型问答基准上与各基线的整体性能对比。
+
+    </figcaption>
+  
+</figure>
+
+<p>在多个领域、多种类型的开放域问答基准上，THINKNOTE 对比 Direct QA、CoT、Vanilla RAG、Self-RAG、Chain-of-Note 等基线，在多数指标上取得领先；模拟人类认知行为的过程激活了大模型网络层之间的信息流，提升了知识适应性与噪声鲁棒性。相关工作发表于 <strong>EACL</strong>，徐志鹏为第一作者并作口头报告。</p>
+
+<h2 id="硕士期间科研成果">硕士期间科研成果</h2>
+
+<ol>
+  <li><strong>Cleaner Pretraining Corpus Curation with Neural Web Scraping</strong>，ACL（CCF-A 类）主会，第一作者，Meta 满分。</li>
+  <li><strong>Enhancing Knowledge Integration and Utilization of Large Language Models via Constructivist Cognition Modeling</strong>，EACL (Findings)，第一作者。</li>
+  <li><strong>Enhancing the Patent Matching Capability of Large Language Models via the Memory Graph</strong>，SIGIR（CCF-A 类）主会，共同一作。</li>
+  <li><strong>UNIKIE-BENCH: Benchmarking Large Multimodal Models for Key Information Extraction in Visual Documents</strong>，ACL（CCF-A 类）主会，第一作者。</li>
+  <li><strong>Mitigating Judgment Preference Bias in Large Language Models through Group-Based Polling</strong>，ACL (Findings)，共同一作。</li>
+  <li><strong>ReAlign: Optimizing the Visual Document Retriever with Reasoning-Guided Fine-Grained Alignment</strong>，SIGIR（CCF-A 类）主会，共同一作。</li>
+  <li><strong>Mixture-of-Retrieval Experts for Reasoning-Guided Multimodal Knowledge Exploitation</strong>，SIGIR（CCF-A 类）主会，共同一作。</li>
+  <li><strong>Learning Refined Document Representations for Dense Retrieval via Deliberate Thinking</strong>，SIGIR-AP 主会，共同一作。</li>
+</ol>
+
+<p>祝贺徐志鹏同学，也感谢各位合作者的共同努力。实验室将持续在信息检索、大模型以及智能体方向深耕。</p>
+
+<p>完整报道见<a href="https://mp.weixin.qq.com/s/qEbtvkB92ZFHH321fKfdRA">公众号原文</a>。</p>]]></content><author><name>NEU-ModelBest数据智能联合实验室</name></author><summary type="html"><![CDATA[近日，东北大学公布 2026 年优秀博士、硕士学位论文评选结果，实验室硕士研究生徐志鹏的学位论文《面向高效知识获取与利用的检索增强问答系统研究与实现》获评东北大学优秀硕士学位论文（实践成果），指导教师为刘正皓副教授。热烈祝贺！]]></summary></entry><entry><title type="html">实验室两篇论文被 ICLR 2027 录用：EC²-Bench 与 SPARK</title><link href="https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html" rel="alternate" type="text/html" title="实验室两篇论文被 ICLR 2027 录用：EC²-Bench 与 SPARK" /><published>2026-12-19T00:00:00+08:00</published><updated>2026-12-19T10:13:50+08:00</updated><id>https://neuir.github.io/2026/12/19/iclr2027-ec2-spark</id><content type="html" xml:base="https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html"><![CDATA[<p>近日，实验室两篇论文被 <strong>ICLR</strong> 录用，分别面向端云协同的 Agent 执行与忠实检索增强生成（RAG）。论文由东北大学与清华大学、面壁智能的研究者共同完成。</p>
 
 <p>ICLR（International Conference on Learning Representations）是机器学习与表示学习领域的顶级国际会议，属 CCF 推荐 A 类会议，历年录用的工作涵盖大模型推理、检索增强生成、智能体与表示学习等方向。</p>
 
@@ -925,109 +1076,4 @@
       
     </div>
   </div>
-</div>]]></content><author><name>NEU-ModelBest数据智能联合实验室</name></author><summary type="html"><![CDATA[实验室共有 1 篇论文被第 34 届 ACM 国际多媒体会议（ACM MM 2026）录用。]]></summary></entry><entry><title type="html">面壁智能联合东北大学：共建数据智能联合实验室</title><link href="https://neuir.github.io/2026/07/08/modelbest-neu-lab.html" rel="alternate" type="text/html" title="面壁智能联合东北大学：共建数据智能联合实验室" /><published>2026-07-08T00:00:00+08:00</published><updated>2026-12-12T19:40:50+08:00</updated><id>https://neuir.github.io/2026/07/08/modelbest-neu-lab</id><content type="html" xml:base="https://neuir.github.io/2026/07/08/modelbest-neu-lab.html"><![CDATA[<figure class="figure">
-  
-    <span class="figure-image">
-  
-    
-      <picture class="figure-image">
-        <source media="(prefers-reduced-motion: no-preference)" srcset="/images/posts/2026-07-08-modelbest-neu-lab/header.gif" />
-    
-    <img src="/images/posts/2026-07-08-modelbest-neu-lab/header-still.webp" style="
-        max-width: 100%;
-        height: auto;
-      " alt="面壁智能，智周万物 · AGI FOR LIVES" loading="lazy" decoding="async" onerror="this.onerror = null; this.parentElement.querySelector('source')?.remove(); this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
-    </picture>
-  
-    </span>
-  
-  
-</figure>
-
-<p>近日，面壁智能与东北大学计算机科学与工程学院在沈阳正式签署产学研战略合作框架协议，双方共建“数据智能联合实验室”。</p>
-
-<figure class="figure">
-  
-    <span class="figure-image">
-  
-    
-    <img src="/images/posts/2026-07-08-modelbest-neu-lab/signing.webp" style="
-        max-width: 100%;
-        height: auto;
-      " alt="东北大学计算机科学与工程学院于戈教授与面壁智能技术合伙人、智能体产品负责人周界代表双方在战略合作协议上签字。" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
-    
-  
-    </span>
-  
-  
-    <figcaption class="figure-caption">
-      东北大学计算机科学与工程学院于戈教授与面壁智能技术合伙人、智能体产品负责人周界代表双方在战略合作协议上签字。
-
-    </figcaption>
-  
-</figure>
-
-<figure class="figure">
-  
-    <span class="figure-image">
-  
-    
-    <img src="/images/posts/2026-07-08-modelbest-neu-lab/unveiling.webp" style="
-        max-width: 100%;
-        height: auto;
-      " alt="出席活动的老师和面壁智能代表共同见证联合实验室揭牌。" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
-    
-  
-    </span>
-  
-  
-    <figcaption class="figure-caption">
-      出席活动的老师和面壁智能代表共同见证联合实验室揭牌。
-
-    </figcaption>
-  
-</figure>
-
-<p>面壁智能与东北大学计算机科学与工程学院渊源深厚。面壁智能脱胎于清华大学计算机系自然语言处理实验室（THUNLP），而东北大学计算机科学与工程学院团队长期与清华大学计算机系相关课题组、面壁智能保持紧密产学研合作。</p>
-
-<p>作为东北大学计算机科学与工程学院与大模型行业企业合作的首个联合实验室，此次战略携手既是面壁智能拓展产学研布局、推动端侧 AI 技术与产业场景深度融合的重要一步，也是东北大学计算机科学与工程学院深化产学研合作、增强学生理论教学与实践能力培养的重要举措。</p>
-
-<p>联合实验室以”论文—系统—产品”闭环为定位：实验室负责检索增强与知识增强的核心算法，面壁智能提供模型训练、端侧部署与真实业务场景，成果以开源框架、模型组件和企业系统三种形态交付。目前双方已在 MiniCPM 检索增强组件、基于 MCP 的 RAG 框架 UltraRAG 以及面向企业场景的数字员工系统 StaffDeck 上形成合作产出。</p>
-
-<p>此前，双方联合开展的针对东北大学优秀学子的“卓越工程师”项目已获批，将于近期开始招生，并于秋季新学期正式开启。双方还将建立研究生校企联合培养基地，实施双导师制——由东北大学导师与面壁智能专家共同指导学生完成学位论文选题、开题、中期检查及论文答辩全流程。</p>
-
-<p>未来，东北大学计算机科学与工程学院将与面壁智能持续完善联合实验室运行机制，在科研创新、人才培养、成果转化等方面形成更多实质性合作成果，为服务人工智能技术发展和区域产业智能化升级贡献力量。</p>
-
-<figure class="figure">
-  
-    <span class="figure-image">
-  
-    
-    <img src="/images/posts/2026-07-08-modelbest-neu-lab/channels.webp" style="
-        max-width: 100%;
-        height: auto;
-      " alt="面壁智能商务联系邮箱 business@modelbest.cn，官网、GitHub 和 Hugging Face 社区二维码及各平台账号" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
-    
-  
-    </span>
-  
-  
-</figure>
-
-<figure class="figure">
-  
-    <span class="figure-image">
-  
-    
-    <img src="/images/posts/2026-07-08-modelbest-neu-lab/follow.webp" style="
-        max-width: 100%;
-        height: auto;
-      " alt="扫码关注面壁智能微信公众号" loading="lazy" decoding="async" onerror="this.onerror = null; this.src = '/images/fallback.svg'; this.removeAttribute('srcset');" />
-    
-  
-    </span>
-  
-  
-</figure>
-
-<p><strong>原文链接：</strong> <a href="https://mp.weixin.qq.com/s/XipNMVNO3yo9aFjg3BxE8A">面壁智能联合东北大学：共建数据智能联合实验室</a></p>]]></content><author><name>面壁智能</name></author><summary type="html"><![CDATA[近日，面壁智能与东北大学计算机科学与工程学院在沈阳正式签署产学研战略合作框架协议，双方共建“数据智能联合实验室”。]]></summary></entry></feed>
+</div>]]></content><author><name>NEU-ModelBest数据智能联合实验室</name></author><summary type="html"><![CDATA[实验室共有 1 篇论文被第 34 届 ACM 国际多媒体会议（ACM MM 2026）录用。]]></summary></entry></feed>
